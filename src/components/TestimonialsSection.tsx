@@ -41,9 +41,9 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ review }) => {
   return (
     <article
       data-testimonial-card="true"
-      className="w-[292px] min-[390px]:w-[308px] sm:w-[376px] h-[220px] sm:h-[246px] shrink-0 rounded-[22px] sm:rounded-[24px] bg-[#FAFAFA] hover:bg-white border border-zinc-200/90 hover:border-zinc-300 p-4 sm:p-6 flex flex-col justify-between text-left shadow-[0_8px_24px_-12px_rgba(9,9,11,0.06)] transition-colors duration-200 cursor-default overflow-hidden select-none"
+      className="w-[312px] min-[390px]:w-[336px] sm:w-[480px] h-[496px] sm:h-[468px] shrink-0 rounded-[22px] sm:rounded-[24px] bg-[#FAFAFA] hover:bg-white border border-zinc-200/90 hover:border-zinc-300 p-4 sm:p-6 flex flex-col justify-between text-left shadow-[0_8px_24px_-12px_rgba(9,9,11,0.06)] transition-colors duration-200 cursor-default overflow-hidden select-none"
     >
-      <div className="flex flex-col min-h-0">
+      <div className="flex flex-col flex-1 min-h-0">
         {/* Top Header: Left = Industry Label | Right = Existing Rating/Verified Element */}
         <div className="h-6 flex items-center justify-between gap-2.5 shrink-0">
           <span
@@ -82,16 +82,19 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ review }) => {
           )}
         </div>
 
-        {/* Fixed-Height Concise Verbatim Review Excerpt (3-line max with subtle ellipsis) */}
-        <div className="mt-3 sm:mt-3.5 h-[3.72rem] sm:h-[4.32rem] overflow-hidden shrink-0">
-          <p className="font-sans text-[12.5px] sm:text-[13.5px] leading-[1.58] sm:leading-[1.6] line-clamp-3 text-zinc-700">
-            “{review.excerpt}”
+        {/* Complete Genuine Client Review Text (No truncation or ellipses) */}
+        <div
+          data-review-text-box="true"
+          className="mt-3 sm:mt-3.5 flex-1 min-h-0"
+        >
+          <p className="font-sans text-[12px] sm:text-[13.5px] leading-[1.54] sm:leading-[1.58] text-zinc-700">
+            “{review.quote}”
           </p>
         </div>
       </div>
 
       {/* Bottom Reviewer Row: Avatar + Reviewer Name + Supported Service Category Directly Underneath */}
-      <div className="pt-3 sm:pt-3.5 border-t border-zinc-200/80 h-[3.1rem] sm:h-[3.4rem] flex items-center gap-3 shrink-0 min-w-0">
+      <div className="mt-3 sm:mt-4 pt-3 sm:pt-3.5 border-t border-zinc-200/80 h-[3.1rem] sm:h-[3.4rem] flex items-center gap-3 shrink-0 min-w-0">
         <img
           src={review.avatarUrl}
           alt={

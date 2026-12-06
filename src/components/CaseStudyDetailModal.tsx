@@ -30,48 +30,25 @@ interface CaseStudyDetailModalProps {
   onSelectCaseStudy?: (caseStudy: CaseStudy) => void;
 }
 
-const TRACKING_PLATFORM_KEYWORDS = [
-  'ga4',
-  'analytics',
-  'tag manager',
-  'gtm',
-  'pixel',
-  'capi',
-  'merchant center',
-];
-
 /**
- * Extracts only the advertising channels & campaign formats documented for this project
- * (leaving tracking/analytics technologies for Section D so nothing is duplicated).
+ * Temporary neutral placeholder screenshots displayed in the Campaign
+ * Screenshots section of every Case Study popup until real account screenshots
+ * are uploaded to `public/assets/placeholders/`.
  */
-function getAdvertisingExpertise(caseStudy: CaseStudy): string[] {
-  const items: string[] = [];
-  const addUnique = (label: string) => {
-    const clean = label.trim();
-    if (
-      clean &&
-      !items.some((existing) => existing.toLowerCase() === clean.toLowerCase())
-    ) {
-      items.push(clean);
-    }
-  };
-
-  for (const platform of caseStudy.platforms) {
-    const lower = platform.toLowerCase();
-    const isTrackingTool = TRACKING_PLATFORM_KEYWORDS.some((kw) =>
-      lower.includes(kw)
-    );
-    if (!isTrackingTool) {
-      addUnique(platform);
-    }
-  }
-
-  if (caseStudy.campaignType) {
-    addUnique(caseStudy.campaignType);
-  }
-
-  return items;
-}
+const PLACEHOLDER_CAMPAIGN_SCREENSHOTS: CaseStudyImage[] = [
+  {
+    id: 'placeholder-campaign-screenshot-1',
+    src: '/assets/placeholders/campaign-screenshot-placeholder-1.svg',
+    alt: 'Campaign Screenshot 01 placeholder visual',
+    caption: 'Campaign Screenshot 01',
+  },
+  {
+    id: 'placeholder-campaign-screenshot-2',
+    src: '/assets/placeholders/campaign-screenshot-placeholder-2.svg',
+    alt: 'Campaign Screenshot 02 placeholder visual',
+    caption: 'Campaign Screenshot 02',
+  },
+];
 
 /**
  * Derives only the verified tracking & technical capabilities explicitly present
@@ -137,20 +114,12 @@ export const CaseStudyDetailModal: React.FC<CaseStudyDetailModalProps> = ({
   const [lightboxImage, setLightboxImage] = useState<CaseStudyImage | null>(
     null
   );
-  const [activeVisualSlide, setActiveVisualSlide] = useState(0);
-  const [showAllVisuals, setShowAllVisuals] = useState(false);
   const modalBodyRef = useRef<HTMLDivElement>(null);
-  const visualSliderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLightboxImage(null);
-    setActiveVisualSlide(0);
-    setShowAllVisuals(false);
     if (modalBodyRef.current) {
       modalBodyRef.current.scrollTop = 0;
-    }
-    if (visualSliderRef.current) {
-      visualSliderRef.current.scrollLeft = 0;
     }
   }, [caseStudy?.id]);
 
@@ -166,28 +135,12 @@ export const CaseStudyDetailModal: React.FC<CaseStudyDetailModalProps> = ({
     : -1;
   const totalCount = activeCollection.length;
 
-  const rawImages: CaseStudyImage[] = caseStudy
-    ? [caseStudy.coverImage, ...caseStudy.galleryImages].filter(
-        (img): img is CaseStudyImage => Boolean(img)
-      )
-    : [];
-
-  const allImages: CaseStudyImage[] = rawImages.filter(
-    (img, idx, arr) => arr.findIndex((other) => other.src === img.src) === idx
-  );
-
-  const visibleDesktopImages =
-    allImages.length > 4 && !showAllVisuals
-      ? allImages.slice(0, 4)
-      : allImages;
+  const campaignScreenshots: CaseStudyImage[] = PLACEHOLDER_CAMPAIGN_SCREENSHOTS;
 
   const handleNextProject = () => {
     if (currentIndex < 0 || !onSelectCaseStudy || totalCount === 0) return;
     if (modalBodyRef.current) {
       modalBodyRef.current.scrollTop = 0;
-    }
-    if (visualSliderRef.current) {
-      visualSliderRef.current.scrollLeft = 0;
     }
     const nextIndex = (currentIndex + 1) % totalCount;
     onSelectCaseStudy(activeCollection[nextIndex]);
@@ -197,9 +150,6 @@ export const CaseStudyDetailModal: React.FC<CaseStudyDetailModalProps> = ({
     if (currentIndex < 0 || !onSelectCaseStudy || totalCount === 0) return;
     if (modalBodyRef.current) {
       modalBodyRef.current.scrollTop = 0;
-    }
-    if (visualSliderRef.current) {
-      visualSliderRef.current.scrollLeft = 0;
     }
     const prevIndex = (currentIndex - 1 + totalCount) % totalCount;
     onSelectCaseStudy(activeCollection[prevIndex]);
@@ -223,44 +173,6 @@ export const CaseStudyDetailModal: React.FC<CaseStudyDetailModalProps> = ({
     });
   }, [currentIndex, totalCount, activeCollection]);
 
-  const handleVisualScroll = () => {
-    if (!visualSliderRef.current) return;
-    const container = visualSliderRef.current;
-    const slides = container.querySelectorAll<HTMLElement>(
-      '[data-visual-slide="true"]'
-    );
-    if (!slides.length) return;
-    const containerLeft = container.getBoundingClientRect().left;
-    let closestIndex = 0;
-    let minDiff = Infinity;
-    slides.forEach((slide, idx) => {
-      const diff = Math.abs(slide.getBoundingClientRect().left - containerLeft);
-      if (diff < minDiff) {
-        minDiff = diff;
-        closestIndex = idx;
-      }
-    });
-    setActiveVisualSlide(closestIndex);
-  };
-
-  const scrollToVisualSlide = (index: number) => {
-    if (!visualSliderRef.current) return;
-    const container = visualSliderRef.current;
-    const slides = container.querySelectorAll<HTMLElement>(
-      '[data-visual-slide="true"]'
-    );
-    const targetSlide = slides[index];
-    if (targetSlide) {
-      const containerRect = container.getBoundingClientRect();
-      const slideRect = targetSlide.getBoundingClientRect();
-      container.scrollTo({
-        left: container.scrollLeft + (slideRect.left - containerRect.left),
-        behavior: 'smooth',
-      });
-      setActiveVisualSlide(index);
-    }
-  };
-
   useEffect(() => {
     if (!caseStudy) return;
 
@@ -274,13 +186,20 @@ export const CaseStudyDetailModal: React.FC<CaseStudyDetailModalProps> = ({
         return;
       }
 
-      if (lightboxImage && allImages.length > 1) {
-        const idx = allImages.findIndex((img) => img.src === lightboxImage.src);
+      if (lightboxImage && campaignScreenshots.length > 1) {
+        const idx = campaignScreenshots.findIndex(
+          (img) => img.src === lightboxImage.src
+        );
         if (idx >= 0 && e.key === 'ArrowRight') {
-          setLightboxImage(allImages[(idx + 1) % allImages.length]);
+          setLightboxImage(
+            campaignScreenshots[(idx + 1) % campaignScreenshots.length]
+          );
         } else if (idx >= 0 && e.key === 'ArrowLeft') {
           setLightboxImage(
-            allImages[(idx - 1 + allImages.length) % allImages.length]
+            campaignScreenshots[
+              (idx - 1 + campaignScreenshots.length) %
+                campaignScreenshots.length
+            ]
           );
         }
         return;
@@ -296,7 +215,7 @@ export const CaseStudyDetailModal: React.FC<CaseStudyDetailModalProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [caseStudy, lightboxImage, currentIndex, allImages]);
+  }, [caseStudy, lightboxImage, currentIndex, campaignScreenshots]);
 
   useBodyScrollLock(Boolean(caseStudy));
 
@@ -324,9 +243,8 @@ export const CaseStudyDetailModal: React.FC<CaseStudyDetailModalProps> = ({
     ...caseStudy.strategy,
     ...caseStudy.campaignStructure,
   ];
-  const adExpertiseTags = getAdvertisingExpertise(caseStudy);
   const technicalCapabilities = getTechnicalCapabilities(caseStudy);
-  const primaryImage = caseStudy.coverImage ?? allImages[0] ?? null;
+  const primaryImage = caseStudy.coverImage;
 
   return createPortal(
     <>
@@ -641,19 +559,6 @@ export const CaseStudyDetailModal: React.FC<CaseStudyDetailModalProps> = ({
                         ))}
                       </ul>
                     </div>
-
-                    {adExpertiseTags.length > 0 && (
-                      <div className="pt-3 border-t border-zinc-200/80 flex flex-wrap items-center gap-1.5">
-                        {adExpertiseTags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2.5 py-1 rounded-md bg-white border border-zinc-200/90 font-mono text-[10.5px] font-medium text-zinc-700"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
                   </section>
                 )}
               </div>
@@ -718,232 +623,73 @@ export const CaseStudyDetailModal: React.FC<CaseStudyDetailModalProps> = ({
             )}
 
             {/* ---------------------------------------------------------------
-                E. CAMPAIGN EVIDENCE (1:1 Gallery + Lightbox Inspection)
+                E. CAMPAIGN SCREENSHOTS (2 Neutral 1:1 Placeholders + Lightbox)
             --------------------------------------------------------------- */}
-            {allImages.length > 0 && (
-              <section
-                aria-labelledby="cs-section-visuals"
-                className="pt-2 border-t border-zinc-200/80 space-y-3.5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                      Campaign Evidence
-                    </span>
-                    <h3
-                      id="cs-section-visuals"
-                      className="font-display font-bold text-base sm:text-lg text-[#09090B] leading-snug mt-0.5"
-                    >
-                      Original Campaign {allImages.length > 1 ? 'Screenshots' : 'Screenshot'}
-                    </h3>
-                  </div>
-                  <span className="text-[11px] sm:text-xs text-zinc-500 font-mono">
-                    Click screenshot to expand
+            <section
+              aria-labelledby="cs-section-visuals"
+              className="pt-2 border-t border-zinc-200/80 space-y-3.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                    Campaign Screenshots
                   </span>
+                  <h3
+                    id="cs-section-visuals"
+                    className="font-display font-bold text-base sm:text-lg text-[#09090B] leading-snug mt-0.5"
+                  >
+                    Campaign Visuals
+                  </h3>
                 </div>
+                <span className="text-[11px] sm:text-xs text-zinc-500 font-mono">
+                  Click screenshot to expand
+                </span>
+              </div>
 
-                {allImages.length === 1 ? (
-                  /* Single-Screenshot Clean Evidence Card */
-                  <div className="rounded-[20px] bg-[#FAFAFA] border border-zinc-200/90 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-center">
-                    <div className="sm:col-span-5 w-full max-w-[300px] mx-auto sm:max-w-none">
-                      <div
-                        onClick={() => setLightboxImage(allImages[0])}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            setLightboxImage(allImages[0]);
-                          }
-                        }}
-                        aria-label={`Expand screenshot: ${allImages[0].caption}`}
-                        className="group cursor-pointer rounded-[16px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09090B]"
-                      >
-                        <CaseStudyImageFrame
-                          src={allImages[0].src}
-                          alt={allImages[0].alt}
-                          fallbackTitle={caseStudy.title}
-                          fallbackMetric={caseStudy.primaryMetric}
-                          className="rounded-[16px] border border-zinc-900/15 shadow-sm"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="sm:col-span-7 space-y-3.5 min-w-0">
-                      <div>
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-1">
-                          Documented Account Proof
-                        </span>
-                        <p className="text-[13px] sm:text-sm text-[#09090B] font-medium leading-relaxed">
-                          {allImages[0].caption}
-                        </p>
-                      </div>
-
-                      {caseStudy.keyTakeaways.length > 0 && (
-                        <ul className="space-y-2 pt-2.5 border-t border-zinc-200/80">
-                          {caseStudy.keyTakeaways.map((takeaway, i) => (
-                            <li
-                              key={i}
-                              className="flex items-start gap-2 text-xs sm:text-[13px] text-zinc-600 leading-relaxed"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                              <span>{takeaway}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                      <div className="pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setLightboxImage(allImages[0])}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-100 border border-zinc-300 text-xs font-display font-semibold text-[#09090B] transition-colors cursor-pointer"
-                        >
-                          <Maximize2 className="w-3.5 h-3.5 text-emerald-700" />
-                          <span>Inspect Full-Screen Screenshot</span>
-                        </button>
-                      </div>
+              <div
+                data-testid="campaign-screenshots-grid"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"
+              >
+                {campaignScreenshots.map((img) => (
+                  <div
+                    key={img.id}
+                    data-campaign-screenshot-card="true"
+                    onClick={() => setLightboxImage(img)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setLightboxImage(img);
+                      }
+                    }}
+                    aria-label={`Expand ${img.caption}`}
+                    className="group relative rounded-[20px] overflow-hidden bg-[#F4F4F5] border border-zinc-200/90 hover:border-zinc-300 cursor-pointer shadow-sm flex flex-col justify-between transition-colors"
+                  >
+                    <CaseStudyImageFrame
+                      src={img.src}
+                      alt={img.alt}
+                      fallbackTitle={caseStudy.title}
+                      fallbackMetric={caseStudy.primaryMetric}
+                      className="rounded-none border-0 bg-[#F4F4F5]"
+                    />
+                    <div className="px-4 py-3 bg-[#FAFAFA] border-t border-zinc-200/80 flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-zinc-600 truncate">
+                        {img.caption}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[#09090B] shrink-0">
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        <span>Expand</span>
+                      </span>
                     </div>
                   </div>
-                ) : (
-                  /* Multi-Screenshot Gallery (Mobile Swipe + Desktop 2-Col 1:1 Grid) */
-                  <>
-                    <div className="md:hidden">
-                      <div
-                        ref={visualSliderRef}
-                        onScroll={handleVisualScroll}
-                        className="flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 -mx-4 px-4 pb-2 scrollbar-none slider-touch-track"
-                      >
-                        {allImages.map((img) => (
-                          <div
-                            key={img.id}
-                            data-visual-slide="true"
-                            onClick={() => setLightboxImage(img)}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                setLightboxImage(img);
-                              }
-                            }}
-                            aria-label={`Inspect visual: ${img.caption}`}
-                            className="w-[85%] shrink-0 snap-start rounded-[18px] overflow-hidden bg-white border border-zinc-200 cursor-pointer shadow-sm flex flex-col justify-between"
-                          >
-                            <CaseStudyImageFrame
-                              src={img.src}
-                              alt={img.alt}
-                              fallbackTitle={caseStudy.title}
-                              fallbackMetric={caseStudy.primaryMetric}
-                              className="rounded-none border-0"
-                            />
-                            <div className="px-3.5 py-3 bg-[#FAFAFA] border-t border-zinc-200/80 flex items-center justify-between gap-2.5">
-                              <span className="text-xs text-zinc-700 line-clamp-2 leading-snug">
-                                {img.caption}
-                              </span>
-                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white border border-zinc-200 text-[10.5px] font-mono font-semibold text-[#09090B] shrink-0">
-                                <Maximize2 className="w-3 h-3" />
-                                <span>Zoom</span>
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
+                ))}
+              </div>
 
-                      <div className="pt-2.5 flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
-                          <strong className="text-[#09090B]">
-                            {String(activeVisualSlide + 1).padStart(2, '0')}
-                          </strong>{' '}
-                          / {String(allImages.length).padStart(2, '0')} · Swipe visuals
-                        </span>
-
-                        <div
-                          className="flex items-center gap-1"
-                          role="tablist"
-                          aria-label="Campaign visual slides"
-                        >
-                          {allImages.map((img, i) => (
-                            <button
-                              key={img.id}
-                              type="button"
-                              onClick={() => scrollToVisualSlide(i)}
-                              aria-label={`View screenshot ${i + 1}`}
-                              aria-selected={activeVisualSlide === i}
-                              className="p-1.5 cursor-pointer flex items-center justify-center"
-                            >
-                              <span
-                                className={`block h-1.5 rounded-full transition-all duration-300 ${
-                                  activeVisualSlide === i
-                                    ? 'w-5 bg-[#09090B]'
-                                    : 'w-1.5 bg-zinc-300'
-                                }`}
-                              />
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="hidden md:block space-y-4">
-                      <div className="grid md:grid-cols-2 gap-5">
-                        {visibleDesktopImages.map((img) => (
-                          <div
-                            key={img.id}
-                            onClick={() => setLightboxImage(img)}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                setLightboxImage(img);
-                              }
-                            }}
-                            aria-label={`Expand screenshot: ${img.caption}`}
-                            className="group relative rounded-[20px] overflow-hidden bg-white border border-zinc-200 cursor-pointer shadow-sm flex flex-col justify-between"
-                          >
-                            <CaseStudyImageFrame
-                              src={img.src}
-                              alt={img.alt}
-                              fallbackTitle={caseStudy.title}
-                              fallbackMetric={caseStudy.primaryMetric}
-                              className="rounded-none border-0"
-                            />
-                            <div className="px-4 py-3 bg-[#FAFAFA] border-t border-zinc-200/80 flex items-center justify-between gap-2">
-                              <span className="text-xs text-zinc-600 truncate">
-                                {img.caption}
-                              </span>
-                              <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[#09090B] shrink-0">
-                                <Maximize2 className="w-3.5 h-3.5" />
-                                <span>Expand</span>
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      {allImages.length > 4 && (
-                        <div className="flex justify-center pt-1">
-                          <button
-                            type="button"
-                            onClick={() => setShowAllVisuals((prev) => !prev)}
-                            className="px-4 py-2 rounded-xl bg-[#FAFAFA] hover:bg-zinc-100 border border-zinc-300 text-xs font-display font-semibold text-[#09090B] transition-colors cursor-pointer"
-                          >
-                            {showAllVisuals
-                              ? 'Show Fewer Screenshots'
-                              : `Show All ${allImages.length} Screenshots (+${allImages.length - 4} more)`}
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </>
-                )}
-
-                <p className="text-[11px] text-zinc-400 leading-relaxed pt-1">
-                  Historical campaign metrics from verified client ad accounts; revenue figures reflect gross attributed sales and outcomes vary by market, offer, and budget.
-                </p>
-              </section>
-            )}
+              <p className="text-[11px] text-zinc-400 leading-relaxed pt-1">
+                Historical campaign metrics from verified client ad accounts; revenue figures reflect gross attributed sales and outcomes vary by market, offer, and budget.
+              </p>
+            </section>
           </div>
 
           {/* =================================================================

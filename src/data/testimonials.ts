@@ -45,7 +45,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   // ===========================================================================
   {
     id: 'rev-01',
-    clientName: 'ckdaudio754',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Marketing Agency',
@@ -73,7 +73,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-03',
-    clientName: 'CKD Inc',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Local Business',
@@ -87,7 +87,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-04',
-    clientName: 'andybrown22',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Business Account',
@@ -101,7 +101,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-05',
-    clientName: 'noriegala',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'eCommerce',
@@ -115,7 +115,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-06',
-    clientName: 'derrekfarr',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Sales',
@@ -143,7 +143,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-08',
-    clientName: 'phebe1234567',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Service Business',
@@ -157,7 +157,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-09',
-    clientName: 'lonesey',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Brand Growth',
@@ -171,7 +171,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-10',
-    clientName: 'gabynante',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -203,7 +203,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-12',
-    clientName: 'ckdaudio754',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Automotive',
@@ -217,7 +217,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-13',
-    clientName: 'riyad914',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -245,7 +245,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-15',
-    clientName: 'datagenie1',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Service Business',
@@ -259,7 +259,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-16',
-    clientName: 'daniello134',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -287,7 +287,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-18',
-    clientName: 'copyman2009',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -301,7 +301,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-19',
-    clientName: 'Farid Ul I.',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'eCommerce',
@@ -314,7 +314,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-20',
-    clientName: 'mcollins8152',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Brand & Website',
@@ -332,7 +332,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   // ===========================================================================
   {
     id: 'rev-21',
-    clientName: 'noriegala',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -374,7 +374,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-24',
-    clientName: 'ckdaudio754',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -402,7 +402,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-26',
-    clientName: 'wellness1221',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -415,7 +415,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-27',
-    clientName: 'lonesey',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -429,7 +429,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-28',
-    clientName: 'rishabroadus22',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -442,7 +442,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-29',
-    clientName: 'simone_natasha',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -456,7 +456,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-30',
-    clientName: 'stavrosb11',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -474,7 +474,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   // ===========================================================================
   {
     id: 'rev-31',
-    clientName: 'christopherc736',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -487,7 +487,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-32',
-    clientName: 'shanewhitted',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -500,7 +500,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-33',
-    clientName: 'wellness1221',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -513,7 +513,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-34',
-    clientName: 'shanekam23',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -527,7 +527,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-35',
-    clientName: 'krystaomgaww',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -540,7 +540,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-36',
-    clientName: 'iwasiam',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -551,7 +551,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-37',
-    clientName: 'jummer_ines',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -562,7 +562,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-38',
-    clientName: 'datagenie1',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -573,7 +573,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-39',
-    clientName: 'stavrosb11',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -584,7 +584,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-40',
-    clientName: 'stavrosb11',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -595,7 +595,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-41',
-    clientName: 'iqvance',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -607,7 +607,7 @@ export const ALL_VERIFIED_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 'rev-42',
-    clientName: 'maxwxll195',
+    clientName: 'Verified Client',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
