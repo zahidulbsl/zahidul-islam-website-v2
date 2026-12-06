@@ -318,7 +318,12 @@
 }
 
 /* ==========================================================================
-   SEAMLESS INFINITE REVIEWS MARQUEE
+   THREE-ROW ALTERNATING HORIZONTAL REVIEWS MARQUEE
+   - Row 1: Left -> Right
+   - Row 2: Right -> Left
+   - Row 3: Left -> Right
+   Each row animates independently at a consistent, comfortable pace and
+   pauses independently when hovered.
    ========================================================================== */
 
 @keyframes reviews-marquee-ltr {
@@ -341,50 +346,64 @@
   }
 }
 
-/* Desktop — Both rows move at the exact same visual speed */
+.reviews-row {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
 
-.animate-reviews-ltr {
-  animation: reviews-marquee-ltr 80s linear infinite;
+.reviews-row-track {
+  display: flex;
+  width: max-content;
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-.animate-reviews-rtl {
-  animation: reviews-marquee-rtl 80s linear infinite;
-  will-change: transform;
+.reviews-row-ltr {
+  animation: reviews-marquee-ltr 92s linear infinite;
 }
 
-/* Tablet */
+.reviews-row-rtl {
+  animation: reviews-marquee-rtl 92s linear infinite;
+}
 
-@media (min-width: 641px) and (max-width: 1024px) {
-  .animate-reviews-ltr {
-    animation-duration: 76s;
+@media (max-width: 1024px) {
+  .reviews-row-ltr,
+  .reviews-row-rtl {
+    animation-duration: 82s;
   }
-
-  .animate-reviews-rtl {
-    animation-duration: 76s;
-  }
 }
-
-/* Mobile */
 
 @media (max-width: 640px) {
-  .animate-reviews-ltr {
-    animation-duration: 42s;
-  }
-
-  .animate-reviews-rtl {
-    animation-duration: 42s;
+  .reviews-row-ltr,
+  .reviews-row-rtl {
+    animation-duration: 64s;
   }
 }
 
-/* Reviews Accessibility */
+/* Hovering a row pauses ONLY that row */
+@media (hover: hover) {
+  .reviews-row:hover .reviews-row-track {
+    animation-play-state: paused;
+  }
+}
 
+/* Reduced-Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .animate-reviews-ltr,
-  .animate-reviews-rtl {
+  .reviews-row {
+    overflow-x: auto;
+  }
+
+  .reviews-row-ltr,
+  .reviews-row-rtl {
     animation: none !important;
     transform: none !important;
     will-change: auto;
+  }
+
+  .reviews-duplicate-group {
+    display: none !important;
   }
 }
 

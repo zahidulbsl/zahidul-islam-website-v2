@@ -15,6 +15,7 @@ import {
   ChevronUp,
   ShieldCheck,
 } from 'lucide-react';
+import { CaseStudyImageFrame } from './ui/CaseStudyImageFrame';
 
 interface CaseStudiesSectionProps {
   onSelectCaseStudy: (caseStudy: CaseStudy) => void;
@@ -76,19 +77,6 @@ const getTrackingLogo = (project: CaseStudy): { src: string; name: string } => {
   return { src: '/logos/google-analytics.svg', name: 'GA4 Attribution' };
 };
 
-// Reliable inline SVG fallback if any image fails to load
-const buildFallbackSvg = (title: string, metric: string) => {
-  const safeTitle = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const safeMetric = metric.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
-    <rect width="960" height="600" fill="#0B0F19"/>
-    <rect x="36" y="36" width="888" height="528" rx="24" fill="#111827" stroke="#1F2937" stroke-width="2"/>
-    <text x="80" y="120" fill="#9CA3AF" font-family="monospace" font-size="14" letter-spacing="2">ZAHIDUL PRO · VERIFIED CAMPAIGN</text>
-    <text x="80" y="280" fill="#FFFFFF" font-family="sans-serif" font-size="68" font-weight="800">${safeMetric}</text>
-    <text x="80" y="340" fill="#34D399" font-family="sans-serif" font-size="22" font-weight="600">${safeTitle}</text>
-  </svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-};
 
 export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
   onSelectCaseStudy,
@@ -185,38 +173,25 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
           }
         }}
         aria-label={`View case study: ${project.title}`}
-        className="group w-[84vw] max-w-[330px] shrink-0 snap-start self-stretch sm:w-auto sm:max-w-none sm:shrink sm:h-full rounded-[22px] sm:rounded-[26px] bg-white hover:bg-[#FAFAFA] border border-zinc-200/90 hover:border-[#09090B]/40 p-4 sm:p-6 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-[0_10px_30px_-12px_rgba(9,9,11,0.06)] hover:shadow-[0_24px_48px_-14px_rgba(9,9,11,0.13)]"
+        className="group w-[84vw] max-w-[330px] shrink-0 snap-start self-stretch sm:w-auto sm:max-w-none sm:shrink sm:h-full rounded-[22px] sm:rounded-[26px] bg-white hover:bg-[#FAFAFA] border border-zinc-200/90 hover:border-[#09090B]/40 p-4 sm:p-5 lg:p-6 flex flex-col justify-between cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-[0_10px_30px_-12px_rgba(9,9,11,0.06)] hover:shadow-[0_24px_48px_-14px_rgba(9,9,11,0.13)]"
       >
         <div className="flex flex-col flex-1">
-          {/* 1. CAMPAIGN IMAGE (Consistent 16:10 Aspect Ratio) */}
-          <div className="relative aspect-[16/10] w-full rounded-[16px] sm:rounded-[18px] overflow-hidden bg-[#0B1644] bg-gradient-to-r from-[#0D2378] via-[#0B1644] to-[#1A1443] border border-zinc-900/10 mb-3.5 sm:mb-5 shrink-0">
-            <img
-              src={
-                project.coverImage?.src ??
-                buildFallbackSvg(project.title, project.primaryMetric)
-              }
-              alt={project.coverImage?.alt ?? project.title}
-              width={640}
-              height={400}
-              loading="lazy"
-              onError={(e) => {
-                const target = e.currentTarget;
-                target.onerror = null;
-                target.src = buildFallbackSvg(project.title, project.primaryMetric);
-              }}
-              className="block w-full h-full object-contain object-center"
-            />
-
+          {/* 1. CAMPAIGN IMAGE (Consistent 1:1 Square Frame — never cropped) */}
+          <CaseStudyImageFrame
+            src={project.coverImage?.src}
+            alt={project.coverImage?.alt ?? project.title}
+            fallbackTitle={project.title}
+            fallbackMetric={project.primaryMetric}
+            className="rounded-[16px] sm:rounded-[18px] border border-zinc-900/10 mb-4 sm:mb-5"
+          >
             {/* 2. CASE INDEX BADGE */}
-            <div className="absolute top-3 right-3">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#090B10]/85 backdrop-blur-md border border-white/15 font-mono text-[10px] text-zinc-300">
-                #{formattedIndex}
-              </span>
-            </div>
-          </div>
+            <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#090B10]/85 backdrop-blur-md border border-white/15 font-mono text-[10px] text-zinc-300 tabular-nums">
+              #{formattedIndex}
+            </span>
+          </CaseStudyImageFrame>
 
           {/* INDUSTRY KICKER & TRACKING */}
-          <div className="h-5 sm:h-auto flex items-center justify-between gap-2 mb-2 shrink-0">
+          <div className="h-5 flex items-center justify-between gap-2 mb-2 shrink-0 min-w-0">
             <span className="font-serif italic text-sm text-zinc-600 truncate">
               {project.clientIndustry}
             </span>
@@ -233,33 +208,37 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
           </div>
 
           {/* 4. PROJECT TITLE (Consistent 2-Line Height Slot) */}
-          <h3 className="font-display font-bold text-lg sm:text-xl text-[#09090B] tracking-[-0.02em] leading-snug line-clamp-2 h-[3.25rem] sm:h-auto sm:min-h-[3.25rem]">
+          <h3 className="font-display font-bold text-[1.05rem] sm:text-[1.18rem] text-[#09090B] tracking-[-0.02em] leading-[1.35] line-clamp-2 min-h-[2.7em]">
             {project.title}
           </h3>
 
           {/* 5. SHORT DESCRIPTION (Consistent 3-Line Height Slot) */}
-          <p className="mt-2 text-xs sm:text-sm text-zinc-600 leading-relaxed line-clamp-3 h-[3.75rem] sm:h-auto sm:min-h-[3.75rem]">
+          <p className="mt-2 text-xs sm:text-sm text-zinc-600 leading-[1.6] line-clamp-3 min-h-[4.8em]">
             {project.summary}
           </p>
         </div>
 
-        {/* 6. PLATFORM INFORMATION & 7. VIEW CASE STUDY LINK */}
-        <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-zinc-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2 shrink-0">
-          <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 min-w-0">
-            {project.platforms.slice(0, 2).map((platform) => (
+        {/* 6. PLATFORM INFORMATION & 7. VIEW CASE STUDY CTA */}
+        <div className="mt-4 pt-3.5 border-t border-zinc-200/80 flex flex-col gap-3 shrink-0 min-w-0">
+          {/* Single-row tag strip: wrapped tags are hidden whole, keeping every card's CTA aligned */}
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0 h-[24px] overflow-hidden">
+            {project.platforms.slice(0, 3).map((platform) => (
               <span
                 key={platform}
-                className="px-2.5 py-1 rounded-md bg-zinc-100 border border-zinc-200/80 font-mono text-[10px] font-medium text-zinc-700 whitespace-nowrap truncate"
+                className="px-2 py-0.5 rounded-md bg-zinc-100 border border-zinc-200/80 font-mono text-[10px] font-medium text-zinc-700 whitespace-nowrap max-w-full truncate"
               >
                 {platform}
               </span>
             ))}
           </div>
 
-          <span className="inline-flex items-center justify-end sm:justify-start gap-1 text-xs font-display font-bold text-[#09090B] group-hover:translate-x-0.5 transition-transform shrink-0 whitespace-nowrap">
+          <div
+            aria-hidden="true"
+            className="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[40px] rounded-xl bg-[#FAFAFA] group-hover:bg-[#09090B] group-active:bg-[#09090B] group-active:text-white border border-zinc-200/90 group-hover:border-[#09090B] text-xs font-display font-bold text-[#09090B] group-hover:text-white transition-colors duration-200"
+          >
             <span>View Case Study</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </div>
         </div>
       </article>
     );
@@ -370,37 +349,26 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
             aria-label={`Featured case study: ${featuredProject.title}`}
             className="group relative rounded-[28px] sm:rounded-[34px] bg-[#0B0D14] text-white border border-zinc-900 p-5 sm:p-6 lg:p-8 mb-8 sm:mb-10 shadow-[0_26px_65px_-18px_rgba(9,9,11,0.25)] cursor-pointer transition-all duration-300 hover:-translate-y-1"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 lg:items-stretch">
-              {/* LEFT COLUMN: UNOBSTRUCTED CAMPAIGN PROOF IMAGE (6 COLS) */}
-              <div className="lg:col-span-6 flex">
-                <div className="relative w-full aspect-[4/3] lg:h-full rounded-[18px] sm:rounded-[22px] overflow-hidden bg-[#0B1644] bg-gradient-to-r from-[#0D2378] via-[#0B1644] to-[#1A1443] border border-white/12 shadow-[0_18px_45px_-15px_rgba(0,0,0,0.65)]">
-                  <img
-                    src={
-                      featuredProject.coverImage?.src ??
-                      buildFallbackSvg(
-                        featuredProject.title,
-                        featuredProject.primaryMetric
-                      )
-                    }
-                    alt={featuredProject.coverImage?.alt ?? featuredProject.title}
-                    width={960}
-                    height={600}
-                    loading="eager"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      target.onerror = null;
-                      target.src = buildFallbackSvg(
-                        featuredProject.title,
-                        featuredProject.primaryMetric
-                      );
-                    }}
-                    className="block w-full h-full object-contain object-center"
-                  />
-                </div>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-9 md:items-center">
+              {/* LEFT COLUMN: UNOBSTRUCTED 1:1 CAMPAIGN PROOF IMAGE (5 COLS) */}
+              <div className="md:col-span-5 w-full max-w-[520px] mx-auto md:max-w-none">
+                <CaseStudyImageFrame
+                  src={featuredProject.coverImage?.src}
+                  alt={featuredProject.coverImage?.alt ?? featuredProject.title}
+                  fallbackTitle={featuredProject.title}
+                  fallbackMetric={featuredProject.primaryMetric}
+                  loading="eager"
+                  sizeHint={800}
+                  className="rounded-[18px] sm:rounded-[22px] border border-white/12 shadow-[0_18px_45px_-15px_rgba(0,0,0,0.65)]"
+                >
+                  <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#090B10]/85 backdrop-blur-md border border-white/15 font-mono text-[10px] text-zinc-300 tabular-nums">
+                    #01
+                  </span>
+                </CaseStudyImageFrame>
               </div>
 
-              {/* RIGHT COLUMN: EDITORIAL STORY & EXECUTION (6 COLS) */}
-              <div className="lg:col-span-6 flex flex-col justify-between gap-5">
+              {/* RIGHT COLUMN: EDITORIAL STORY & EXECUTION (7 COLS) */}
+              <div className="md:col-span-7 flex flex-col justify-between gap-5 min-w-0">
                 {/* 1. Category Kicker & Verification + 2. Title + 3. Description */}
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/[0.08]">
@@ -415,8 +383,15 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                         {featuredProject.clientIndustry}
                       </span>
                     </div>
-                    <span className="font-serif italic text-xs sm:text-[13px] text-zinc-400">
-                      Verified Portfolio Result
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-300">
+                      <img
+                        src={getTrackingLogo(featuredProject).src}
+                        alt={getTrackingLogo(featuredProject).name}
+                        width={13}
+                        height={13}
+                        className="w-3.5 h-3.5 object-contain brightness-125"
+                      />
+                      <span>{getTrackingLogo(featuredProject).name}</span>
                     </span>
                   </div>
 

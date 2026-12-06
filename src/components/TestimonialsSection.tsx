@@ -1,21 +1,16 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
+import React from 'react';
 import { motion } from 'motion/react';
-import { TESTIMONIALS, Testimonial } from '../data/testimonials';
+import {
+  TESTIMONIAL_ROWS,
+  type Testimonial,
+} from '../data/testimonials';
 import { trackCtaClick } from '../utils/tracking';
 import {
   Star,
   ShieldCheck,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  CheckCircle2,
-  Quote,
-  ArrowUpRight,
   ArrowRight,
   Award,
 } from 'lucide-react';
-import { useBodyScrollLock } from '../utils/bodyScrollLock';
 import {
   EDGE_FADE_MASK_STYLE,
   EDGE_FADE_CONTAINER_CLASS,
@@ -27,168 +22,160 @@ interface TestimonialsSectionProps {
   showCtaBanner?: boolean;
 }
 
+const ROW_ANIMATION_CLASSES: readonly [string, string, string] = [
+  'reviews-row-ltr', // Row 1: Left -> Right
+  'reviews-row-rtl', // Row 2: Right -> Left
+  'reviews-row-ltr', // Row 3: Left -> Right
+];
+
+interface TestimonialCardProps {
+  review: Testimonial;
+}
+
+const TestimonialCard: React.FC<TestimonialCardProps> = ({ review }) => {
+  const hasNumericRating = typeof review.rating === 'number';
+  const filledStars = hasNumericRating
+    ? Math.max(0, Math.min(5, Math.round(review.rating!)))
+    : 0;
+
+  return (
+    <article
+      data-testimonial-card="true"
+      className="w-[292px] min-[390px]:w-[308px] sm:w-[376px] h-[220px] sm:h-[246px] shrink-0 rounded-[22px] sm:rounded-[24px] bg-[#FAFAFA] hover:bg-white border border-zinc-200/90 hover:border-zinc-300 p-4 sm:p-6 flex flex-col justify-between text-left shadow-[0_8px_24px_-12px_rgba(9,9,11,0.06)] transition-colors duration-200 cursor-default overflow-hidden select-none"
+    >
+      <div className="flex flex-col min-h-0">
+        {/* Top Header: Left = Industry Label | Right = Existing Rating/Verified Element */}
+        <div className="h-6 flex items-center justify-between gap-2.5 shrink-0">
+          <span
+            data-card-industry="true"
+            className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-50/85 border border-emerald-200/85 font-mono text-[10.5px] sm:text-[11px] font-semibold text-emerald-800 truncate"
+          >
+            {review.industryLabel}
+          </span>
+
+          {hasNumericRating ? (
+            <div className="flex items-center gap-1 text-amber-500 shrink-0">
+              <div
+                className="flex items-center gap-0.5"
+                aria-label={`${review.rating!.toFixed(1)} out of 5 stars`}
+              >
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${
+                      i < filledStars
+                        ? 'fill-amber-400 text-amber-400'
+                        : 'fill-zinc-200 text-zinc-200'
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="font-mono text-[10.5px] sm:text-[11px] font-bold text-[#09090B] ml-0.5 tabular-nums">
+                {review.rating!.toFixed(1)}
+              </span>
+            </div>
+          ) : (
+            <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-semibold text-emerald-700 shrink-0">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Verified</span>
+            </span>
+          )}
+        </div>
+
+        {/* Fixed-Height Concise Verbatim Review Excerpt (3-line max with subtle ellipsis) */}
+        <div className="mt-3 sm:mt-3.5 h-[3.72rem] sm:h-[4.32rem] overflow-hidden shrink-0">
+          <p className="font-sans text-[12.5px] sm:text-[13.5px] leading-[1.58] sm:leading-[1.6] line-clamp-3 text-zinc-700">
+            “{review.excerpt}”
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Reviewer Row: Avatar + Reviewer Name + Supported Service Category Directly Underneath */}
+      <div className="pt-3 sm:pt-3.5 border-t border-zinc-200/80 h-[3.1rem] sm:h-[3.4rem] flex items-center gap-3 shrink-0 min-w-0">
+        <img
+          src={review.avatarUrl}
+          alt={
+            review.isPlaceholderAvatar
+              ? ''
+              : `${review.clientName} profile photo`
+          }
+          aria-hidden={review.isPlaceholderAvatar ? true : undefined}
+          width={40}
+          height={40}
+          loading="lazy"
+          decoding="async"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-zinc-200/90 bg-zinc-100 shrink-0 select-none"
+        />
+
+        <div className="min-w-0 flex-1">
+          <div
+            data-reviewer-name="true"
+            className="font-display font-bold text-xs sm:text-sm text-[#09090B] truncate leading-tight"
+          >
+            {review.clientName}
+          </div>
+          {review.serviceCategory && (
+            <div
+              data-reviewer-service="true"
+              className="text-[11px] sm:text-xs text-zinc-500 font-medium truncate mt-0.5 leading-tight"
+            >
+              {review.serviceCategory}
+            </div>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+};
+
+interface ReviewMarqueeRowProps {
+  reviews: Testimonial[];
+  rowNumber: 1 | 2 | 3;
+  animationClass: string;
+}
+
+const ReviewMarqueeRow: React.FC<ReviewMarqueeRowProps> = ({
+  reviews,
+  rowNumber,
+  animationClass,
+}) => (
+  <div
+    data-reviews-row={rowNumber}
+    className="reviews-row py-1 sm:py-1.5"
+    style={EDGE_FADE_MASK_STYLE}
+  >
+    <div
+      data-reviews-row-track={rowNumber}
+      className={`reviews-row-track ${animationClass}`}
+    >
+      {/* Primary Half (50% of track width) */}
+      <div className="flex shrink-0 items-stretch gap-3.5 sm:gap-5 pr-3.5 sm:pr-5">
+        {reviews.map((review) => (
+          <TestimonialCard key={review.id} review={review} />
+        ))}
+      </div>
+
+      {/* Seamless Loop Duplicate Half (exact 50% width match, hidden from assistive tech & reduced-motion) */}
+      <div
+        aria-hidden="true"
+        className="reviews-duplicate-group flex shrink-0 items-stretch gap-3.5 sm:gap-5 pr-3.5 sm:pr-5"
+      >
+        {reviews.map((review) => (
+          <TestimonialCard key={`dup-${review.id}`} review={review} />
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
 export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
   onOpenBooking,
   showCtaBanner = true,
 }) => {
-  const [selectedReviewIndex, setSelectedReviewIndex] = useState<number | null>(
-    null
-  );
-  const reviewContentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (reviewContentRef.current) {
-      reviewContentRef.current.scrollTop = 0;
-    }
-  }, [selectedReviewIndex]);
-
-  const totalReviews = TESTIMONIALS.length;
-
-  const selectedReview: Testimonial | null =
-    selectedReviewIndex !== null
-      ? TESTIMONIALS[selectedReviewIndex] ?? null
-      : null;
-
-  const handleNextReview = () => {
-    setSelectedReviewIndex((current) => {
-      if (current === null || totalReviews === 0) return current;
-      return (current + 1) % totalReviews;
-    });
-  };
-
-  const handlePrevReview = () => {
-    setSelectedReviewIndex((current) => {
-      if (current === null || totalReviews === 0) return current;
-      return (current - 1 + totalReviews) % totalReviews;
-    });
-  };
-
-  const closeReview = () => setSelectedReviewIndex(null);
-
-  useEffect(() => {
-    if (selectedReviewIndex === null) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeReview();
-      if (e.key === 'ArrowRight') handleNextReview();
-      if (e.key === 'ArrowLeft') handlePrevReview();
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedReviewIndex]);
-
-  const isReviewModalOpen = selectedReviewIndex !== null;
-  useBodyScrollLock(isReviewModalOpen);
-
-  // Split 6 reviews into two rows of 3, repeated 4× so -50% translate3d loops seamlessly
-  const row1Items = TESTIMONIALS.slice(0, 3).map((t, idx) => ({
-    review: t,
-    originalIndex: idx,
-  }));
-  const row2Items = TESTIMONIALS.slice(3, 6).map((t, idx) => ({
-    review: t,
-    originalIndex: idx + 3,
-  }));
-
-  const row1Repeated = [...row1Items, ...row1Items, ...row1Items, ...row1Items];
-  const row2Repeated = [...row2Items, ...row2Items, ...row2Items, ...row2Items];
-
-  const renderReviewCard = (
-    item: { review: Testimonial; originalIndex: number },
-    loopKey: string,
-    isDuplicate = false
-  ) => {
-    const t = item.review;
-    const initials = t.clientName
-      .split(' ')
-      .map((name) => name[0])
-      .join('');
-
-    return (
-      <article
-        key={loopKey}
-        onClick={() => setSelectedReviewIndex(item.originalIndex)}
-        role={isDuplicate ? undefined : 'button'}
-        tabIndex={isDuplicate ? -1 : 0}
-        aria-hidden={isDuplicate ? true : undefined}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            setSelectedReviewIndex(item.originalIndex);
-          }
-        }}
-        aria-label={isDuplicate ? undefined : `Read full review from ${t.clientName}`}
-        className="group relative w-[286px] min-[390px]:w-[312px] sm:w-[390px] h-[244px] sm:h-[336px] shrink-0 rounded-[22px] sm:rounded-[26px] border border-zinc-200/90 bg-[#FAFAFA] hover:bg-white p-4 sm:p-7 flex flex-col justify-between text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#09090B]/35 shadow-[0_10px_28px_-12px_rgba(9,9,11,0.05)] hover:shadow-[0_22px_45px_-14px_rgba(9,9,11,0.12)] cursor-pointer overflow-hidden select-none"
-      >
-        {/* TOP & QUOTE AREA */}
-        <div className="flex flex-col min-h-0">
-          {/* Slot 1: Fixed-Height Category & 5-Star Rating Row */}
-          <div className="h-5 sm:h-6 flex items-center justify-between gap-2 shrink-0">
-            <span className="font-serif italic text-xs sm:text-sm text-zinc-600 truncate">
-              {t.serviceCategory}
-            </span>
-
-            <div className="flex items-center gap-1 text-amber-500 shrink-0">
-              <div className="flex items-center gap-0.5">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-400 text-amber-400"
-                  />
-                ))}
-              </div>
-              <span className="font-mono text-[10px] sm:text-[11px] font-bold text-[#09090B] ml-0.5">
-                {t.rating.toFixed(1)}
-              </span>
-            </div>
-          </div>
-
-          {/* Slot 2: Fixed-Height Highlight Badge Row */}
-          <div className="mt-2 sm:mt-3 h-6 sm:h-7 flex items-center shrink-0">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-emerald-50 border border-emerald-200/90 text-[10px] sm:text-[11px] font-mono font-semibold text-emerald-800 max-w-full truncate">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-              <span className="truncate">{t.projectHighlight}</span>
-            </span>
-          </div>
-
-          {/* Slot 3: Fixed-Height Quote Container */}
-          <div className="mt-2.5 sm:mt-4 h-[3.75rem] sm:h-[6.75rem] overflow-hidden shrink-0">
-            <p className="line-clamp-3 sm:line-clamp-4 font-sans text-[12px] sm:text-[14px] leading-[1.54] sm:leading-[1.68] text-zinc-700 group-hover:text-[#09090B] transition-colors">
-              “{t.quote}”
-            </p>
-          </div>
-        </div>
-
-        {/* Slot 4: Fixed-Height Reviewer & Read Full Review Footer */}
-        <div className="pt-3 sm:pt-4 border-t border-zinc-200/80 h-[3.125rem] sm:h-[3.75rem] flex items-center justify-between gap-2 sm:gap-3 shrink-0">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-[#09090B] text-white font-display text-[10px] sm:text-xs font-bold flex items-center justify-center shrink-0">
-              {initials}
-            </div>
-
-            <div className="min-w-0">
-              <div className="font-display font-bold text-xs sm:text-sm text-[#09090B] truncate">
-                {t.clientName}
-              </div>
-              <div className="text-[10px] sm:text-[11px] text-zinc-500 truncate">
-                {t.role} · {t.companyOrIndustry}
-              </div>
-            </div>
-          </div>
-
-          <span className="inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white group-hover:bg-[#09090B] border border-zinc-200/90 group-hover:border-[#09090B] text-[9.5px] sm:text-[11px] font-display font-semibold text-[#09090B] group-hover:text-white transition-colors shrink-0 whitespace-nowrap">
-            <span>Read Full Review</span>
-            <ArrowUpRight className="w-3 h-3" />
-          </span>
-        </div>
-      </article>
-    );
-  };
-
   return (
     <section
       id="reviews"
+      aria-labelledby="reviews-section-heading"
       className="relative isolate scroll-mt-20 overflow-hidden border-b border-zinc-200/80 bg-white text-[#09090B] py-16 sm:py-20 lg:py-24"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -206,7 +193,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
             Verified Client Feedback
           </span>
 
-          <h2 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.5rem] text-[#09090B] tracking-[-0.03em] leading-[1.08]">
+          <h2
+            id="reviews-section-heading"
+            className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.5rem] text-[#09090B] tracking-[-0.03em] leading-[1.08]"
+          >
             Trusted by Founders &amp;{' '}
             <span className="font-serif italic font-normal text-[#09090B] block sm:inline">
               Marketing Teams.
@@ -214,49 +204,40 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
           </h2>
 
           <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-zinc-600">
-            Unedited feedback from business owners, founders, and marketing
-            leads across eCommerce, SaaS, healthcare, financial, and local
-            service industries—backed by {OFFICIAL_CREDENTIALS.fiverrReviewsLabel} and a{' '}
-            {OFFICIAL_CREDENTIALS.upworkJssLabel}.
+            Unedited feedback from business owners, agencies, and marketing
+            teams across eCommerce, automotive, home services, and local
+            businesses—backed by {OFFICIAL_CREDENTIALS.fiverrReviewsLabel} and a{' '}
+            {OFFICIAL_CREDENTIALS.upworkJssCompact}.
           </p>
         </motion.div>
       </div>
 
       {/* ===================================================================
-          2. CONTINUOUS TWO-ROW HORIZONTAL SCROLLING MARQUEE
-             Restores smooth continuous horizontal scrolling with pause-on-hover
-             while preserving the exact equal-dimension card design.
+          2. THREE-ROW ALTERNATING HORIZONTAL MARQUEE
+             - Row 1: Left -> Right
+             - Row 2: Right -> Left
+             - Row 3: Left -> Right
+             All cards share exact identical width and height on desktop & mobile.
       =================================================================== */}
       <div
-        className={`relative z-10 ${EDGE_FADE_CONTAINER_CLASS} space-y-3.5 sm:space-y-6 overflow-hidden`}
+        data-testid="testimonials-three-row-marquee"
+        className={`relative z-10 ${EDGE_FADE_CONTAINER_CLASS} space-y-3 sm:space-y-4 overflow-hidden`}
       >
-        {/* Row 1: Right-to-Left Continuous Marquee */}
-        <div
-          className="relative w-full overflow-hidden py-1 sm:py-1.5"
-          style={EDGE_FADE_MASK_STYLE}
-        >
-          <div className="flex gap-3 sm:gap-6 pr-3 sm:pr-6 w-max animate-reviews-rtl hover:[animation-play-state:paused]">
-            {row1Repeated.map((item, idx) =>
-              renderReviewCard(item, `row1-${item.review.id}-${idx}`, idx >= row1Items.length)
-            )}
-          </div>
-        </div>
-
-        {/* Row 2: Left-to-Right Continuous Marquee */}
-        <div
-          className="relative w-full overflow-hidden py-1 sm:py-1.5"
-          style={EDGE_FADE_MASK_STYLE}
-        >
-          <div className="flex gap-3 sm:gap-6 pr-3 sm:pr-6 w-max animate-reviews-ltr hover:[animation-play-state:paused]">
-            {row2Repeated.map((item, idx) =>
-              renderReviewCard(item, `row2-${item.review.id}-${idx}`, idx >= row2Items.length)
-            )}
-          </div>
-        </div>
+        {TESTIMONIAL_ROWS.map((rowReviews, idx) => {
+          const rowNum = (idx + 1) as 1 | 2 | 3;
+          return (
+            <ReviewMarqueeRow
+              key={rowNum}
+              reviews={rowReviews}
+              rowNumber={rowNum}
+              animationClass={ROW_ANIMATION_CLASSES[idx]}
+            />
+          );
+        })}
       </div>
 
       {/* ===================================================================
-          3. SERVICE-MATCHED REVIEW CTA BAR
+          3. SERVICE-MATCHED CONSULTATION CTA BAR
       =================================================================== */}
       {showCtaBanner && (
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12">
@@ -270,10 +251,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                   Ready to Scale Your Business with a Proven Ads Expert?
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-600 mt-1 max-w-2xl leading-relaxed">
-                  Work with a freelancer who is {OFFICIAL_CREDENTIALS.freelancerStatus} with{' '}
-                  {OFFICIAL_CREDENTIALS.completedOrdersLabel}—trusted for
-                  performance-driven advertising, measurable growth, and reliable
-                  campaign management.
+                  Work directly with Zahidul Islam ({OFFICIAL_CREDENTIALS.freelancerStatus} ·{' '}
+                  {OFFICIAL_CREDENTIALS.completedOrdersLabel})—trusted for
+                  performance-driven advertising, reliable tracking, and
+                  transparent campaign management.
                 </p>
               </div>
             </div>
@@ -295,152 +276,6 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
           </div>
         </div>
       )}
-
-      {/* ===================================================================
-          4. UNIFORM-DIMENSION REVIEW DETAIL MODAL
-      =================================================================== */}
-      {selectedReview &&
-        selectedReviewIndex !== null &&
-        typeof document !== 'undefined' &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 overflow-hidden"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Full client review from ${selectedReview.clientName}`}
-          >
-            <div
-              className="fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer touch-none"
-              onClick={closeReview}
-              aria-label="Close review modal backdrop"
-            />
-
-            <div
-              data-lenis-prevent="true"
-              className="relative z-10 w-full max-w-2xl h-[500px] sm:h-[470px] max-h-[88vh] flex flex-col rounded-[28px] border border-zinc-200 bg-white text-[#09090B] shadow-2xl overflow-hidden overscroll-contain"
-            >
-              {/* Modal Header */}
-              <div className="shrink-0 flex items-center justify-between gap-3 border-b border-white/10 px-5 sm:px-7 py-4 bg-[#090B10] text-white text-xs z-20">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="shrink-0 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 font-mono font-bold text-emerald-300">
-                    Review {String(selectedReviewIndex + 1).padStart(2, '0')} /{' '}
-                    {String(totalReviews).padStart(2, '0')}
-                  </span>
-                  <span className="hidden text-zinc-300 sm:inline font-serif italic text-sm">
-                    {selectedReview.serviceCategory}
-                  </span>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handlePrevReview}
-                    className="cursor-pointer rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/10 p-1.5 text-zinc-200 transition-colors"
-                    aria-label="Previous review"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNextReview}
-                    className="cursor-pointer rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/10 p-1.5 text-zinc-200 transition-colors"
-                    aria-label="Next review"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={closeReview}
-                    className="cursor-pointer rounded-full bg-white/[0.08] hover:bg-white text-zinc-200 hover:text-[#09090B] border border-white/15 p-1.5 transition-colors ml-1"
-                    aria-label="Close review modal"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Scrollable Body */}
-              <div
-                ref={reviewContentRef}
-                data-lenis-prevent="true"
-                className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-7 space-y-5 flex flex-col justify-between"
-              >
-                <div className="space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 font-mono text-xs font-bold text-emerald-800">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                      <span>{selectedReview.projectHighlight}</span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 text-amber-500">
-                      <div className="flex items-center gap-0.5">
-                        {Array.from({
-                          length: Math.max(
-                            0,
-                            Math.round(selectedReview.rating)
-                          ),
-                        }).map((_, index) => (
-                          <Star
-                            key={index}
-                            className="h-4 w-4 fill-amber-400 text-amber-400"
-                          />
-                        ))}
-                      </div>
-                      <span className="ml-1 font-mono text-xs font-bold text-[#09090B]">
-                        {selectedReview.rating.toFixed(1)} / 5.0
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Full Unedited Original Testimonial Quote */}
-                  <div className="relative rounded-2xl border border-zinc-200/90 bg-[#FAFAFA] p-5 sm:p-6">
-                    <Quote className="pointer-events-none absolute right-4 top-4 h-7 w-7 text-zinc-200" />
-                    <p className="text-sm sm:text-base leading-relaxed text-[#09090B]">
-                      “{selectedReview.quote}”
-                    </p>
-                  </div>
-                </div>
-
-                {/* Reviewer Metadata & Action Footer */}
-                <div className="pt-4 border-t border-zinc-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <div className="font-display text-base font-bold text-[#09090B]">
-                      {selectedReview.clientName}
-                    </div>
-                    <div className="text-xs text-zinc-600">
-                      {selectedReview.role} · {selectedReview.companyOrIndustry}{' '}
-                      ({selectedReview.location})
-                    </div>
-                    <div className="mt-1 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-700">
-                      <ShieldCheck className="h-3.5 w-3.5" />
-                      <span>
-                        {selectedReview.verifiedOrder
-                          ? `${selectedReview.platform} Verified Review`
-                          : selectedReview.platform}
-                      </span>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      closeReview();
-                      if (onOpenBooking) {
-                        onOpenBooking();
-                      }
-                    }}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-display font-bold transition-colors cursor-pointer shrink-0"
-                  >
-                    <span>Discuss Your Project</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
     </section>
   );
 };

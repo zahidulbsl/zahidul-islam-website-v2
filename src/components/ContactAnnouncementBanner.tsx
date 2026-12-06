@@ -1,5 +1,31 @@
 import React from 'react';
-import { OFFICIAL_CREDENTIALS } from '../data/credentials';
+
+const CLIENT_AVATARS = [
+  {
+    src: '/assets/clients/client-avatar-1.webp',
+    alt: 'Verified international client',
+    imgClassName: 'w-full h-full object-cover object-[50%_20%]',
+    zClassName: 'z-10',
+  },
+  {
+    src: '/assets/clients/client-avatar-2.webp',
+    alt: 'Verified international client',
+    imgClassName: 'w-full h-full object-cover object-[44%_20%]',
+    zClassName: 'z-20 -ml-2.5',
+  },
+  {
+    src: '/assets/clients/client-avatar-3.webp',
+    alt: 'Verified international client',
+    imgClassName: 'w-full h-full object-cover object-center scale-[1.22]',
+    zClassName: 'z-30 -ml-2.5',
+  },
+  {
+    src: '/assets/clients/client-avatar-4.webp',
+    alt: 'Verified international client',
+    imgClassName: 'w-full h-full object-cover object-[49%_28%] scale-[1.35]',
+    zClassName: 'z-40 -ml-2.5',
+  },
+] as const;
 
 const ANNOUNCEMENT_MESSAGES = [
   'Stop guessing which ads work. Make budget decisions backed by accurate conversion tracking.',
@@ -36,35 +62,33 @@ export const ContactAnnouncementBanner: React.FC = () => {
           className="group relative w-full rounded-full bg-[#09090D] py-3 sm:py-3.5 px-4 sm:px-6 md:px-7 flex items-center gap-3 sm:gap-4 md:gap-5 shadow-[0_12px_35px_rgba(9,9,11,0.16)] border border-black/10 overflow-hidden"
           title="Zahidul Islam | Google Ads & Meta Ads Specialist"
         >
-          {/* Three Visible Profile and Trust Badges */}
-          <div className="flex items-center shrink-0 z-20">
-            {/* Portrait */}
-            <div className="relative z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-white/20 bg-zinc-900 shrink-0 shadow-xs">
-              <img
-                src="/assets/zahidul-Illustration.webp"
-                alt="Zahidul Islam"
-                width={36}
-                height={36}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
+          {/* Overlapping Real Client Avatars + 50+ Clients Badge */}
+          <div
+            data-testid="announcement-client-avatars"
+            className="flex items-center shrink-0 z-20"
+          >
+            {CLIENT_AVATARS.map((avatar) => (
+              <div
+                key={avatar.src}
+                className={`relative ${avatar.zClassName} w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border-2 border-[#09090D] ring-1 ring-white/20 bg-zinc-900 shrink-0 shadow-xs`}
+              >
+                <img
+                  src={avatar.src}
+                  alt={avatar.alt}
+                  width={36}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
+                  className={avatar.imgClassName}
+                />
+              </div>
+            ))}
 
-            {/* 5.0 Star Rating on Fiverr */}
             <div
-              className="relative z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-zinc-900 text-lime-400 flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-black border-2 border-white/20 -ml-2.5 shrink-0 shadow-xs whitespace-nowrap"
-              title={`${OFFICIAL_CREDENTIALS.freelancerStatus} · ${OFFICIAL_CREDENTIALS.fiverrReviewsLabel}`}
+              className="relative z-50 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#09090D] flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-extrabold border-2 border-[#09090D] -ml-2.5 shrink-0 shadow-xs whitespace-nowrap"
+              title="50+ international clients served"
             >
-              ★{OFFICIAL_CREDENTIALS.fiverrRating}
-            </div>
-
-            {/* 100% Upwork Job Success */}
-            <div
-              className="relative z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#09090D] flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-bold border-2 border-[#09090D] -ml-2.5 shrink-0 shadow-xs whitespace-nowrap"
-              title={`${OFFICIAL_CREDENTIALS.freelancerStatus} · ${OFFICIAL_CREDENTIALS.upworkJssLabel}`}
-            >
-              {OFFICIAL_CREDENTIALS.upworkJssShort}
+              50+
             </div>
           </div>
 

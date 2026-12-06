@@ -1,22 +1,30 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Instagram, ArrowUpRight } from 'lucide-react';
+import { Instagram, ArrowUpRight, ShieldCheck } from 'lucide-react';
 
-type PlatformId =
+type SocialPlatformId =
   | 'linkedin'
   | 'facebook'
   | 'instagram'
   | 'x'
-  | 'pinterest'
-  | 'upwork'
-  | 'fiverr';
+  | 'pinterest';
+
+type MarketplacePlatformId = 'upwork' | 'fiverr';
+
+type PlatformId = SocialPlatformId | MarketplacePlatformId;
 
 interface VerifiedProfile {
   id: string;
   name: string;
   url: string;
-  platform: PlatformId;
+  platform: SocialPlatformId;
   ariaLabel: string;
+}
+
+interface MarketplaceCredential {
+  id: string;
+  label: string;
+  platform: MarketplacePlatformId;
 }
 
 const VERIFIED_PROFILES: VerifiedProfile[] = [
@@ -55,19 +63,18 @@ const VERIFIED_PROFILES: VerifiedProfile[] = [
     platform: 'pinterest',
     ariaLabel: 'Visit Zahidul Islam on Pinterest (opens in a new tab)',
   },
+];
+
+const MARKETPLACE_CREDENTIALS: MarketplaceCredential[] = [
   {
-    id: 'upwork',
-    name: 'Upwork',
-    url: 'https://www.upwork.com/freelancers/zahidulpro',
+    id: 'upwork-top-rated',
+    label: 'Top Rated on Upwork',
     platform: 'upwork',
-    ariaLabel: 'Visit Zahidul Islam on Upwork (opens in a new tab)',
   },
   {
-    id: 'fiverr',
-    name: 'Fiverr',
-    url: 'https://www.fiverr.com/studio_2d2u',
+    id: 'fiverr-top-rated',
+    label: 'Top Rated on Fiverr',
     platform: 'fiverr',
-    ariaLabel: 'Visit Zahidul Islam on Fiverr (opens in a new tab)',
   },
 ];
 
@@ -78,7 +85,7 @@ const PlatformIcon: React.FC<{ platform: PlatformId }> = ({ platform }) => {
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
-          className="w-4 h-4 shrink-0 fill-current text-[#14A800] group-hover:text-lime-400 transition-colors"
+          className="w-4 h-4 shrink-0 fill-current text-[#14A800]"
         >
           <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z" />
         </svg>
@@ -88,7 +95,7 @@ const PlatformIcon: React.FC<{ platform: PlatformId }> = ({ platform }) => {
         <svg
           viewBox="5 5.5 14.5 14.5"
           aria-hidden="true"
-          className="w-4 h-4 shrink-0 fill-current text-[#1DBF73] group-hover:text-lime-400 transition-colors"
+          className="w-4 h-4 shrink-0 fill-current text-[#1DBF73]"
         >
           <path d="M16.25 16.5v-5.75h-5.5v-.45c0-.72.52-1.15 1.35-1.15h1.5V6.6h-1.85c-2.45 0-3.85 1.4-3.85 3.65v.5H6.2v2.4h1.7v3.35H6.2V19h5.9v-2.5h-1.35v-3.35h2.75v3.35h-.7V19h5.15v-2.5h-1.7z" />
           <circle cx="14.9" cy="7.9" r="1.45" />
@@ -179,7 +186,7 @@ export const SocialConnectSection: React.FC = () => (
       <div className="mt-8 sm:mt-10 max-w-4xl mx-auto flex flex-col items-center gap-2.5 sm:gap-3">
         {/* First Row: Social & Professional Networks */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-          {VERIFIED_PROFILES.slice(0, 5).map((profile) => (
+          {VERIFIED_PROFILES.map((profile) => (
             <a
               key={profile.id}
               href={profile.url}
@@ -198,24 +205,20 @@ export const SocialConnectSection: React.FC = () => (
           ))}
         </div>
 
-        {/* Second Row: Freelance Marketplaces (Upwork & Fiverr side-by-side) */}
+        {/* Second Row: Non-Clickable Freelance Marketplace Credibility Badges */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-          {VERIFIED_PROFILES.slice(5).map((profile) => (
-            <a
-              key={profile.id}
-              href={profile.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={profile.ariaLabel}
-              className="group inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-full border border-zinc-200/90 bg-[#FAFAFA] hover:bg-[#09090B] px-4 sm:px-4.5 text-xs sm:text-[13px] font-display font-semibold text-[#09090B] hover:text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#09090B] shadow-[0_4px_14px_-6px_rgba(9,9,11,0.08)] hover:shadow-[0_12px_24px_-10px_rgba(9,9,11,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09090B] focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap"
+          {MARKETPLACE_CREDENTIALS.map((credential) => (
+            <div
+              key={credential.id}
+              className="inline-flex h-10 sm:h-11 items-center justify-center gap-2 rounded-full border border-emerald-200/90 bg-emerald-50/50 px-4 sm:px-4.5 text-xs sm:text-[13px] font-display font-semibold text-[#09090B] shadow-[0_4px_14px_-6px_rgba(9,9,11,0.06)] select-none whitespace-nowrap"
             >
-              <PlatformIcon platform={profile.platform} />
-              <span>{profile.name}</span>
-              <ArrowUpRight
+              <PlatformIcon platform={credential.platform} />
+              <span>{credential.label}</span>
+              <ShieldCheck
                 aria-hidden="true"
-                className="w-3.5 h-3.5 text-zinc-400 transition-all duration-200 group-hover:text-lime-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                className="w-3.5 h-3.5 text-emerald-600 shrink-0"
               />
-            </a>
+            </div>
           ))}
         </div>
       </div>
