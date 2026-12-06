@@ -383,12 +383,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             </div>
             <div>
               <h3 className="font-display font-bold text-base sm:text-lg text-white">
-                Need Both Campaign Management &amp; Reliable Conversion Tracking?
+                Looking for a Specific Service or Combined Setup?
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl">
-                Every service is available as a one-time campaign setup,
-                account audit, tracking installation, or ongoing monthly
-                management—with zero agency handoffs.
+                Engage me for a one-time campaign build, full account audit,
+                GA4 and GTM tracking installation, or monthly management tailored
+                to your goals.
               </p>
             </div>
           </div>
@@ -397,14 +397,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             type="button"
             onClick={() => {
               trackCtaClick({
-                ctaText: 'Discuss Your Project',
+                ctaText: 'Inquire About Services',
                 ctaLocation: 'services_section',
               });
               onOpenBooking();
             }}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-100 text-[#09090B] font-display font-bold text-xs sm:text-sm transition-all cursor-pointer shrink-0 shadow-lg"
           >
-            <span>Discuss Your Project</span>
+            <span>Inquire About Services</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

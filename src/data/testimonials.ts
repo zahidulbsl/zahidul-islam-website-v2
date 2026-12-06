@@ -327,9 +327,7 @@ export const TESTIMONIALS: Testimonial[] = [
 export const TESTIMONIAL_ROWS: readonly [
   Testimonial[],
   Testimonial[],
-  Testimonial[],
 ] = [
-  TESTIMONIALS.slice(0, 8),
-  TESTIMONIALS.slice(8, 16),
-  TESTIMONIALS.slice(16, 24),
+  TESTIMONIALS.slice(0, 12),
+  TESTIMONIALS.slice(12, 24),
 ];

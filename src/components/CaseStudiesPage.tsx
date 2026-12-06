@@ -472,8 +472,8 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
             </div>
           )}
 
-          {/* Integrated Portfolio Conversion CTA (Inside Case Studies Section) */}
-          <CaseStudiesPortfolioCta onOpenBooking={onOpenBooking} />
+          {/* Standardized CTA Bar Below Case Studies Card Grid */}
+          <CaseStudiesPortfolioCta />
         </div>
       </section>
 

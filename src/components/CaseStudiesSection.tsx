@@ -4,22 +4,18 @@ import type { CaseStudy } from '../data/caseStudies';
 import { CASE_STUDIES } from '../data/caseStudies';
 import {
   trackCaseStudyClick,
-  trackCtaClick,
-  trackWhatsAppClick,
 } from '../utils/tracking';
 import {
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  ShieldCheck,
 } from 'lucide-react';
 import { CaseStudyImageFrame } from './ui/CaseStudyImageFrame';
 
 interface CaseStudiesSectionProps {
   onSelectCaseStudy: (caseStudy: CaseStudy) => void;
-  onOpenBooking: () => void;
+  onOpenBooking?: () => void;
 }
 
 type Category =
@@ -80,7 +76,6 @@ const getTrackingLogo = (project: CaseStudy): { src: string; name: string } => {
 
 export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
   onSelectCaseStudy,
-  onOpenBooking,
 }) => {
   const [filter, setFilter] = useState<Category>('All');
   const [showAllProjects, setShowAllProjects] = useState(false);
@@ -553,60 +548,6 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
             </button>
           </div>
         )}
-
-        {/* ===================================================================
-            7. BOTTOM CONSULTATION CTA BAR
-        =================================================================== */}
-        <div className="mt-10 sm:mt-12 rounded-[24px] bg-white border border-zinc-200/90 p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xs">
-          <div className="flex items-start sm:items-center gap-4 text-center sm:text-left">
-            <div className="w-12 h-12 rounded-2xl bg-[#FAFAFA] border border-zinc-200/90 flex items-center justify-center text-emerald-600 shrink-0 hidden sm:flex">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="font-display font-bold text-base sm:text-lg text-[#09090B] leading-snug">
-                Ready to Turn Your Ad Spend Into Profitable Growth?
-              </h3>
-              <p className="text-xs sm:text-sm text-zinc-600 mt-1 max-w-2xl leading-relaxed">
-                Let&apos;s discuss your business goals, identify growth
-                opportunities, and build a performance-driven advertising
-                strategy tailored to your business.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                trackCtaClick({
-                  ctaText: 'Book Free Strategy Call',
-                  ctaLocation: 'case_studies_section',
-                });
-                onOpenBooking();
-              }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-display font-bold transition-colors cursor-pointer"
-            >
-              <span>Book Free Strategy Call</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <a
-              href="https://wa.me/8801911184235?text=Hello%20Zahidul%2C%20I%20would%20like%20to%20discuss%20a%20marketing%20project."
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackWhatsAppClick({
-                  buttonText: 'Chat on WhatsApp',
-                  buttonLocation: 'case_studies_section',
-                  linkUrl: 'https://wa.me/8801911184235',
-                })
-              }
-              className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-[#FAFAFA] hover:bg-zinc-100 border border-zinc-300 text-[#09090B] text-xs sm:text-sm font-display font-semibold transition-colors"
-            >
-              <span>Chat on WhatsApp</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );

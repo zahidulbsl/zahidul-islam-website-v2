@@ -5,12 +5,7 @@ import {
   Rocket,
   TrendingUp,
   CheckCircle2,
-  ArrowRight,
-  ArrowUpRight,
-  Sparkles,
 } from 'lucide-react';
-import { scrollToSection } from '../utils/scroll';
-import { trackCtaClick, trackWhatsAppClick } from '../utils/tracking';
 
 interface WorkProcessSectionProps {
   onOpenBooking?: () => void;
@@ -80,10 +75,7 @@ const steps = [
   },
 ];
 
-export const WorkProcessSection: React.FC<WorkProcessSectionProps> = ({
-  onOpenBooking,
-  onRequestAudit,
-}) => {
+export const WorkProcessSection: React.FC<WorkProcessSectionProps> = () => {
   const [activeProcessSlide, setActiveProcessSlide] = useState(0);
   const processSliderRef = useRef<HTMLDivElement>(null);
 
@@ -118,14 +110,6 @@ export const WorkProcessSection: React.FC<WorkProcessSectionProps> = ({
         behavior: 'smooth',
       });
       setActiveProcessSlide(index);
-    }
-  };
-
-  const handleAuditClick = () => {
-    if (onRequestAudit) {
-      onRequestAudit();
-    } else {
-      scrollToSection('contact');
     }
   };
 
@@ -184,8 +168,7 @@ export const WorkProcessSection: React.FC<WorkProcessSectionProps> = ({
               <article
                 key={step.stepNumber}
                 data-process-card="true"
-                onClick={onOpenBooking}
-                className={`group relative overflow-hidden w-[85vw] max-w-[345px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink ${gridSpan} rounded-[24px] sm:rounded-[28px] border p-5 sm:p-8 lg:p-9 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 cursor-pointer ${
+                className={`group relative overflow-hidden w-[85vw] max-w-[345px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink ${gridSpan} rounded-[24px] sm:rounded-[28px] border p-5 sm:p-8 lg:p-9 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
                   featured
                     ? 'bg-[#09090B] border-zinc-800 text-white shadow-[0_20px_50px_-15px_rgba(9,9,11,0.35)]'
                     : 'bg-white border-zinc-200/90 hover:border-zinc-400 text-[#09090B] shadow-[0_12px_32px_-10px_rgba(9,9,11,0.05)]'
@@ -306,77 +289,6 @@ export const WorkProcessSection: React.FC<WorkProcessSectionProps> = ({
                 }`}
               />
             ))}
-          </div>
-        </div>
-
-        {/* 3. PREMIUM CONVERSION CTA BANNER */}
-        <div className="mt-10 sm:mt-12">
-          <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-[#090B10] border border-zinc-800 px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14 text-white shadow-[0_24px_60px_-18px_rgba(9,9,11,0.3)]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-28 -right-24 w-80 h-80 rounded-full bg-emerald-500/12 blur-3xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-28 -left-24 w-72 h-72 rounded-full bg-sky-500/10 blur-3xl"
-            />
-
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-              <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono text-[11px] font-semibold text-emerald-300 mb-4">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Next Step</span>
-                </span>
-
-                <h3 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white tracking-[-0.025em] leading-[1.15]">
-                  Ready to Get More From Your{' '}
-                  <span className="font-serif italic font-normal text-emerald-300">
-                    Advertising?
-                  </span>
-                </h3>
-
-                <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-zinc-300">
-                  Your next stage of growth starts with the right strategy.
-                  Let&apos;s identify what&apos;s holding your campaigns back
-                  and find opportunities to improve lead quality, conversion
-                  tracking, and advertising performance.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    trackCtaClick({
-                      ctaText: 'Request an Ads Audit',
-                      ctaLocation: 'work_process_section',
-                    });
-                    handleAuditClick();
-                  }}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-100 text-[#09090B] text-xs sm:text-sm font-display font-bold transition-all cursor-pointer shadow-lg"
-                >
-                  <span>Request an Ads Audit</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <a
-                  href="https://wa.me/8801911184235?text=Hello%20Zahidul%2C%20I%20would%20like%20to%20discuss%20a%20marketing%20project."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackWhatsAppClick({
-                      buttonText: 'WhatsApp Me',
-                      buttonLocation: 'work_process_section',
-                      linkUrl: 'https://wa.me/8801911184235',
-                    })
-                  }
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-white text-xs sm:text-sm font-display font-semibold transition-all cursor-pointer"
-                >
-                  <span>WhatsApp Me</span>
-                  <ArrowUpRight className="w-4 h-4 text-emerald-300" />
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>

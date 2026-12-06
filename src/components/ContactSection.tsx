@@ -404,9 +404,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </span>
 
             <h2 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.5rem] text-[#09090B] tracking-[-0.03em] leading-[1.08]">
-              Ready to Make Your Advertising{' '}
+              Share Your Project.{' '}
               <span className="font-serif italic font-normal text-[#09090B] block sm:inline">
-                Work Smarter?
+                Get a Clear Plan.
               </span>
             </h2>
 
@@ -447,9 +447,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 {/* Natural, Client-Focused Headline & Introduction */}
                 <div>
                   <h3 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-[-0.025em] leading-[1.15]">
-                    Let&apos;s Talk About Your{' '}
+                    Speak Directly With{' '}
                     <span className="font-serif italic font-normal text-emerald-300">
-                      Next Campaign.
+                      Your Specialist.
                     </span>
                   </h3>
                   <p className="mt-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">

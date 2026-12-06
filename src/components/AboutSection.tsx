@@ -257,7 +257,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 href="/case-studies/"
                 onClick={(e) => {
                   trackCtaClick({
-                    ctaText: 'Explore Case Studies',
+                    ctaText: 'See Client Results',
                     ctaLocation: 'about_section',
                   });
                   if (
@@ -274,7 +274,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 }}
                 className="group inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#FAFAFA] hover:bg-zinc-100 border border-zinc-300 text-[#09090B] font-display font-semibold text-xs sm:text-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
               >
-                <span>Explore Case Studies</span>
+                <span>See Client Results</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
               </a>
             </div>
