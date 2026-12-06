@@ -361,24 +361,24 @@
 }
 
 .reviews-row-ltr {
-  animation: reviews-marquee-ltr 92s linear infinite;
+  animation: reviews-marquee-ltr 72s linear infinite;
 }
 
 .reviews-row-rtl {
-  animation: reviews-marquee-rtl 92s linear infinite;
+  animation: reviews-marquee-rtl 72s linear infinite;
 }
 
 @media (max-width: 1024px) {
   .reviews-row-ltr,
   .reviews-row-rtl {
-    animation-duration: 82s;
+    animation-duration: 64s;
   }
 }
 
 @media (max-width: 640px) {
   .reviews-row-ltr,
   .reviews-row-rtl {
-    animation-duration: 64s;
+    animation-duration: 54s;
   }
 }
 

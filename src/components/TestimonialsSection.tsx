@@ -41,7 +41,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ review }) => {
   return (
     <article
       data-testimonial-card="true"
-      className="w-[312px] min-[390px]:w-[336px] sm:w-[480px] h-[496px] sm:h-[468px] shrink-0 rounded-[22px] sm:rounded-[24px] bg-[#FAFAFA] hover:bg-white border border-zinc-200/90 hover:border-zinc-300 p-4 sm:p-6 flex flex-col justify-between text-left shadow-[0_8px_24px_-12px_rgba(9,9,11,0.06)] transition-colors duration-200 cursor-default overflow-hidden select-none"
+      className="w-[276px] h-[276px] min-[390px]:w-[288px] min-[390px]:h-[288px] sm:w-[312px] sm:h-[312px] aspect-square shrink-0 rounded-[22px] sm:rounded-[24px] bg-[#FAFAFA] hover:bg-white border border-zinc-200/90 hover:border-zinc-300 p-4 sm:p-5 flex flex-col justify-between text-left shadow-[0_8px_24px_-12px_rgba(9,9,11,0.06)] transition-colors duration-200 cursor-default overflow-hidden select-none"
     >
       <div className="flex flex-col flex-1 min-h-0">
         {/* Top Header: Left = Industry Label | Right = Existing Rating/Verified Element */}
@@ -82,19 +82,19 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ review }) => {
           )}
         </div>
 
-        {/* Complete Genuine Client Review Text (No truncation or ellipses) */}
+        {/* Middle Section: Complete Balanced Review Text (Vertically Balanced, No Clipping/Ellipsis) */}
         <div
           data-review-text-box="true"
-          className="mt-3 sm:mt-3.5 flex-1 min-h-0"
+          className="mt-3 flex-1 min-h-0 flex items-center"
         >
-          <p className="font-sans text-[12px] sm:text-[13.5px] leading-[1.54] sm:leading-[1.58] text-zinc-700">
+          <p className="font-sans text-[12px] min-[390px]:text-[12.5px] sm:text-[13.5px] leading-[1.5] sm:leading-[1.55] text-zinc-700">
             “{review.quote}”
           </p>
         </div>
       </div>
 
-      {/* Bottom Reviewer Row: Avatar + Reviewer Name + Supported Service Category Directly Underneath */}
-      <div className="mt-3 sm:mt-4 pt-3 sm:pt-3.5 border-t border-zinc-200/80 h-[3.1rem] sm:h-[3.4rem] flex items-center gap-3 shrink-0 min-w-0">
+      {/* Bottom Reviewer Row: Avatar + Verified Client + Service Category Directly Underneath */}
+      <div className="mt-3 pt-3 border-t border-zinc-200/80 flex items-center gap-3 shrink-0 min-w-0">
         <img
           src={review.avatarUrl}
           alt={
@@ -117,14 +117,12 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ review }) => {
           >
             {review.clientName}
           </div>
-          {review.serviceCategory && (
-            <div
-              data-reviewer-service="true"
-              className="text-[11px] sm:text-xs text-zinc-500 font-medium truncate mt-0.5 leading-tight"
-            >
-              {review.serviceCategory}
-            </div>
-          )}
+          <div
+            data-reviewer-service="true"
+            className="text-[11px] sm:text-xs text-zinc-500 font-medium truncate mt-0.5 leading-tight"
+          >
+            {review.serviceCategory}
+          </div>
         </div>
       </div>
     </article>
