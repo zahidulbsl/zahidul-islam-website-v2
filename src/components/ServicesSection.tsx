@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { SERVICES, ServiceItem } from '../data/services';
 import { trackCtaClick, trackServiceClick } from '../utils/tracking';
 import {
@@ -80,6 +80,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onSelectCaseStudyBySlug,
   onSelectServiceForInquiry,
 }) => {
+  const prefersReducedMotion = useReducedMotion();
   const [selectedServiceIndex, setSelectedServiceIndex] = useState<
     number | null
   >(null);
@@ -402,298 +403,433 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               });
               onOpenBooking();
             }}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-100 text-[#09090B] font-display font-bold text-xs sm:text-sm transition-all cursor-pointer shrink-0 shadow-lg"
+            className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-100 text-[#09090B] font-display font-bold text-xs sm:text-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5 cursor-pointer shrink-0 shadow-lg w-full sm:w-auto"
           >
             <span>Inquire About Services</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
           </button>
         </div>
       </div>
 
       {/* ===================================================================
-          4. COMPLETELY REDESIGNED SERVICE DETAIL POPUP / MODAL (Section 6.1)
+          4. REFINED SERVICE DETAIL POPUP / MODAL
       =================================================================== */}
       {selectedService &&
         selectedServiceIndex !== null &&
         typeof document !== 'undefined' &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 overflow-hidden"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${selectedService.title} service details`}
-          >
-            {/* Backdrop */}
-            <div
-              className="fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer touch-none"
-              onClick={() => setSelectedServiceIndex(null)}
-              aria-label="Close service modal backdrop"
-            />
+        (() => {
+          const activeMeta =
+            SERVICE_META[selectedServiceIndex % SERVICE_META.length];
+          const ActiveServiceIcon = activeMeta.icon;
 
-            {/* Editorial Modal Container (High-Contrast Light Dossier with Dark Architectural Header) */}
+          return createPortal(
             <div
-              data-lenis-prevent="true"
-              className="relative z-10 w-full max-w-4xl max-h-[90vh] flex flex-col rounded-[26px] sm:rounded-[32px] bg-white text-[#09090B] border border-zinc-200 shadow-[0_30px_90px_rgba(0,0,0,0.65)] overflow-hidden overscroll-contain"
+              className="fixed inset-0 z-[99999] flex items-center justify-center p-2 sm:p-5 lg:p-6 overflow-hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${selectedService.title} service details`}
             >
-              {/* 1. STICKY TOP NAVIGATION BAR */}
-              <div className="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-8 py-4 bg-[#090B10] text-white border-b border-white/10 z-20">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-mono text-xs font-bold text-emerald-300 shrink-0">
-                    Service {selectedService.number} / 06
-                  </span>
-                  <span className="font-serif italic text-xs sm:text-sm text-zinc-300 truncate hidden sm:inline">
-                    {
-                      SERVICE_META[selectedServiceIndex % SERVICE_META.length]
-                        .eyebrow
-                    }
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={handlePrevService}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer"
-                    title="Previous Service (Arrow Left)"
-                    aria-label="Previous Service"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Prev</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleNextService}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer"
-                    title="Next Service (Arrow Right)"
-                    aria-label="Next Service"
-                  >
-                    <span className="hidden sm:inline">Next</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedServiceIndex(null)}
-                    className="p-2 rounded-full bg-white/[0.08] hover:bg-white text-zinc-200 hover:text-[#09090B] border border-white/15 transition-colors cursor-pointer ml-1"
-                    title="Close Modal (Escape)"
-                    aria-label="Close service modal"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* 2. SCROLLABLE MODAL BODY */}
+              {/* Backdrop */}
               <div
-                ref={serviceModalContentRef}
+                className="fixed inset-0 bg-black/82 backdrop-blur-md cursor-pointer touch-none"
+                onClick={() => setSelectedServiceIndex(null)}
+                aria-label="Close service modal backdrop"
+              />
+
+              {/* Editorial Modal Container (High-Contrast Light Dossier with Dark Architectural Header) */}
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, scale: 1, y: 0 }
+                    : { opacity: 0, scale: 0.97, y: 12 }
+                }
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.28,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                data-service-modal="true"
                 data-lenis-prevent="true"
-                className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y p-5 sm:p-8 lg:p-10 space-y-7 [-webkit-overflow-scrolling:touch]"
+                className="relative z-10 w-full max-w-4xl max-h-[94dvh] sm:max-h-[90vh] flex flex-col rounded-[22px] sm:rounded-[30px] bg-white text-[#09090B] border border-zinc-200 shadow-[0_32px_95px_rgba(0,0,0,0.7)] overflow-hidden overscroll-contain"
               >
-                {/* Hero Header inside Modal */}
-                <div className="rounded-[24px] bg-[#0B0D14] text-white p-6 sm:p-8 border border-zinc-900 relative overflow-hidden">
-                  <div className="relative z-10">
-                    <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Zahidul Islam · Direct Specialist Service</span>
-                    </div>
+                {/* 1. STICKY TOP NAVIGATION BAR */}
+                <div className="shrink-0 flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-7 py-3 sm:py-3.5 bg-[#090B10] text-white border-b border-white/10 z-20">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="px-2.5 sm:px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-mono text-[11px] sm:text-xs font-bold text-emerald-300 shrink-0 tabular-nums">
+                      Service {selectedService.number} / 06
+                    </span>
+                    <span className="hidden min-[420px]:inline font-serif italic text-xs sm:text-sm text-zinc-300 truncate">
+                      {activeMeta.eyebrow}
+                    </span>
+                  </div>
 
-                    <h3 className="font-display font-bold text-2xl sm:text-4xl text-white tracking-[-0.025em] leading-tight">
-                      {selectedService.title}
-                    </h3>
+                  <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={handlePrevService}
+                      className="inline-flex items-center justify-center gap-1 w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer"
+                      title="Previous Service (Arrow Left)"
+                      aria-label="Previous Service"
+                    >
+                      <ChevronLeft className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                      <span className="hidden sm:inline">Prev</span>
+                    </button>
 
-                    <p className="mt-2.5 text-sm sm:text-base font-medium text-emerald-300">
-                      {selectedService.categoryHeadline}
-                    </p>
+                    <button
+                      type="button"
+                      onClick={handleNextService}
+                      className="inline-flex items-center justify-center gap-1 w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono text-zinc-200 hover:text-white transition-colors cursor-pointer"
+                      title="Next Service (Arrow Right)"
+                      aria-label="Next Service"
+                    >
+                      <span className="hidden sm:inline">Next</span>
+                      <ChevronRight className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                    </button>
 
-                    <p className="mt-3 text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-3xl">
-                      {selectedService.detailedOverview}
-                    </p>
-
-                    {/* Tools & Platforms Pills */}
-                    <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 mr-1">
-                        Platforms &amp; Tools:
-                      </span>
-                      {selectedService.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 font-mono text-[11px] text-zinc-200"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedServiceIndex(null)}
+                      className="w-9 h-9 flex items-center justify-center rounded-full bg-white/[0.08] hover:bg-white text-zinc-200 hover:text-[#09090B] border border-white/15 transition-colors cursor-pointer ml-0.5 sm:ml-1"
+                      title="Close Modal (Escape)"
+                      aria-label="Close service modal"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
 
-                {/* Two-Column Breakdown: What I Do & What You'll Receive */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {/* What I Do */}
-                  <div className="rounded-[22px] bg-[#FAFAFA] border border-zinc-200/90 p-5 sm:p-6">
-                    <div className="flex items-center justify-between mb-4 pb-3 border-b border-zinc-200/80">
-                      <h4 className="font-display font-bold text-base sm:text-lg text-[#09090B]">
-                        What I Do
-                      </h4>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                        Execution Scope
-                      </span>
-                    </div>
+                {/* 2. SCROLLABLE MODAL BODY */}
+                <div
+                  ref={serviceModalContentRef}
+                  data-lenis-prevent="true"
+                  className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y p-4 sm:p-7 lg:p-8 space-y-5 sm:space-y-6 [-webkit-overflow-scrolling:touch]"
+                >
+                  {/* Hero Header inside Modal */}
+                  <div className="rounded-[20px] sm:rounded-[24px] bg-[#0B0D14] text-white p-5 sm:p-7 lg:p-8 border border-zinc-900 relative overflow-hidden">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/45 to-transparent"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-dot-matrix-dark opacity-30 [mask-image:radial-gradient(ellipse_70%_70%_at_90%_15%,#000_10%,transparent_80%)]"
+                    />
 
-                    <ul className="space-y-3">
-                      {selectedService.coreCapabilities.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                          <span className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
-                            {item}
+                    <div className="relative z-10">
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5 sm:mb-4">
+                        <div className="inline-flex items-center gap-2.5">
+                          <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/[0.06] border border-white/12 flex items-center justify-center text-emerald-300 shrink-0">
+                            <ActiveServiceIcon className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
                           </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                          <div className="inline-flex items-center gap-1.5 text-[10.5px] sm:text-xs font-mono uppercase tracking-[0.12em] text-emerald-400">
+                            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                            <span>Zahidul Islam · Direct Specialist Service</span>
+                          </div>
+                        </div>
 
-                  {/* What You'll Receive */}
-                  <div className="rounded-[22px] bg-[#FAFAFA] border border-zinc-200/90 p-5 sm:p-6">
-                    <div className="flex items-center justify-between mb-4 pb-3 border-b border-zinc-200/80">
-                      <h4 className="font-display font-bold text-base sm:text-lg text-[#09090B]">
-                        What You&apos;ll Receive
-                      </h4>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                        Client Deliverables
-                      </span>
-                    </div>
-
-                    <ul className="space-y-3">
-                      {selectedService.deliverables.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                          <span className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
-                            {item}
+                        <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10">
+                          <img
+                            src={activeMeta.logo}
+                            alt=""
+                            aria-hidden="true"
+                            width={14}
+                            height={14}
+                            className="w-3.5 h-3.5 object-contain shrink-0"
+                          />
+                          <span className="font-mono text-[11px] text-zinc-200">
+                            {selectedService.proof.metric}
                           </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                        </div>
+                      </div>
 
-                {/* Relevant Campaign Result & Related Case Study Link */}
-                {selectedService.proof && (
-                  <div className="rounded-[22px] bg-emerald-50/70 border border-emerald-200/90 p-5 sm:p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
-                        <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                        <span>{selectedService.proof.label}</span>
-                      </span>
+                      <h3 className="font-display font-bold text-xl min-[390px]:text-2xl sm:text-3xl lg:text-[2.2rem] text-white tracking-[-0.025em] leading-[1.15] [text-wrap:balance]">
+                        {selectedService.title}
+                      </h3>
 
-                      {selectedService.relatedCaseStudySlugs?.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const slug =
-                              selectedService.relatedCaseStudySlugs[0];
-                            setSelectedServiceIndex(null);
-                            onSelectCaseStudyBySlug(slug);
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white font-display font-bold text-xs transition-colors cursor-pointer"
-                        >
-                          <span>Inspect Related Case Study</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
+                      <p className="mt-2.5 text-[13.5px] sm:text-base font-medium text-emerald-300 leading-snug">
+                        {selectedService.categoryHeadline}
+                      </p>
+
+                      <p className="mt-3 text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-3xl">
+                        {selectedService.detailedOverview}
+                      </p>
+
+                      {/* Key Outcomes Strip */}
+                      {selectedService.keyOutcomes.length > 0 && (
+                        <div className="mt-4 sm:mt-5 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          {selectedService.keyOutcomes.map((outcome) => (
+                            <div
+                              key={outcome}
+                              className="flex items-center gap-2 rounded-xl bg-white/[0.04] border border-white/[0.08] px-3 py-2 text-xs font-medium text-zinc-200"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />
+                              <span className="truncate">{outcome}</span>
+                            </div>
+                          ))}
+                        </div>
                       )}
-                    </div>
 
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-                      <div className="shrink-0">
-                        <div className="font-display font-extrabold text-3xl sm:text-4xl text-[#09090B] tracking-tight">
-                          {selectedService.proof.metric}
-                        </div>
-                        <div className="text-xs font-semibold text-emerald-900 mt-0.5">
-                          {selectedService.proof.title}
-                        </div>
-                      </div>
-
-                      <div className="hidden sm:block w-px h-12 bg-emerald-300/70" />
-
-                      <div className="flex-1">
-                        <p className="text-xs sm:text-sm text-zinc-800 leading-relaxed">
-                          {selectedService.proof.description}
-                        </p>
-                        <p className="text-[11px] text-zinc-500 mt-1.5">
-                          {selectedService.proof.note}
-                        </p>
+                      {/* Tools & Platforms Pills */}
+                      <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 mr-1">
+                          Platforms &amp; Tools:
+                        </span>
+                        {selectedService.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 font-mono text-[10.5px] sm:text-[11px] text-zinc-200"
+                          >
+                            {tech}
+                          </span>
+                        ))}
                       </div>
                     </div>
                   </div>
-                )}
 
-                {/* Problems Addressed */}
-                <div className="rounded-[22px] bg-[#FAFAFA] border border-zinc-200/90 p-5 sm:p-6">
-                  <h4 className="font-display font-bold text-base sm:text-lg text-[#09090B] mb-4">
-                    Common Challenges This Service Solves
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {selectedService.businessChallenges
-                      .slice(0, 4)
-                      .map((challenge) => (
-                        <div
-                          key={challenge}
-                          className="p-3.5 rounded-xl bg-white border border-zinc-200/80 flex items-start gap-2.5 text-xs sm:text-sm text-zinc-700 leading-relaxed"
-                        >
-                          <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mt-1.5" />
-                          <span>{challenge}</span>
+                  {/* Two-Column Breakdown: What I Do & What You'll Receive */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    {/* What I Do */}
+                    <div className="rounded-[20px] sm:rounded-[22px] bg-[#FAFAFA] border border-zinc-200/90 p-4 sm:p-6">
+                      <div className="flex items-center justify-between mb-3.5 sm:mb-4 pb-3 border-b border-zinc-200/80">
+                        <h4 className="font-display font-bold text-base sm:text-lg text-[#09090B]">
+                          What I Do
+                        </h4>
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                          Execution Scope
+                        </span>
+                      </div>
+
+                      <ul className="space-y-2.5 sm:space-y-3">
+                        {selectedService.coreCapabilities.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                            <span className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
+                              {item}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* What You'll Receive */}
+                    <div className="rounded-[20px] sm:rounded-[22px] bg-[#FAFAFA] border border-zinc-200/90 p-4 sm:p-6">
+                      <div className="flex items-center justify-between mb-3.5 sm:mb-4 pb-3 border-b border-zinc-200/80">
+                        <h4 className="font-display font-bold text-base sm:text-lg text-[#09090B]">
+                          What You&apos;ll Receive
+                        </h4>
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                          Client Deliverables
+                        </span>
+                      </div>
+
+                      <ul className="space-y-2.5 sm:space-y-3">
+                        {selectedService.deliverables.map((item, idx) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <span className="w-5 h-5 rounded-md bg-white border border-zinc-200/90 font-mono text-[10px] font-bold text-[#09090B] flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <span className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
+                              {item}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Step-by-Step Execution Approach */}
+                  {selectedService.strategicApproach.length > 0 && (
+                    <div className="rounded-[20px] sm:rounded-[22px] bg-[#FAFAFA] border border-zinc-200/90 p-4 sm:p-6">
+                      <div className="flex items-center justify-between mb-3.5 sm:mb-4 pb-3 border-b border-zinc-200/80">
+                        <h4 className="font-display font-bold text-base sm:text-lg text-[#09090B]">
+                          How Implementation Works
+                        </h4>
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                          4-Step Approach
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {selectedService.strategicApproach.map((step, idx) => (
+                          <div
+                            key={step}
+                            className="p-3.5 rounded-xl bg-white border border-zinc-200/80 flex items-start gap-3"
+                          >
+                            <span className="font-mono text-[11px] font-bold text-emerald-700 shrink-0 mt-0.5 tabular-nums">
+                              {String(idx + 1).padStart(2, '0')}
+                            </span>
+                            <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
+                              {step}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Relevant Campaign Result & Related Case Study Link */}
+                  {selectedService.proof && (
+                    <div className="rounded-[20px] sm:rounded-[22px] bg-emerald-50/70 border border-emerald-200/90 p-4 sm:p-6">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3.5">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span>{selectedService.proof.label}</span>
+                        </span>
+
+                        {selectedService.relatedCaseStudySlugs?.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const slug =
+                                selectedService.relatedCaseStudySlugs[0];
+                              setSelectedServiceIndex(null);
+                              onSelectCaseStudyBySlug(slug);
+                            }}
+                            className="group w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white font-display font-bold text-xs transition-all duration-200 motion-safe:hover:-translate-y-0.5 cursor-pointer shrink-0"
+                          >
+                            <span>Inspect Related Case Study</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-6">
+                        <div className="shrink-0">
+                          <div className="font-display font-extrabold text-2xl sm:text-4xl text-[#09090B] tracking-tight">
+                            {selectedService.proof.metric}
+                          </div>
+                          <div className="text-xs font-semibold text-emerald-900 mt-0.5">
+                            {selectedService.proof.title}
+                          </div>
                         </div>
-                      ))}
+
+                        <div className="hidden sm:block w-px h-12 bg-emerald-300/70" />
+
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs sm:text-sm text-zinc-800 leading-relaxed">
+                            {selectedService.proof.description}
+                          </p>
+                          <p className="text-[11px] text-zinc-500 mt-1.5">
+                            {selectedService.proof.note}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Challenges Addressed & Ideal Client Fit */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+                    <div className="lg:col-span-7 rounded-[20px] sm:rounded-[22px] bg-[#FAFAFA] border border-zinc-200/90 p-4 sm:p-6">
+                      <h4 className="font-display font-bold text-base sm:text-lg text-[#09090B] mb-3.5">
+                        Common Challenges This Service Solves
+                      </h4>
+                      <div className="space-y-2.5">
+                        {selectedService.businessChallenges
+                          .slice(0, 4)
+                          .map((challenge, idx) => (
+                            <div
+                              key={challenge}
+                              className="p-3 rounded-xl bg-white border border-zinc-200/80 flex items-start gap-2.5 text-xs sm:text-sm text-zinc-700 leading-relaxed"
+                            >
+                              <span className="font-mono text-[10px] font-bold text-zinc-400 shrink-0 mt-0.5 tabular-nums">
+                                {String(idx + 1).padStart(2, '0')}
+                              </span>
+                              <span>{challenge}</span>
+                            </div>
+                          ))}
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-5 rounded-[20px] sm:rounded-[22px] bg-[#FAFAFA] border border-zinc-200/90 p-4 sm:p-6 flex flex-col justify-between gap-4">
+                      <div>
+                        <h4 className="font-display font-bold text-base sm:text-lg text-[#09090B] mb-2.5">
+                          Best Suited For
+                        </h4>
+                        <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
+                          {selectedService.targetAudience}
+                        </p>
+                      </div>
+
+                      <div className="pt-3.5 border-t border-zinc-200/80">
+                        <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-2.5">
+                          Working Standards
+                        </span>
+                        <ul className="space-y-2">
+                          {selectedService.clientExpectations.map((exp) => (
+                            <li
+                              key={exp}
+                              className="flex items-start gap-2 text-xs text-zinc-700 leading-relaxed"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                              <span>{exp}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Honest Expectations Box */}
+                  <div className="rounded-[18px] sm:rounded-[20px] bg-zinc-100/80 border border-zinc-200/90 p-4 sm:p-5 flex items-start gap-3">
+                    <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <p className="text-xs text-zinc-600 leading-relaxed">
+                      <strong className="text-[#09090B]">
+                        Transparent Collaboration:
+                      </strong>{' '}
+                      Available as a one-time setup or ongoing monthly management.
+                      While no ethical specialist can guarantee a fixed number of
+                      leads, sales, or ROAS—because outcomes depend on market
+                      demand, offer, pricing, and budget—you receive direct senior
+                      execution, clean conversion tracking, and disciplined
+                      optimization.
+                    </p>
                   </div>
                 </div>
 
-                {/* Honest Expectations Box */}
-                <div className="rounded-[20px] bg-zinc-100/80 border border-zinc-200/90 p-4 sm:p-5 flex items-start gap-3">
-                  <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <p className="text-xs text-zinc-600 leading-relaxed">
-                    <strong className="text-[#09090B]">
-                      Transparent Collaboration:
-                    </strong>{' '}
-                    Available as a one-time setup or ongoing monthly management.
-                    While no ethical specialist can guarantee a fixed number of
-                    leads, sales, or ROAS—because outcomes depend on market
-                    demand, offer, pricing, and budget—you receive direct senior
-                    execution, clean conversion tracking, and disciplined
-                    optimization.
-                  </p>
+                {/* 3. STICKY MODAL FOOTER BAR */}
+                <div className="shrink-0 px-3.5 sm:px-7 py-3 sm:py-4 bg-[#FAFAFA] border-t border-zinc-200 flex items-center justify-between gap-2.5 sm:gap-3">
+                  <span className="hidden sm:inline font-mono text-xs text-zinc-500 truncate">
+                    Direct execution by {OFFICIAL_CREDENTIALS.brandName} ·{' '}
+                    {OFFICIAL_CREDENTIALS.freelancerStatus} (
+                    {OFFICIAL_CREDENTIALS.upworkJssShort} Upwork JSS)
+                  </span>
+
+                  <div className="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedServiceIndex(null)}
+                      className="min-h-[44px] sm:min-h-0 px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-100 border border-zinc-300 text-xs sm:text-sm font-display font-semibold text-zinc-700 transition-colors cursor-pointer shrink-0"
+                    >
+                      Close
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        trackCtaClick({
+                          ctaText: `Inquire About ${selectedService.title}`,
+                          ctaLocation: 'service_detail_modal',
+                        });
+                        handleInquireFromModal(selectedService.title);
+                      }}
+                      className="group min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-display font-bold transition-all duration-200 motion-safe:hover:-translate-y-0.5 cursor-pointer flex-1 sm:flex-initial whitespace-nowrap"
+                    >
+                      <span>
+                        Inquire About{' '}
+                        <span className="hidden sm:inline">
+                          {selectedService.title}
+                        </span>
+                        <span className="sm:hidden">This Service</span>
+                      </span>
+                      <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-
-              {/* 3. STICKY MODAL FOOTER BAR */}
-              <div className="shrink-0 px-5 sm:px-8 py-4 bg-[#FAFAFA] border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span className="font-mono text-xs text-zinc-500">
-                  Direct execution by {OFFICIAL_CREDENTIALS.brandName} · {OFFICIAL_CREDENTIALS.freelancerStatus} ({OFFICIAL_CREDENTIALS.upworkJssShort} Upwork JSS)
-                </span>
-
-                <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedServiceIndex(null)}
-                    className="px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-100 border border-zinc-300 text-xs sm:text-sm font-display font-semibold text-zinc-700 transition-colors cursor-pointer"
-                  >
-                    Close
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleInquireFromModal(selectedService.title)
-                    }
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-display font-bold transition-colors cursor-pointer flex-1 sm:flex-initial"
-                  >
-                    <span>Inquire About {selectedService.title}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+              </motion.div>
+            </div>,
+            document.body
+          );
+        })()}
     </section>
   );
 };

@@ -268,10 +268,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                 });
                 onOpenBooking?.();
               }}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white font-display font-bold text-xs sm:text-sm transition-all cursor-pointer shrink-0 shadow-sm w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white font-display font-bold text-xs sm:text-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5 cursor-pointer shrink-0 shadow-sm w-full sm:w-auto"
             >
               <span>Schedule a Strategy Call</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5" />
             </button>
           </div>
         </div>

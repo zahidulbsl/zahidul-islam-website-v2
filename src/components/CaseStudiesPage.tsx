@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  Home,
   ShieldCheck,
 } from 'lucide-react';
 import type { CaseStudy } from '../data/caseStudies';
@@ -16,10 +15,9 @@ import {
   PORTFOLIO_FILTER_CATEGORIES,
   type PortfolioFilterCategory,
   filterCaseStudies,
-  getTrackingBadge,
   partitionVisibleCaseStudies,
 } from '../utils/caseStudyFilters';
-import { trackCaseStudyClick, trackCtaClick } from '../utils/tracking';
+import { trackCaseStudyClick } from '../utils/tracking';
 import { TestimonialsSection } from './TestimonialsSection';
 import { ContactSection } from './ContactSection';
 import { ContactAnnouncementBanner } from './ContactAnnouncementBanner';
@@ -30,14 +28,13 @@ import { CaseStudyImageFrame } from './ui/CaseStudyImageFrame';
 interface CaseStudiesPageProps {
   onSelectCaseStudy: (caseStudy: CaseStudy) => void;
   onOpenBooking: () => void;
-  onNavigateHome: () => void;
+  onNavigateHome?: () => void;
   initialService?: string;
 }
 
 export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
   onSelectCaseStudy,
   onOpenBooking,
-  onNavigateHome,
   initialService,
 }) => {
   const prefersReducedMotion = useReducedMotion();
@@ -79,7 +76,6 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
   const revealAnimate = { opacity: 1, y: 0 };
 
   const renderCaseStudyCard = (project: CaseStudy, renderIndex: number) => {
-    const trackingBadge = getTrackingBadge(project);
     const originalPosition =
       PORTFOLIO_PROJECTS.findIndex((c) => c.id === project.id) + 1;
     const formattedIndex = String(originalPosition).padStart(2, '0');
@@ -110,7 +106,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
             fallbackTitle={project.title}
             fallbackMetric={project.primaryMetric}
             loading={renderIndex < 3 ? 'eager' : 'lazy'}
-            className="rounded-[14px] sm:rounded-[18px] border border-zinc-900/10 mb-3.5 sm:mb-4"
+            className="rounded-[14px] sm:rounded-[18px] border border-zinc-900/10"
           >
             {/* Case Index Badge */}
             <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#090B10]/85 backdrop-blur-md border border-white/15 font-mono text-[10px] text-zinc-200 tabular-nums">
@@ -118,34 +114,21 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
             </span>
           </CaseStudyImageFrame>
 
-          {/* 2. CATEGORY & TRACKING METADATA ROW */}
-          <div className="h-5 flex items-center justify-between gap-2 mb-2.5 sm:mb-3 min-w-0">
-            <div className="flex items-center gap-1.5 min-w-0 flex-1 text-xs">
-              <span className="font-serif italic text-[13px] sm:text-sm text-zinc-700 truncate">
-                {project.clientIndustry}
-              </span>
-              <span aria-hidden="true" className="text-zinc-300 shrink-0">
-                ·
-              </span>
-              <span className="font-mono text-[10px] sm:text-[10.5px] font-medium text-emerald-700 truncate">
-                {project.category}
-              </span>
-            </div>
+          <div
+            aria-hidden="true"
+            className="my-3 sm:my-3.5 border-t border-zinc-200/80"
+          />
 
-            <span className="inline-flex items-center gap-1 text-[9.5px] sm:text-[10px] font-mono text-zinc-500 shrink-0 max-w-[46%] sm:max-w-none whitespace-nowrap">
-              <img
-                src={trackingBadge.src}
-                alt={trackingBadge.name}
-                width={12}
-                height={12}
-                className="w-3 h-3 object-contain shrink-0"
-              />
-              <span className="truncate">{trackingBadge.name}</span>
-            </span>
-          </div>
+          {/* 2. PROJECT TITLE */}
+          <h3 className="font-display font-bold text-[1.02rem] min-[390px]:text-[1.08rem] sm:text-[1.18rem] text-[#09090B] tracking-[-0.02em] leading-[1.35] line-clamp-2 min-h-[2.7em]">
+            {project.title}
+          </h3>
 
           {/* 3. DATA-FIRST VERIFIED METRIC STRIP */}
-          <div className="mb-2.5 sm:mb-3.5 min-h-[54px] sm:min-h-[60px] rounded-xl bg-[#FAFAFA] group-hover:bg-white border border-zinc-200/80 px-3 sm:px-3.5 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-3 transition-colors duration-300">
+          <div
+            data-case-metrics="true"
+            className="mt-2.5 sm:mt-3 min-h-[54px] sm:min-h-[60px] rounded-xl bg-[#FAFAFA] group-hover:bg-white border border-zinc-200/80 px-3 sm:px-3.5 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-3 transition-colors duration-300"
+          >
             <div className="min-w-0">
               <div className="font-display font-extrabold text-[1.22rem] sm:text-2xl text-[#09090B] tracking-[-0.025em] leading-none tabular-nums">
                 {project.primaryMetric}
@@ -156,7 +139,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
             </div>
 
             {project.secondaryMetric && (
-              <div className="text-right min-w-0 max-w-[54%] sm:max-w-none sm:shrink-0 pl-2.5 sm:pl-3 border-l border-zinc-200/90">
+              <div className="text-right min-w-0 max-w-[56%] sm:max-w-[58%] shrink-0 pl-2.5 sm:pl-3 border-l border-zinc-200/90">
                 <div className="font-display font-bold text-xs sm:text-sm text-[#09090B] leading-tight tabular-nums truncate">
                   {project.secondaryMetric}
                 </div>
@@ -169,13 +152,8 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
             )}
           </div>
 
-          {/* 4. PROJECT TITLE */}
-          <h3 className="font-display font-bold text-[1.02rem] min-[390px]:text-[1.08rem] sm:text-[1.18rem] text-[#09090B] tracking-[-0.02em] leading-[1.35] line-clamp-2 min-h-[2.7em]">
-            {project.title}
-          </h3>
-
-          {/* 5. SHORT DESCRIPTION */}
-          <p className="mt-1.5 sm:mt-2 text-[12.5px] sm:text-sm text-zinc-600 leading-[1.6] line-clamp-3 min-h-[4.8em]">
+          {/* 4. SHORT DESCRIPTION */}
+          <p className="mt-2.5 sm:mt-3 text-[12.5px] sm:text-sm text-zinc-600 leading-[1.6] line-clamp-3 min-h-[4.8em]">
             {project.summary}
           </p>
         </div>
@@ -266,56 +244,11 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
             </h1>
 
             <p className="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl mx-auto">
-              Documented Google Ads, Meta Ads, eCommerce, lead generation, and
-              conversion tracking campaigns—detailing the strategy,
-              implementation, and measurable business results behind each
-              engagement.
+              Explore documented Google Ads, Meta Ads, eCommerce, lead
+              generation, and conversion tracking campaigns. Discover the
+              strategies, implementations, and measurable business results behind
+              each project.
             </p>
-
-            {/* Primary (Book a Call) & Minimal Text-Link Secondary (Home Page) CTAs */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-4 sm:gap-5">
-              <button
-                type="button"
-                onClick={() => {
-                  trackCtaClick({
-                    ctaText: 'Book a Call',
-                    ctaLocation: 'case_studies_page_hero',
-                  });
-                  onOpenBooking();
-                }}
-                className="group relative inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl bg-white hover:bg-zinc-100 text-[#09090B] font-display font-bold text-sm sm:text-base border border-white shadow-[0_12px_35px_rgba(255,255,255,0.18)] transition-all duration-200 motion-safe:hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
-              >
-                <span>Book a Call</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
-              </button>
-
-              <a
-                href="/"
-                onClick={(e) => {
-                  trackCtaClick({
-                    ctaText: 'Home Page',
-                    ctaLocation: 'case_studies_page_hero',
-                  });
-                  if (
-                    e.metaKey ||
-                    e.ctrlKey ||
-                    e.shiftKey ||
-                    e.altKey ||
-                    e.button !== 0
-                  ) {
-                    return;
-                  }
-                  e.preventDefault();
-                  onNavigateHome();
-                }}
-                className="group inline-flex items-center gap-2 px-2 py-2 text-sm sm:text-[15px] font-display font-medium text-zinc-400 hover:text-white transition-colors duration-200 cursor-pointer whitespace-nowrap"
-              >
-                <Home className="w-4 h-4 text-zinc-500 group-hover:text-zinc-200 transition-colors duration-200" />
-                <span className="underline-offset-4 group-hover:underline">
-                  Home Page
-                </span>
-              </a>
-            </div>
           </motion.div>
 
           {/* Redesigned 5-Card Layered Hero Stats Showcase */}

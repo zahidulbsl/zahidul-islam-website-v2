@@ -94,33 +94,29 @@ export const Navbar: React.FC<NavbarProps> = ({
     currentRoute === 'case-studies' ? CASE_STUDIES_PATH : '#home'
   );
 
+  const isCaseStudiesPage = currentRoute === 'case-studies';
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const navTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const isProgrammaticScrollRef = useRef(false);
 
-  const showFloatingDock = currentRoute !== 'case-studies';
-
   useEffect(() => {
-    setActiveSection(
-      currentRoute === 'case-studies' ? CASE_STUDIES_PATH : '#home'
-    );
+    setActiveSection(isCaseStudiesPage ? '#portfolio-grid' : '#home');
     setMoreOpen(false);
-  }, [currentRoute]);
+  }, [currentRoute, isCaseStudiesPage]);
 
   useEffect(() => {
-    const trackedSections =
-      currentRoute === 'case-studies'
-        ? ['#reviews', '#contact']
-        : [
-            '#home',
-            '#about',
-            '#case-studies',
-            '#services',
-            '#process',
-            '#reviews',
-            '#faq',
-            '#contact',
-          ];
+    const trackedSections = isCaseStudiesPage
+      ? ['#portfolio-grid', '#reviews', '#contact']
+      : [
+          '#home',
+          '#about',
+          '#case-studies',
+          '#services',
+          '#process',
+          '#reviews',
+          '#faq',
+          '#contact',
+        ];
 
     const handleScroll = () => {
       const y = window.scrollY;
@@ -131,8 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       const navOffset = getNavbarOffset();
       const activationPoint = navOffset + 140;
-      let currentSection =
-        currentRoute === 'case-studies' ? CASE_STUDIES_PATH : '#home';
+      let currentSection = isCaseStudiesPage ? CASE_STUDIES_PATH : '#home';
 
       for (const href of trackedSections) {
         const element = document.getElementById(href.slice(1));
@@ -290,16 +285,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* ===================================================================
           3. SIGNATURE DESIGN MONKS FLOATING BOTTOM GLASS DOCK
-             Excluded on the dedicated /case-studies/ page so portfolio cards stay unobstructed
       =================================================================== */}
-      {showFloatingDock && (
       <div
         ref={moreMenuRef}
         className="fixed inset-x-0 bottom-3 sm:bottom-5 z-50 flex justify-center px-3 pointer-events-none"
       >
-        <div className="relative pointer-events-auto w-full max-w-[540px]">
-          {/* UPWARD "MORE" POPOVER MENU */}
-          {moreOpen && (
+        <div
+          className={`relative pointer-events-auto ${
+            isCaseStudiesPage
+              ? 'w-fit max-w-full'
+              : 'w-full max-w-[540px]'
+          }`}
+        >
+          {/* UPWARD "MORE" POPOVER MENU (Homepage only) */}
+          {!isCaseStudiesPage && moreOpen && (
             <div className="absolute bottom-[calc(100%+12px)] inset-x-0 sm:left-auto sm:right-0 sm:w-[360px] rounded-3xl bg-[#0B0C12]/96 backdrop-blur-2xl border border-white/15 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.65)] animate-scaleIn">
               <div className="flex items-center justify-between pb-3 mb-2.5 border-b border-white/10 px-1">
                 <div>
@@ -383,7 +382,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* MAIN FLOATING DOCK CAPSULE */}
           <nav
             aria-label="Primary floating navigation"
-            className="relative flex items-center justify-between gap-0.5 min-[375px]:gap-1 sm:gap-2 px-1.5 min-[375px]:px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-[#09090D]/92 backdrop-blur-2xl border border-white/12 shadow-[0_20px_50px_rgba(0,0,0,0.55)] overflow-hidden"
+            className={`relative flex items-center justify-between ${
+              isCaseStudiesPage
+                ? 'gap-1.5 min-[375px]:gap-2.5 sm:gap-3 px-2 min-[375px]:px-3 sm:px-4'
+                : 'gap-0.5 min-[375px]:gap-1 sm:gap-2 px-1.5 min-[375px]:px-2.5 sm:px-4'
+            } py-1.5 sm:py-2 rounded-2xl bg-[#09090D]/92 backdrop-blur-2xl border border-white/12 shadow-[0_20px_50px_rgba(0,0,0,0.55)] overflow-hidden`}
           >
             {/* Design Monks Signature Top Specular Emerald/Lime Rim */}
             <div
@@ -391,77 +394,112 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="pointer-events-none absolute inset-x-3 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-400/75 to-transparent"
             />
 
-            {/* Left Links: Home, Services */}
-            {dockLinksLeft.map((link) => {
-              const isActive = activeSection === link.href;
-              return (
+            {isCaseStudiesPage ? (
+              <>
                 <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavigate(e, link.href)}
-                  className={`px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors whitespace-nowrap ${
-                    isActive
+                  href="/"
+                  onClick={(e) => handleNavigate(e, '/')}
+                  className="px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors whitespace-nowrap text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+                >
+                  Home
+                </a>
+
+                <button
+                  type="button"
+                  onClick={(e) => handleNavigate(e, '#contact')}
+                  className="group relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 min-[375px]:px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#14161F] hover:bg-[#1C1F2B] text-white text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-semibold border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_15px_rgba(0,0,0,0.4)] transition-all cursor-pointer shrink-0"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-lime-400 hidden sm:inline" />
+                  <span>Let&apos;s Talk</span>
+                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
+                </button>
+
+                <a
+                  href="#portfolio-grid"
+                  onClick={(e) => handleNavigate(e, '#portfolio-grid')}
+                  className={`px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors whitespace-nowrap ${
+                    activeSection === '#portfolio-grid'
                       ? 'text-white bg-white/[0.08]'
                       : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
                   }`}
                 >
-                  {link.label}
+                  Case Study
                 </a>
-              );
-            })}
+              </>
+            ) : (
+              <>
+                {/* Left Links: Home, Services */}
+                {dockLinksLeft.map((link) => {
+                  const isActive = activeSection === link.href;
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(e) => handleNavigate(e, link.href)}
+                      className={`px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors whitespace-nowrap ${
+                        isActive
+                          ? 'text-white bg-white/[0.08]'
+                          : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                })}
 
-            {/* Center Highlighted Pill CTA: "Let's Talk →" */}
-            <button
-              type="button"
-              onClick={(e) => handleNavigate(e, '#contact')}
-              className="group relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 min-[375px]:px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#14161F] hover:bg-[#1C1F2B] text-white text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-semibold border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_15px_rgba(0,0,0,0.4)] transition-all cursor-pointer shrink-0"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-lime-400 hidden sm:inline" />
-              <span>Let&apos;s Talk</span>
-              <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
-            </button>
+                {/* Center Highlighted Pill CTA: "Let's Talk →" */}
+                <button
+                  type="button"
+                  onClick={(e) => handleNavigate(e, '#contact')}
+                  className="group relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 min-[375px]:px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#14161F] hover:bg-[#1C1F2B] text-white text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-semibold border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_15px_rgba(0,0,0,0.4)] transition-all cursor-pointer shrink-0"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-lime-400 hidden sm:inline" />
+                  <span>Let&apos;s Talk</span>
+                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
+                </button>
 
-            {/* Right Link: Process */}
-            {dockLinksRight.map((link) => {
-              const isActive = activeSection === link.href;
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavigate(e, link.href)}
-                  className={`px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors whitespace-nowrap ${
-                    isActive
-                      ? 'text-white bg-white/[0.08]'
+                {/* Right Link: Process */}
+                {dockLinksRight.map((link) => {
+                  const isActive = activeSection === link.href;
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(e) => handleNavigate(e, link.href)}
+                      className={`px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors whitespace-nowrap ${
+                        isActive
+                          ? 'text-white bg-white/[0.08]'
+                          : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                })}
+
+                {/* More Popover Trigger */}
+                <button
+                  type="button"
+                  onClick={() => setMoreOpen((prev) => !prev)}
+                  aria-expanded={moreOpen}
+                  className={`inline-flex items-center gap-0.5 sm:gap-1 px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                    moreOpen
+                      ? 'text-lime-400 bg-white/[0.08]'
                       : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
                   }`}
                 >
-                  {link.label}
-                </a>
-              );
-            })}
-
-            {/* More Popover Trigger */}
-            <button
-              type="button"
-              onClick={() => setMoreOpen((prev) => !prev)}
-              aria-expanded={moreOpen}
-              className={`inline-flex items-center gap-0.5 sm:gap-1 px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                moreOpen
-                  ? 'text-lime-400 bg-white/[0.08]'
-                  : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
-              }`}
-            >
-              <span>More</span>
-              <ChevronUp
-                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 ${
-                  moreOpen ? 'rotate-180 text-lime-400' : 'text-zinc-400'
-                }`}
-              />
-            </button>
+                  <span>More</span>
+                  <ChevronUp
+                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 ${
+                      moreOpen ? 'rotate-180 text-lime-400' : 'text-zinc-400'
+                    }`}
+                  />
+                </button>
+              </>
+            )}
           </nav>
         </div>
       </div>
-      )}
     </>
   );
 };

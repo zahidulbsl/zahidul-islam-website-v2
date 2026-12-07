@@ -214,11 +214,11 @@ export default function App({ initialPath }: AppProps = {}) {
     }
 
     if (
-      normalized === '#reviews' &&
+      (normalized === '#reviews' || normalized === '#portfolio-grid') &&
       typeof document !== 'undefined' &&
-      document.getElementById('reviews')
+      document.getElementById(normalized.slice(1))
     ) {
-      scrollToSection('#reviews');
+      scrollToSection(normalized);
       return;
     }
 
