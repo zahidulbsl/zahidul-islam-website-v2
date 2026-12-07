@@ -190,6 +190,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 width={56}
                 height={56}
                 loading="lazy"
+                decoding="async"
                 className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover object-top border border-zinc-200/90 shrink-0 bg-[#FAFAFA]"
               />
               <div className="min-w-0 flex-1">

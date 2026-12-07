@@ -21,6 +21,16 @@ export const buildCaseStudyFallbackSvg = (title: string, metric: string) => {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 };
 
+const buildPortfolioSrcSet = (src?: string | null): string | undefined => {
+  if (!src) return undefined;
+  if (!src.startsWith('/assets/portfolio/') || !src.endsWith('.webp')) {
+    return undefined;
+  }
+  if (src.endsWith('-640w.webp')) return undefined;
+  const variant640 = `${src.slice(0, -5)}-640w.webp`;
+  return `${variant640} 640w, ${src} 1000w`;
+};
+
 interface CaseStudyImageFrameProps {
   src?: string | null;
   alt: string;
@@ -29,6 +39,8 @@ interface CaseStudyImageFrameProps {
   loading?: 'eager' | 'lazy';
   /** Size hint (px) for the intrinsic width/height attributes. */
   sizeHint?: number;
+  /** Optional responsive sizes attribute override. */
+  sizes?: string;
   /** Rounded corner + border classes, so each context can match its card. */
   className?: string;
   /** Enable the subtle hover zoom when the parent has the `group` class. */
@@ -43,34 +55,49 @@ export const CaseStudyImageFrame: React.FC<CaseStudyImageFrameProps> = ({
   fallbackMetric,
   loading = 'lazy',
   sizeHint = 640,
+  sizes,
   className = 'rounded-[16px] sm:rounded-[18px] border border-zinc-900/10',
   hoverZoom = true,
   children,
-}) => (
-  <div
-    data-case-image-frame="true"
-    className={`relative block w-full aspect-square shrink-0 overflow-hidden bg-[#0B1644] bg-gradient-to-br from-[#0D2378] via-[#0B1644] to-[#1A1443] ${className}`}
-  >
-    <img
-      src={src ?? buildCaseStudyFallbackSvg(fallbackTitle, fallbackMetric)}
-      alt={alt}
-      width={sizeHint}
-      height={sizeHint}
-      loading={loading}
-      decoding="async"
-      onError={(e) => {
-        const target = e.currentTarget;
-        target.onerror = null;
-        target.src = buildCaseStudyFallbackSvg(fallbackTitle, fallbackMetric);
-      }}
-      className={`absolute inset-0 block w-full h-full object-contain object-center select-none ${
-        hoverZoom
-          ? 'transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.02]'
-          : ''
-      }`}
-    />
-    {children}
-  </div>
-);
+}) => {
+  const responsiveSrcSet = buildPortfolioSrcSet(src);
+  const resolvedSizes = responsiveSrcSet
+    ? (sizes ??
+      (sizeHint >= 720
+        ? '(max-width: 640px) 92vw, (max-width: 1024px) 52vw, 520px'
+        : '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 380px'))
+    : undefined;
+
+  return (
+    <div
+      data-case-image-frame="true"
+      className={`relative block w-full aspect-square shrink-0 overflow-hidden bg-[#0B1644] bg-gradient-to-br from-[#0D2378] via-[#0B1644] to-[#1A1443] ${className}`}
+    >
+      <img
+        src={src ?? buildCaseStudyFallbackSvg(fallbackTitle, fallbackMetric)}
+        srcSet={responsiveSrcSet}
+        sizes={resolvedSizes}
+        alt={alt}
+        width={sizeHint}
+        height={sizeHint}
+        loading={loading}
+        decoding="async"
+        fetchPriority={loading === 'eager' ? 'high' : undefined}
+        onError={(e) => {
+          const target = e.currentTarget;
+          target.onerror = null;
+          target.removeAttribute('srcset');
+          target.src = buildCaseStudyFallbackSvg(fallbackTitle, fallbackMetric);
+        }}
+        className={`absolute inset-0 block w-full h-full object-contain object-center select-none ${
+          hoverZoom
+            ? 'transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.02]'
+            : ''
+        }`}
+      />
+      {children}
+    </div>
+  );
+};
 
 export default CaseStudyImageFrame;

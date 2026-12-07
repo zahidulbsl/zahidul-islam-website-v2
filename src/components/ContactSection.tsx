@@ -482,6 +482,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     width={64}
                     height={64}
                     loading="lazy"
+                    decoding="async"
                     className="w-15 h-15 sm:w-16 sm:h-16 rounded-2xl object-cover object-top border border-white/15 bg-zinc-900 shrink-0"
                   />
                   <div className="min-w-0">

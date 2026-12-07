@@ -754,6 +754,7 @@ export const CaseStudyDetailModal: React.FC<CaseStudyDetailModalProps> = ({
             <img
               src={lightboxImage.src}
               alt={lightboxImage.alt}
+              decoding="async"
               onError={(e) => {
                 const target = e.currentTarget;
                 target.onerror = null;

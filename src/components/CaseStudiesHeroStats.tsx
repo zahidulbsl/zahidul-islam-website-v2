@@ -29,9 +29,9 @@ interface HeroStatCardItem {
   renderVisual: (variant: CardVariant) => React.ReactNode;
 }
 
-const GOOGLE_ADS_ICON = '/assets/icons/google-ads.png';
-const META_ADS_ICON = '/assets/icons/meta-ads.png';
-const GA4_ICON = '/assets/icons/ga4.png';
+const GOOGLE_ADS_ICON = '/assets/icons/google-ads.webp';
+const META_ADS_ICON = '/assets/icons/meta-ads.webp';
+const GA4_ICON = '/assets/icons/ga4.webp';
 
 const MOBILE_STAGE_WIDTH = 640;
 const MOBILE_STAGE_DEFAULT_HEIGHT = 224;

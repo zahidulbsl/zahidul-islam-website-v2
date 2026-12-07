@@ -771,6 +771,8 @@ export function StrategyCallModal({
                       alt="Zahidul Islam - Performance Marketing & Conversion Tracking Specialist"
                       width={52}
                       height={52}
+                      loading="lazy"
+                      decoding="async"
                       className="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl object-cover object-top border border-zinc-200 shadow-2xs bg-zinc-900"
                     />
                     <span

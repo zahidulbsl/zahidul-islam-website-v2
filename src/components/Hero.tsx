@@ -79,7 +79,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="relative z-30 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-black/20 flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.28)] overflow-hidden"
               >
                 <img
-                  src="/assets/icons/fiverr-round.png"
+                  src="/assets/icons/fiverr-round.webp"
                   alt="Fiverr"
                   width={32}
                   height={32}
@@ -95,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="relative z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-black/20 flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.28)] overflow-hidden"
               >
                 <img
-                  src="/assets/icons/upwork-round.png"
+                  src="/assets/icons/upwork-round.webp"
                   alt="Upwork"
                   width={28}
                   height={28}
@@ -184,7 +184,7 @@ export const Hero: React.FC<HeroProps> = ({
                   className="relative z-30 w-10 h-10 sm:w-13 sm:h-13 lg:w-15 lg:h-15 rounded-full bg-white border-2 border-[#06070B] flex items-center justify-center shadow-lg overflow-hidden"
                 >
                   <img
-                    src="/assets/icons/google-ads.png"
+                    src="/assets/icons/google-ads.webp"
                     alt="Google Ads"
                     width={34}
                     height={34}
@@ -200,7 +200,7 @@ export const Hero: React.FC<HeroProps> = ({
                   className="relative z-20 w-10 h-10 sm:w-13 sm:h-13 lg:w-15 lg:h-15 rounded-full bg-white border-2 border-[#06070B] flex items-center justify-center shadow-lg overflow-hidden"
                 >
                   <img
-                    src="/assets/icons/meta-ads.png"
+                    src="/assets/icons/meta-ads.webp"
                     alt="Meta Ads"
                     width={41}
                     height={41}
@@ -217,7 +217,7 @@ export const Hero: React.FC<HeroProps> = ({
                 >
                   <span className="relative w-[56%] h-[56%] overflow-hidden shrink-0 block">
                     <img
-                      src="/assets/icons/ga4.png"
+                      src="/assets/icons/ga4.webp"
                       alt="Google Analytics 4"
                       width={34}
                       height={34}

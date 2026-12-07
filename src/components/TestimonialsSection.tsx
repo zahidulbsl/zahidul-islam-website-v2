@@ -106,7 +106,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ review }) => {
           height={44}
           loading="lazy"
           decoding="async"
-          className="w-8 h-8 sm:w-11 sm:h-11 rounded-full object-cover border border-zinc-200/90 bg-zinc-100 shrink-0 select-none"
+          className="w-8 h-8 sm:w-11 sm:h-11 rounded-full object-cover object-[50%_20%] border border-zinc-200/90 bg-zinc-100 shrink-0 select-none"
         />
 
         <div className="min-w-0 flex-1">
@@ -163,8 +163,8 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ review }) => {
             <img
               src={
                 review.platform === 'fiverr'
-                  ? '/assets/icons/fiverr-round.png'
-                  : '/assets/icons/upwork-round.png'
+                  ? '/assets/icons/fiverr-round.webp'
+                  : '/assets/icons/upwork-round.webp'
               }
               alt={review.platform === 'fiverr' ? 'Fiverr' : 'Upwork'}
               width={36}

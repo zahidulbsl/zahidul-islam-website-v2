@@ -5,13 +5,13 @@ const CLIENT_AVATARS = [
     src: '/assets/clients/client-avatar-1.webp',
     alt: 'Verified international client',
     imgClassName: 'w-full h-full object-cover object-[50%_20%]',
-    zClassName: 'z-10',
+    zClassName: 'z-50',
   },
   {
     src: '/assets/clients/client-avatar-2.webp',
     alt: 'Verified international client',
     imgClassName: 'w-full h-full object-cover object-[44%_20%]',
-    zClassName: 'z-20 -ml-2.5',
+    zClassName: 'z-40 -ml-2.5',
   },
   {
     src: '/assets/clients/client-avatar-3.webp',
@@ -23,7 +23,7 @@ const CLIENT_AVATARS = [
     src: '/assets/clients/client-avatar-4.webp',
     alt: 'Verified international client',
     imgClassName: 'w-full h-full object-cover object-[49%_28%] scale-[1.35]',
-    zClassName: 'z-40 -ml-2.5',
+    zClassName: 'z-20 -ml-2.5',
   },
 ] as const;
 
@@ -85,7 +85,7 @@ export const ContactAnnouncementBanner: React.FC = () => {
             ))}
 
             <div
-              className="relative z-50 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#09090D] flex items-center justify-center font-mono text-[9px] sm:text-[10px] font-extrabold border-2 border-[#09090D] -ml-2.5 shrink-0 shadow-xs whitespace-nowrap"
+              className="relative z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-lime-400 text-[#09090D] flex items-center justify-center pl-1 font-mono text-[9px] sm:text-[10px] font-extrabold border-2 border-[#09090D] -ml-2 shrink-0 shadow-xs whitespace-nowrap"
               title="50+ international clients served"
             >
               50+

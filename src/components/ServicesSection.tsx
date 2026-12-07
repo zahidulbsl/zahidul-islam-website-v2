@@ -321,6 +321,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                       aria-hidden="true"
                       width={15}
                       height={15}
+                      loading="lazy"
+                      decoding="async"
                       className="w-3.5 h-3.5 object-contain shrink-0"
                     />
                     <span className="font-mono text-[10.5px] sm:text-[11px] text-zinc-400 truncate">
@@ -531,6 +533,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                             aria-hidden="true"
                             width={14}
                             height={14}
+                            loading="lazy"
+                            decoding="async"
                             className="w-3.5 h-3.5 object-contain shrink-0"
                           />
                           <span className="font-mono text-[11px] text-zinc-200">

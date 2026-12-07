@@ -12,7 +12,7 @@ export interface PageSeoConfig {
 }
 
 export const SITE_ORIGIN = 'https://zahidul.pro.bd';
-export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-image.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-image.jpg`;
 
 export const PAGE_SEO: Record<AppRoute, PageSeoConfig> = {
   home: {
