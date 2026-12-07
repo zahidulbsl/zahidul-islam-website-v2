@@ -19,12 +19,12 @@ const steps = [
     title: 'Audit & Tracking Check',
     icon: Search,
     subtitle:
-      'Reviewing your business offer, target customers, website journey, and existing ad accounts to uncover wasted spend and broken conversion tracking before spending more.',
+      'We review your offer, ad accounts, and website funnel to fix tracking gaps and stop wasted spend.',
     activities: [
-      'Understand your margins, services, and ideal customer profile',
-      'Spot wasted clicks and budget leaks in existing ad accounts',
-      'Review landing pages, forms, and checkout user flow',
-      'Verify GA4, Google Tag Manager, and Meta Pixel accuracy',
+      'Align on margins, services, and ideal buyers',
+      'Identify wasted spend and account leaks',
+      'Review landing pages, forms, and checkout',
+      'Verify GA4, GTM, and Meta Pixel tracking',
     ],
     featured: false,
   },
@@ -34,27 +34,27 @@ const steps = [
     title: 'Strategy & Account Build',
     icon: Target,
     subtitle:
-      'Building a clean campaign structure, high-intent targeting plan, customer-focused ad copy, and dependable conversion tracking so every dollar has a clear job.',
+      'Clean campaign architecture, high-intent targeting, and verified tracking built before launch day.',
     activities: [
-      'Structure Google Search, Shopping, PMax, or Meta campaigns',
-      'Build high-intent keyword lists and negative filters from day one',
-      'Write clear, persuasive ad messaging matched to buyer intent',
-      'Configure GA4, GTM, Meta Pixel, and Conversions API tracking',
+      'Structure Search, Shopping, PMax, or Meta',
+      'Build high-intent keywords and negatives',
+      'Write clear ad copy matched to buyer intent',
+      'Set up GA4, GTM, Pixel, and Conversions API',
     ],
     featured: false,
   },
   {
     stepNumber: '03',
     stage: 'OPTIMIZE & TEST',
-    title: 'Active Optimization & Testing',
+    title: 'Optimization & Testing',
     icon: Rocket,
     subtitle:
-      'Monitoring live data closely to remove irrelevant search queries, test fresh ad variations, refine bidding, and shift budget toward what brings real inquiries.',
+      'Hands-on weekly testing to cut irrelevant traffic, refine bids, and scale what drives real leads.',
     activities: [
-      'Prune wasteful search queries and tighten negative keyword lists',
-      'Test ad copy angles, creative hooks, and audience segments',
-      'Adjust bids, schedules, devices, and local territory targeting',
-      'Monitor cost per lead, inquiry quality, and store ROAS',
+      'Prune wasteful queries and refine negatives',
+      'Test fresh ad angles, creatives, and audiences',
+      'Tune bids, schedules, devices, and locations',
+      'Track CPL, lead quality, and store ROAS',
     ],
     featured: true,
   },
@@ -64,12 +64,12 @@ const steps = [
     title: 'Clear Reporting & Growth',
     icon: TrendingUp,
     subtitle:
-      'Sharing plain-English updates on leads, calls, purchases, and cost per acquisition—with honest recommendations for steady, sustainable scaling.',
+      'Plain-English reporting on leads, calls, and sales, with practical next steps to scale steadily.',
     activities: [
-      'Verify phone call, quote form, and order attribution',
-      'Deliver clear, jargon-free performance summaries',
-      'Scale budget toward proven campaigns and top-selling offers',
-      'Outline practical next-step improvements each month',
+      'Verify call, form, and order attribution',
+      'Share clear, jargon-free monthly reports',
+      'Scale budget into winning campaigns',
+      'Plan practical next-month improvements',
     ],
     featured: false,
   },
@@ -154,28 +154,22 @@ export const WorkProcessSection: React.FC<WorkProcessSectionProps> = () => {
           {steps.map((step, index) => {
             const Icon = step.icon;
             const featured = step.featured;
+            const isWideCard = index === 0 || index === 3;
 
-            const gridSpan =
-              index === 0
-                ? 'lg:col-span-7'
-                : index === 1
-                  ? 'lg:col-span-5'
-                  : index === 2
-                    ? 'lg:col-span-5'
-                    : 'lg:col-span-7';
+            const gridSpan = isWideCard ? 'lg:col-span-7' : 'lg:col-span-5';
 
             return (
               <article
                 key={step.stepNumber}
                 data-process-card="true"
-                className={`group relative overflow-hidden w-[85vw] max-w-[345px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink ${gridSpan} rounded-[24px] sm:rounded-[28px] border p-5 sm:p-8 lg:p-9 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
+                className={`group relative overflow-hidden w-[85vw] max-w-[345px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink ${gridSpan} lg:min-h-[396px] rounded-[24px] sm:rounded-[28px] border p-5 sm:p-8 lg:p-9 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
                   featured
                     ? 'bg-[#09090B] border-zinc-800 text-white shadow-[0_20px_50px_-15px_rgba(9,9,11,0.35)]'
                     : 'bg-white border-zinc-200/90 hover:border-zinc-400 text-[#09090B] shadow-[0_12px_32px_-10px_rgba(9,9,11,0.05)]'
                 }`}
               >
                 {/* TOP ROW: STAGE NUMBER & ICON */}
-                <div className="flex items-start justify-between gap-4 mb-4 sm:mb-8">
+                <div className="flex items-start justify-between gap-4 mb-5 sm:mb-7 lg:mb-8">
                   <div>
                     <span
                       className={`text-[10.5px] sm:text-[11px] font-mono uppercase tracking-[0.16em] sm:tracking-[0.18em] font-semibold ${
@@ -205,11 +199,17 @@ export const WorkProcessSection: React.FC<WorkProcessSectionProps> = () => {
                   </div>
                 </div>
 
-                {/* BOTTOM ROW: TITLE, SUBTITLE & KEY ACTIVITIES */}
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-end">
-                  <div className="sm:col-span-5">
+                {/* BOTTOM ROW: TITLE, SUBTITLE & KEY DELIVERABLES */}
+                <div
+                  className={`grid grid-cols-1 sm:grid-cols-12 ${
+                    isWideCard
+                      ? 'gap-5 sm:gap-7 lg:gap-8 items-start'
+                      : 'gap-5 sm:gap-7 lg:grid-cols-1 lg:gap-6 items-start'
+                  }`}
+                >
+                  <div className={isWideCard ? 'sm:col-span-6' : 'sm:col-span-6 lg:col-span-1'}>
                     <h3
-                      className={`font-display font-bold text-lg sm:text-2xl tracking-tight leading-snug ${
+                      className={`font-display font-bold text-xl sm:text-[1.45rem] lg:text-[1.55rem] tracking-tight leading-[1.2] ${
                         featured ? 'text-white' : 'text-[#09090B]'
                       }`}
                     >
@@ -217,7 +217,7 @@ export const WorkProcessSection: React.FC<WorkProcessSectionProps> = () => {
                     </h3>
 
                     <p
-                      className={`mt-2 sm:mt-2.5 text-xs sm:text-sm leading-relaxed ${
+                      className={`mt-2.5 sm:mt-3 text-[13px] sm:text-sm leading-[1.65] max-w-[38ch] ${
                         featured ? 'text-zinc-300' : 'text-zinc-600'
                       }`}
                     >
@@ -225,25 +225,25 @@ export const WorkProcessSection: React.FC<WorkProcessSectionProps> = () => {
                     </p>
                   </div>
 
-                  <div className="sm:col-span-7">
+                  <div className={isWideCard ? 'sm:col-span-6' : 'sm:col-span-6 lg:col-span-1'}>
                     <span
-                      className={`block mb-2 sm:mb-2.5 text-[10px] font-mono uppercase tracking-[0.16em] font-semibold ${
-                        featured ? 'text-zinc-400' : 'text-zinc-400'
+                      className={`block mb-2.5 sm:mb-3 text-[10.5px] font-mono uppercase tracking-[0.16em] font-semibold ${
+                        featured ? 'text-zinc-400' : 'text-zinc-500'
                       }`}
                     >
-                      Key Deliverables &amp; Actions
+                      Key Deliverables
                     </span>
 
-                    <div className="space-y-1.5 sm:space-y-2">
+                    <div className="space-y-2.5 sm:space-y-3">
                       {step.activities.map((activity, i) => (
-                        <div key={i} className="flex items-start gap-2 sm:gap-2.5">
+                        <div key={i} className="flex items-start gap-2.5">
                           <CheckCircle2
-                            className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 mt-0.5 ${
+                            className={`w-4 h-4 shrink-0 mt-[2px] ${
                               featured ? 'text-lime-400' : 'text-emerald-600'
                             }`}
                           />
                           <span
-                            className={`text-xs sm:text-[13px] leading-snug ${
+                            className={`text-[13px] sm:text-[13.5px] leading-[1.45] ${
                               featured ? 'text-zinc-200' : 'text-zinc-700'
                             }`}
                           >

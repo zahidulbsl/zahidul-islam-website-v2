@@ -131,14 +131,14 @@ export const SocialConnectSection: React.FC = () => (
         id="verified-profiles-heading"
         className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#09090B] tracking-[-0.03em] leading-[1.08] text-balance max-w-3xl mx-auto"
       >
-        Active on Leading Marketplaces{' '}
+        Connect Across Professional{' '}
         <span className="font-serif italic font-normal text-[#09090B] block sm:inline">
-          &amp; Professional Networks.
+          &amp; Social Networks.
         </span>
       </h2>
 
       <p className="mt-4 text-sm sm:text-base text-zinc-600 max-w-xl mx-auto leading-relaxed">
-        Explore verified contract history, client reviews, and direct professional networks.
+        Follow campaign insights, updates, and connect directly across my verified social profiles.
       </p>
 
       <div className="mt-8 sm:mt-10 max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">

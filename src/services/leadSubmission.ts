@@ -217,7 +217,7 @@ export async function submitLead(
   } catch (err: unknown) {
     if (err instanceof DOMException && err.name === 'AbortError') {
       throw new Error(
-        'The request timed out while contacting the server. Your details are preserved—please try again.'
+        'The request timed out while contacting the server. Your details are preserved - please try again.'
       );
     }
     if (err instanceof Error) {

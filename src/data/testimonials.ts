@@ -12,10 +12,14 @@ export const TEMPORARY_CLIENT_AVATARS = {
   stone: '/assets/avatars/placeholder-avatar-stone.svg',
 } as const;
 
+export type ReviewPlatform = 'fiverr' | 'upwork' | 'google';
+
 export interface Testimonial {
   id: string;
   /** Temporary generic label until real client names are supplied manually */
   clientName: 'Verified Client';
+  /** Verified review platform source (non-linked visual attribution) */
+  platform: ReviewPlatform;
   /** Path to client photo (temporary neutral placeholder SVG until real photo is uploaded) */
   avatarUrl: string;
   /** Marks temporary placeholder avatars so assistive tech treats them as decorative */
@@ -48,6 +52,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-01',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Marketing Agency',
@@ -59,6 +64,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-02',
     clientName: 'Verified Client',
+    platform: 'upwork',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'eCommerce',
@@ -70,6 +76,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-03',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Local Business',
@@ -81,6 +88,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-04',
     clientName: 'Verified Client',
+    platform: 'google',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Business Account',
@@ -92,6 +100,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-05',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'eCommerce',
@@ -103,6 +112,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-06',
     clientName: 'Verified Client',
+    platform: 'upwork',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Sales',
@@ -114,6 +124,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-07',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Home & Local Services',
@@ -125,6 +136,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-08',
     clientName: 'Verified Client',
+    platform: 'google',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Brand Growth',
@@ -140,6 +152,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-09',
     clientName: 'Verified Client',
+    platform: 'upwork',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Appointment Booking',
@@ -151,6 +164,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-10',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Automotive',
@@ -162,6 +176,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-11',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -173,6 +188,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-12',
     clientName: 'Verified Client',
+    platform: 'upwork',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -184,6 +200,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-13',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -195,6 +212,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-14',
     clientName: 'Verified Client',
+    platform: 'google',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -206,6 +224,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-15',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -217,6 +236,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-16',
     clientName: 'Verified Client',
+    platform: 'upwork',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'eCommerce',
@@ -231,6 +251,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-17',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -242,6 +263,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-18',
     clientName: 'Verified Client',
+    platform: 'google',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Studio Hire',
@@ -253,6 +275,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-19',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Local Services',
@@ -264,6 +287,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-20',
     clientName: 'Verified Client',
+    platform: 'upwork',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -275,6 +299,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-21',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.zinc,
     isPlaceholderAvatar: true,
     industryLabel: 'Online Business',
@@ -286,6 +311,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-22',
     clientName: 'Verified Client',
+    platform: 'google',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.emerald,
     isPlaceholderAvatar: true,
     industryLabel: 'Brand & Website',
@@ -297,6 +323,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-23',
     clientName: 'Verified Client',
+    platform: 'fiverr',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.slate,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',
@@ -308,6 +335,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: 'rev-24',
     clientName: 'Verified Client',
+    platform: 'upwork',
     avatarUrl: TEMPORARY_CLIENT_AVATARS.stone,
     isPlaceholderAvatar: true,
     industryLabel: 'Direct Client',

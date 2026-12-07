@@ -18,6 +18,34 @@ export function getCaseStudiesStructuredData() {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'WebSite',
+        '@id': `${SITE_ORIGIN}/#website`,
+        name: 'Zahidul Islam',
+        url: `${SITE_ORIGIN}/`,
+        publisher: {
+          '@id': `${SITE_ORIGIN}/#person`,
+        },
+        inLanguage: 'en-US',
+      },
+      {
+        '@type': 'Person',
+        '@id': `${SITE_ORIGIN}/#person`,
+        name: 'Zahidul Islam',
+        jobTitle: 'Google Ads & Meta Ads Specialist',
+        url: `${SITE_ORIGIN}/`,
+        image: {
+          '@type': 'ImageObject',
+          url: `${SITE_ORIGIN}/assets/zahidul-Illustration.webp`,
+        },
+        sameAs: [
+          'https://www.linkedin.com/in/zahidulpro/',
+          'https://www.facebook.com/zahidulpro',
+          'https://www.instagram.com/zahidulpro/',
+          'https://x.com/zahidulprobd',
+          'https://www.pinterest.com/zahidulprobd',
+        ],
+      },
+      {
         '@type': 'CollectionPage',
         '@id': `${seo.canonicalUrl}#webpage`,
         url: seo.canonicalUrl,

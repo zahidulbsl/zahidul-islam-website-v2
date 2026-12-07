@@ -34,7 +34,7 @@ const dockLinksLeft = [
 ];
 
 const dockLinksRight = [
-  { label: 'Process', href: '#process' },
+  { label: 'Case Studies', href: CASE_STUDIES_PATH },
 ];
 
 const moreMenuLinks = [
@@ -220,30 +220,39 @@ export const Navbar: React.FC<NavbarProps> = ({
             : 'py-2.5 sm:py-3 bg-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-2.5 min-[375px]:px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 min-[360px]:gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
           {/* Left: Live Availability Pill (Desktop) */}
-          <div className="hidden md:flex items-center gap-2 text-xs text-zinc-300">
-            <span className="relative flex h-2 w-2">
+          <div className="hidden md:flex items-center justify-self-start gap-2 text-xs text-zinc-300 min-w-0">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-lime-400" />
             </span>
-            <span className="font-medium text-zinc-200">Zahidul Islam</span>
+            <span className="font-medium text-zinc-200 whitespace-nowrap">Zahidul Islam</span>
             <span className="text-zinc-600">·</span>
-            <span className="text-zinc-400 font-mono text-[11px]">Performance &amp; Analytics Specialist</span>
+            <span className="text-zinc-400 font-mono text-[11px] truncate">Performance &amp; Analytics Specialist</span>
           </div>
 
-          {/* Center: Signature Brand Wordmark */}
+          {/* Center (Desktop) / Left (Mobile): Signature Brand Wordmark */}
           <a
             href="/"
             onClick={(e) => handleNavigate(e, '/')}
-            aria-label={`${BRAND_LOGO_CONFIG.brandText} — Home`}
-            className="group flex items-center focus:outline-none md:mx-auto transition-opacity hover:opacity-90"
+            aria-label={`${BRAND_LOGO_CONFIG.brandText} - Home`}
+            className="group flex items-center shrink-0 md:justify-self-center focus:outline-none transition-opacity hover:opacity-90"
           >
-            <BrandLogo className="h-[21px] sm:h-[24px] w-auto" />
+            <BrandLogo className="h-[15px] min-[375px]:h-[17px] min-[410px]:h-[19px] sm:h-[24px] w-auto" />
           </a>
 
-          {/* Right: Non-Clickable Trust Badge & Direct Call Trigger */}
-          <div className="flex items-center gap-2.5">
+          {/* Center (Mobile Only): Existing Top Rated Badge */}
+          <div
+            data-testid="mobile-top-rated-badge"
+            className="sm:hidden inline-flex items-center justify-center gap-1 min-[420px]:gap-1.5 px-1.5 min-[360px]:px-2 min-[390px]:px-2.5 py-1 min-[375px]:py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-[8.5px] min-[360px]:text-[9px] min-[375px]:text-[9.5px] min-[390px]:text-[10px] min-[420px]:text-[10.5px] font-medium text-zinc-200 leading-none select-none min-w-0"
+          >
+            <ShieldCheck className="w-2.5 h-2.5 min-[375px]:w-3 min-[375px]:h-3 text-lime-400 shrink-0" />
+            <span className="truncate">{OFFICIAL_CREDENTIALS.freelancerStatus}</span>
+          </div>
+
+          {/* Right: Non-Clickable Trust Badge (Desktop/Tablet) & Direct Call Trigger */}
+          <div className="flex items-center shrink-0 md:justify-self-end gap-2.5">
             <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-medium text-zinc-200 select-none">
               <ShieldCheck className="w-3.5 h-3.5 text-lime-400 shrink-0" />
               <span>{OFFICIAL_CREDENTIALS.freelancerStatus}</span>
@@ -255,10 +264,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 trackCtaClick({ ctaText: 'Book Call', ctaLocation: 'navbar_top' });
                 onOpenBooking();
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#09090B] hover:bg-zinc-100 text-xs font-display font-semibold transition-all cursor-pointer shadow-sm"
+              className="inline-flex items-center gap-1 min-[375px]:gap-1.5 px-2 min-[375px]:px-2.5 sm:px-3.5 py-1 min-[375px]:py-1.5 rounded-full bg-white text-[#09090B] hover:bg-zinc-100 text-[10px] min-[375px]:text-[11px] sm:text-xs font-sans font-semibold tracking-[-0.005em] transition-all cursor-pointer shadow-sm whitespace-nowrap shrink-0"
             >
               <span>Book Call</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-2.5 h-2.5 min-[375px]:w-3 min-[375px]:h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
             </button>
           </div>
         </div>
@@ -271,7 +280,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         type="button"
         onClick={handleBackToTop}
         aria-label="Back to top"
-        className={`fixed bottom-5 left-5 z-40 hidden lg:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#09090D] hover:bg-[#14141B] text-white text-xs font-display font-medium border border-white/15 shadow-[0_12px_30px_rgba(0,0,0,0.35)] transition-all duration-300 cursor-pointer ${
+        className={`fixed bottom-5 left-5 z-40 hidden lg:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#09090D] hover:bg-[#14141B] text-white text-xs font-sans font-medium tracking-[-0.005em] border border-white/15 shadow-[0_12px_30px_rgba(0,0,0,0.35)] transition-all duration-300 cursor-pointer ${
           showBackToTop
             ? 'translate-y-0 opacity-100 pointer-events-auto'
             : 'translate-y-8 opacity-0 pointer-events-none'
@@ -294,7 +303,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className={`relative pointer-events-auto ${
             isCaseStudiesPage
               ? 'w-fit max-w-full'
-              : 'w-full max-w-[540px]'
+              : 'w-full max-w-[560px] sm:w-fit sm:max-w-full'
           }`}
         >
           {/* UPWARD "MORE" POPOVER MENU (Homepage only) */}
@@ -302,7 +311,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="absolute bottom-[calc(100%+12px)] inset-x-0 sm:left-auto sm:right-0 sm:w-[360px] rounded-3xl bg-[#0B0C12]/96 backdrop-blur-2xl border border-white/15 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.65)] animate-scaleIn">
               <div className="flex items-center justify-between pb-3 mb-2.5 border-b border-white/10 px-1">
                 <div>
-                  <span className="font-display font-bold text-sm text-white block">
+                  <span className="font-sans font-semibold tracking-[-0.005em] text-sm text-white block">
                     Zahidul Islam
                   </span>
                   <span className="text-[11px] text-zinc-400">
@@ -345,7 +354,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           <Icon className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
-                          <div className="font-display font-semibold text-xs sm:text-[13px] truncate">
+                          <div className="font-sans font-semibold tracking-[-0.005em] text-xs sm:text-[13px] truncate">
                             {item.label}
                           </div>
                           <div className="text-[11px] text-zinc-400 truncate">
@@ -382,11 +391,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* MAIN FLOATING DOCK CAPSULE */}
           <nav
             aria-label="Primary floating navigation"
-            className={`relative flex items-center justify-between ${
+            className={`relative ${
               isCaseStudiesPage
-                ? 'gap-1.5 min-[375px]:gap-2.5 sm:gap-3 px-2 min-[375px]:px-3 sm:px-4'
-                : 'gap-0.5 min-[375px]:gap-1 sm:gap-2 px-1.5 min-[375px]:px-2.5 sm:px-4'
-            } py-1.5 sm:py-2 rounded-2xl bg-[#09090D]/92 backdrop-blur-2xl border border-white/12 shadow-[0_20px_50px_rgba(0,0,0,0.55)] overflow-hidden`}
+                ? 'grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 min-[375px]:gap-2 sm:gap-3'
+                : 'flex items-center justify-between gap-1 min-[375px]:gap-1.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3'
+            } px-2 min-[375px]:px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl bg-[#09090D]/92 backdrop-blur-2xl border border-white/12 shadow-[0_20px_50px_rgba(0,0,0,0.55)] overflow-hidden`}
           >
             {/* Design Monks Signature Top Specular Emerald/Lime Rim */}
             <div
@@ -396,105 +405,113 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {isCaseStudiesPage ? (
               <>
-                <a
-                  href="/"
-                  onClick={(e) => handleNavigate(e, '/')}
-                  className="px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors whitespace-nowrap text-zinc-300 hover:text-white hover:bg-white/[0.04]"
-                >
-                  Home
-                </a>
+                <div className="flex items-center justify-center">
+                  <a
+                    href="/"
+                    onClick={(e) => handleNavigate(e, '/')}
+                    className="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-sans font-medium tracking-[-0.005em] transition-colors whitespace-nowrap text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+                  >
+                    Home
+                  </a>
+                </div>
 
                 <button
                   type="button"
                   onClick={(e) => handleNavigate(e, '#contact')}
-                  className="group relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 min-[375px]:px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#14161F] hover:bg-[#1C1F2B] text-white text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-semibold border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_15px_rgba(0,0,0,0.4)] transition-all cursor-pointer shrink-0"
+                  className="group relative inline-flex items-center justify-center justify-self-center gap-1.5 sm:gap-2 px-3 min-[375px]:px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#14161F] hover:bg-[#1C1F2B] text-white text-[11px] min-[375px]:text-xs sm:text-[13px] font-sans font-semibold tracking-[-0.005em] border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_15px_rgba(0,0,0,0.4)] transition-all cursor-pointer shrink-0 whitespace-nowrap"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-lime-400 hidden sm:inline" />
+                  <Sparkles className="w-3.5 h-3.5 text-lime-400 hidden sm:inline shrink-0" />
                   <span>Let&apos;s Talk</span>
-                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
+                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
 
-                <a
-                  href="#portfolio-grid"
-                  onClick={(e) => handleNavigate(e, '#portfolio-grid')}
-                  className={`px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors whitespace-nowrap ${
-                    activeSection === '#portfolio-grid'
-                      ? 'text-white bg-white/[0.08]'
-                      : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
-                  }`}
-                >
-                  Case Study
-                </a>
+                <div className="flex items-center justify-center">
+                  <a
+                    href="#portfolio-grid"
+                    onClick={(e) => handleNavigate(e, '#portfolio-grid')}
+                    className={`inline-flex items-center justify-center px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-sans font-medium tracking-[-0.005em] transition-colors whitespace-nowrap ${
+                      activeSection === '#portfolio-grid'
+                        ? 'text-white bg-white/[0.08]'
+                        : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
+                    }`}
+                  >
+                    Case Studies
+                  </a>
+                </div>
               </>
             ) : (
               <>
                 {/* Left Links: Home, Services */}
-                {dockLinksLeft.map((link) => {
-                  const isActive = activeSection === link.href;
-                  return (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={(e) => handleNavigate(e, link.href)}
-                      className={`px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors whitespace-nowrap ${
-                        isActive
-                          ? 'text-white bg-white/[0.08]'
-                          : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
-                      }`}
-                    >
-                      {link.label}
-                    </a>
-                  );
-                })}
+                <div className="flex items-center gap-0.5 min-[375px]:gap-1 sm:justify-evenly sm:gap-1.5">
+                  {dockLinksLeft.map((link) => {
+                    const isActive = activeSection === link.href;
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={(e) => handleNavigate(e, link.href)}
+                        className={`inline-flex items-center justify-center px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-sans font-medium tracking-[-0.005em] transition-colors whitespace-nowrap ${
+                          isActive
+                            ? 'text-white bg-white/[0.08]'
+                            : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
+                        }`}
+                      >
+                        {link.label}
+                      </a>
+                    );
+                  })}
+                </div>
 
                 {/* Center Highlighted Pill CTA: "Let's Talk →" */}
                 <button
                   type="button"
                   onClick={(e) => handleNavigate(e, '#contact')}
-                  className="group relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 min-[375px]:px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#14161F] hover:bg-[#1C1F2B] text-white text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-semibold border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_15px_rgba(0,0,0,0.4)] transition-all cursor-pointer shrink-0"
+                  className="group relative inline-flex items-center justify-center justify-self-center gap-1.5 sm:gap-2 px-3 min-[375px]:px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[#14161F] hover:bg-[#1C1F2B] text-white text-[11px] min-[375px]:text-xs sm:text-[13px] font-sans font-semibold tracking-[-0.005em] border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_15px_rgba(0,0,0,0.4)] transition-all cursor-pointer shrink-0 whitespace-nowrap"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-lime-400 hidden sm:inline" />
+                  <Sparkles className="w-3.5 h-3.5 text-lime-400 hidden sm:inline shrink-0" />
                   <span>Let&apos;s Talk</span>
-                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
+                  <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
 
-                {/* Right Link: Process */}
-                {dockLinksRight.map((link) => {
-                  const isActive = activeSection === link.href;
-                  return (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={(e) => handleNavigate(e, link.href)}
-                      className={`px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors whitespace-nowrap ${
-                        isActive
-                          ? 'text-white bg-white/[0.08]'
-                          : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
-                      }`}
-                    >
-                      {link.label}
-                    </a>
-                  );
-                })}
+                {/* Right Links: Case Study, More */}
+                <div className="flex items-center gap-0.5 min-[375px]:gap-1 sm:justify-evenly sm:gap-1.5">
+                  {dockLinksRight.map((link) => {
+                    const isActive = activeSection === link.href;
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={(e) => handleNavigate(e, link.href)}
+                        className={`inline-flex items-center justify-center px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-sans font-medium tracking-[-0.005em] transition-colors whitespace-nowrap ${
+                          isActive
+                            ? 'text-white bg-white/[0.08]'
+                            : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
+                        }`}
+                      >
+                        {link.label}
+                      </a>
+                    );
+                  })}
 
-                {/* More Popover Trigger */}
-                <button
-                  type="button"
-                  onClick={() => setMoreOpen((prev) => !prev)}
-                  aria-expanded={moreOpen}
-                  className={`inline-flex items-center gap-0.5 sm:gap-1 px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-display font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                    moreOpen
-                      ? 'text-lime-400 bg-white/[0.08]'
-                      : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
-                  }`}
-                >
-                  <span>More</span>
-                  <ChevronUp
-                    className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 ${
-                      moreOpen ? 'rotate-180 text-lime-400' : 'text-zinc-400'
+                  {/* More Popover Trigger */}
+                  <button
+                    type="button"
+                    onClick={() => setMoreOpen((prev) => !prev)}
+                    aria-expanded={moreOpen}
+                    className={`inline-flex items-center justify-center gap-0.5 sm:gap-1 px-1.5 min-[375px]:px-2.5 sm:px-3.5 py-2 rounded-xl text-[11px] min-[375px]:text-xs sm:text-[13px] font-sans font-medium tracking-[-0.005em] transition-colors cursor-pointer whitespace-nowrap ${
+                      moreOpen
+                        ? 'text-lime-400 bg-white/[0.08]'
+                        : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
                     }`}
-                  />
-                </button>
+                  >
+                    <span>More</span>
+                    <ChevronUp
+                      className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform duration-200 ${
+                        moreOpen ? 'rotate-180 text-lime-400' : 'text-zinc-400'
+                      }`}
+                    />
+                  </button>
+                </div>
               </>
             )}
           </nav>

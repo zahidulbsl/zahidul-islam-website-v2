@@ -65,9 +65,9 @@ export const Hero: React.FC<HeroProps> = ({
             CENTERED EDITORIAL HERO HEADER
         =================================================================== */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-5xl mx-auto text-center flex flex-col items-center"
         >
           {/* Top Marketplace Rating Badge Lockup (Fiverr + Upwork + Google 5.0★) */}
@@ -75,30 +75,32 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="flex items-center -space-x-2">
               {/* 1. Fiverr — top/front */}
               <span
-                title={`Top Rated on Fiverr — ${OFFICIAL_CREDENTIALS.fiverrReviewsLabel}`}
+                title={`Top Rated on Fiverr - ${OFFICIAL_CREDENTIALS.fiverrReviewsLabel}`}
                 className="relative z-30 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-black/20 flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.28)] overflow-hidden"
               >
                 <img
-                  src="/assets/aistudio/_CITYPNG.COM_Fiverr_Round_Logo_Icon_Download_PNG_-_3000x3000_9ec46572.png"
+                  src="/assets/icons/fiverr-round.png"
                   alt="Fiverr"
                   width={32}
                   height={32}
                   decoding="async"
+                  fetchPriority="high"
                   className="w-full h-full object-contain rounded-full"
                 />
               </span>
 
               {/* 2. Upwork — middle */}
               <span
-                title={`Top Rated on Upwork — ${OFFICIAL_CREDENTIALS.upworkJssCompact}`}
+                title={`Top Rated on Upwork - ${OFFICIAL_CREDENTIALS.upworkJssCompact}`}
                 className="relative z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-black/20 flex items-center justify-center shadow-[0_2px_8px_rgba(0,0,0,0.28)] overflow-hidden"
               >
                 <img
-                  src="/assets/aistudio/_CITYPNG.COM_Upwork_Round_Logo_Icon_PNG_-_3000x3000_e458fde1.png"
+                  src="/assets/icons/upwork-round.png"
                   alt="Upwork"
                   width={28}
                   height={28}
                   decoding="async"
+                  fetchPriority="high"
                   className="w-[88%] h-[88%] object-contain rounded-full"
                 />
               </span>
@@ -155,11 +157,11 @@ export const Hero: React.FC<HeroProps> = ({
 
           {/* Personal Brand Eyebrow */}
           <p className="text-sm sm:text-base md:text-lg font-medium text-zinc-200 tracking-tight mb-3">
-            Zahidul Islam — Google Ads, Meta Ads &amp; Conversion Tracking Specialist
+            Zahidul Islam - Google Ads, Meta Ads &amp; Conversion Tracking Specialist
           </p>
 
           {/* Monumental H1 Headline with Playfair Display Italic & Inline Platform Icon Cluster */}
-          <h1 className="font-display font-bold text-[2.5rem] sm:text-[3.75rem] md:text-[4.5rem] lg:text-[5.25rem] text-white tracking-[-0.03em] leading-[1.06] max-w-4xl mx-auto">
+          <h1 className="font-display font-bold text-[2.15rem] min-[375px]:text-[2.45rem] sm:text-[3.75rem] md:text-[4.5rem] lg:text-[5.25rem] text-white tracking-[-0.03em] leading-[1.06] max-w-4xl mx-auto">
             <span className="block">
               I{' '}
               <span className="font-serif italic font-normal text-white">
@@ -182,11 +184,12 @@ export const Hero: React.FC<HeroProps> = ({
                   className="relative z-30 w-10 h-10 sm:w-13 sm:h-13 lg:w-15 lg:h-15 rounded-full bg-white border-2 border-[#06070B] flex items-center justify-center shadow-lg overflow-hidden"
                 >
                   <img
-                    src="/assets/aistudio/google-ads-icon_3b21cb24.png"
+                    src="/assets/icons/google-ads.png"
                     alt="Google Ads"
                     width={34}
                     height={34}
                     decoding="async"
+                    fetchPriority="high"
                     className="w-[56%] h-[56%] object-contain select-none"
                   />
                 </span>
@@ -197,11 +200,12 @@ export const Hero: React.FC<HeroProps> = ({
                   className="relative z-20 w-10 h-10 sm:w-13 sm:h-13 lg:w-15 lg:h-15 rounded-full bg-white border-2 border-[#06070B] flex items-center justify-center shadow-lg overflow-hidden"
                 >
                   <img
-                    src="/assets/aistudio/_CITYPNG.COM_Facebook_Meta_Logo_Icon_HD_PNG_-_1000x1000_7226e452.png"
+                    src="/assets/icons/meta-ads.png"
                     alt="Meta Ads"
                     width={41}
                     height={41}
                     decoding="async"
+                    fetchPriority="high"
                     className="w-[68%] h-[68%] object-contain select-none"
                   />
                 </span>
@@ -213,11 +217,12 @@ export const Hero: React.FC<HeroProps> = ({
                 >
                   <span className="relative w-[56%] h-[56%] overflow-hidden shrink-0 block">
                     <img
-                      src="/assets/aistudio/6400cf54a94ff11ca124bd1e_ga4_49d40d78.png"
+                      src="/assets/icons/ga4.png"
                       alt="Google Analytics 4"
                       width={34}
                       height={34}
                       decoding="async"
+                      fetchPriority="high"
                       className="absolute max-w-none select-none"
                       style={{
                         width: '230.794%',
@@ -237,10 +242,10 @@ export const Hero: React.FC<HeroProps> = ({
           </h1>
 
           {/* Supporting Pill */}
-          <div className="mt-6 sm:mt-7 inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#0C0E16]/95 border border-white/15 text-xs sm:text-sm text-zinc-200 shadow-lg">
+          <div className="mt-6 sm:mt-7 inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2 max-w-full rounded-full bg-[#0C0E16]/95 border border-white/15 text-xs sm:text-sm text-zinc-200 leading-snug text-center shadow-lg">
             <span className="w-2 h-2 rounded-full bg-lime-400 shrink-0" />
             <span>
-              Turning Ad Spend Into Qualified Leads, Sales &amp; Accurate Tracking
+              Google Ads, Meta Ads &amp; Tracking for Growing Businesses
             </span>
           </div>
 
@@ -262,7 +267,7 @@ export const Hero: React.FC<HeroProps> = ({
               href="/case-studies/"
               onClick={(e) => {
                 trackCtaClick({
-                  ctaText: 'Case Study',
+                  ctaText: 'Case Studies',
                   ctaLocation: 'hero',
                 });
                 if (
@@ -279,7 +284,7 @@ export const Hero: React.FC<HeroProps> = ({
               }}
               className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] text-white font-display font-semibold text-sm sm:text-base border border-white/15 hover:border-white/30 transition-all duration-200 motion-safe:hover:-translate-y-0.5 cursor-pointer"
             >
-              <span>Case Study</span>
+              <span>Case Studies</span>
               <ArrowUpRight className="w-4 h-4 text-lime-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>

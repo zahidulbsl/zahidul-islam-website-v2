@@ -31,7 +31,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'google-ads-management',
     number: '01',
     title: 'Google Ads Management',
-    categoryHeadline: 'Reach customers actively searching to buy or book—without wasting budget on irrelevant clicks.',
+    categoryHeadline: 'Reach customers actively searching to buy or book - without wasting budget on irrelevant clicks.',
 
     shortDescription:
       'High-intent Google Search campaign builds and monthly management with tight keyword filtering, negative lists, persuasive ad copy, and verified call and form tracking.',
@@ -40,7 +40,7 @@ export const SERVICES: ServiceItem[] = [
       'Complete Google Ads setup and ongoing monthly management built to capture ready-to-buy search demand while blocking low-intent and wasteful clicks.',
 
     detailedOverview:
-      'When someone searches Google for your service or product, they already have intent. Too many accounts lose budget on overly broad keywords, missing negative lists, and misleading conversion counts. I build and manage tightly structured Search campaigns with clear ad messaging and accurate tracking—available as a one-time build or ongoing monthly management.',
+      'When someone searches Google for your service or product, they already have intent. Too many accounts lose budget on overly broad keywords, missing negative lists, and misleading conversion counts. I build and manage tightly structured Search campaigns with clear ad messaging and accurate tracking - available as a one-time build or ongoing monthly management.',
 
     strategicApproach: [
       'Audit historical search terms, match types, and account defaults to stop immediate budget leaks.',
@@ -80,7 +80,7 @@ export const SERVICES: ServiceItem[] = [
     ],
 
     clientExpectations: [
-      'Direct 1-on-1 collaboration with Zahidul Islam—never handed off to a junior account manager.',
+      'Direct 1-on-1 collaboration with Zahidul Islam - never handed off to a junior account manager.',
       '100% ownership of your Google Ads account and transparent performance reporting.',
       'Flexible engagement: one-time campaign build or ongoing monthly management.',
     ],
@@ -288,7 +288,7 @@ export const SERVICES: ServiceItem[] = [
     categoryHeadline: 'Generate steady phone calls, estimate requests, and booked consultations in your service area.',
 
     shortDescription:
-      'Local Google Search, Call-focused, and Meta Lead campaigns built for service businesses—restricting ads to your territory and tracking every qualified call and quote request.',
+      'Local Google Search, Call-focused, and Meta Lead campaigns built for service businesses - restricting ads to your territory and tracking every qualified call and quote request.',
 
     fullDescription:
       'Targeted lead generation campaigns for home service contractors, clinics, legal offices, and local service businesses needing consistent inbound inquiries.',
@@ -369,7 +369,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'conversion-tracking-ga4-gtm',
     number: '05',
     title: 'GA4, GTM & Conversion Tracking',
-    categoryHeadline: 'Know exactly which ads generate real calls, quote forms, and purchases—with zero duplicate counting.',
+    categoryHeadline: 'Know exactly which ads generate real calls, quote forms, and purchases - with zero duplicate counting.',
 
     shortDescription:
       'Accurate setup and troubleshooting for GA4, Google Tag Manager (GTM), Google Ads Enhanced Conversions, Meta Pixel, and Conversions API (CAPI) so ad decisions rely on real data.',
@@ -378,7 +378,7 @@ export const SERVICES: ServiceItem[] = [
       'End-to-end conversion tracking and analytics configuration for business websites, booking funnels, and eCommerce checkouts.',
 
     detailedOverview:
-      'Running ads without accurate conversion tracking is like driving with your eyes closed—and broken tags or double-counted orders cause Google and Meta algorithms to waste budget. I set up, clean up, and test your Google Tag Manager, GA4, Google Ads, Meta Pixel, and Conversions API tracking so every report matches real business activity.',
+      'Running ads without accurate conversion tracking is like driving with your eyes closed - and broken tags or double-counted orders cause Google and Meta algorithms to waste budget. I set up, clean up, and test your Google Tag Manager, GA4, Google Ads, Meta Pixel, and Conversions API tracking so every report matches real business activity.',
 
     strategicApproach: [
       'Audit existing tags, pixels, and analytics to uncover missing events, errors, or duplicate fires.',
@@ -463,7 +463,7 @@ export const SERVICES: ServiceItem[] = [
       'Honest diagnostic audit and hands-on account turnaround for businesses already spending money on ads that are not delivering the expected return.',
 
     detailedOverview:
-      'Most underperforming ad accounts do not fail because the business offer is bad—they struggle due to hidden platform defaults like broad location leakage, unmonitored search terms, auto-applied recommendations, and broken conversion goals. I audit every layer of your account, explain what is happening in plain English, and implement high-impact fixes.',
+      'Most underperforming ad accounts do not fail because the business offer is bad - they struggle due to hidden platform defaults like broad location leakage, unmonitored search terms, auto-applied recommendations, and broken conversion goals. I audit every layer of your account, explain what is happening in plain English, and implement high-impact fixes.',
 
     strategicApproach: [
       'Inspect search term reports, keyword match types, and placement data to identify immediate spend waste.',
@@ -504,7 +504,7 @@ export const SERVICES: ServiceItem[] = [
 
     clientExpectations: [
       'Straightforward, honest evaluation of what is working and what needs fixing.',
-      'Practical improvements implemented directly inside your ad account—not just a PDF.',
+      'Practical improvements implemented directly inside your ad account - not just a PDF.',
       'Option to continue with ongoing monthly management or manage in-house afterward.',
     ],
 

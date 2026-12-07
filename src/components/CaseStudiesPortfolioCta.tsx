@@ -43,7 +43,7 @@ export const CaseStudiesPortfolioCta: React.FC<
             </h3>
             <p className="text-xs sm:text-sm text-zinc-600 mt-1 max-w-2xl leading-relaxed">
               After exploring these client case studies, share your business
-              goals and current ad setup below—I&apos;ll review your account
+              goals and current ad setup below - I&apos;ll review your account
               priorities directly and outline clear next steps.
             </p>
           </div>

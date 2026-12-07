@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Activity, Award, Star, TrendingUp } from 'lucide-react';
+import { Activity, Award, CheckCircle2, Star, TrendingUp } from 'lucide-react';
 import { OFFICIAL_CREDENTIALS } from '../data/credentials';
 
 type CardVariant = 'desktop' | 'mobile';
@@ -29,14 +29,9 @@ interface HeroStatCardItem {
   renderVisual: (variant: CardVariant) => React.ReactNode;
 }
 
-const GOOGLE_ADS_ICON = '/assets/aistudio/google-ads-icon_3b21cb24.png';
-const META_ADS_ICON =
-  '/assets/aistudio/_CITYPNG.COM_Facebook_Meta_Logo_Icon_HD_PNG_-_1000x1000_7226e452.png';
-const GA4_ICON = '/assets/aistudio/6400cf54a94ff11ca124bd1e_ga4_49d40d78.png';
-const FIVERR_ICON =
-  '/assets/aistudio/_CITYPNG.COM_Fiverr_Round_Logo_Icon_Download_PNG_-_3000x3000_9ec46572.png';
-const UPWORK_ICON =
-  '/assets/aistudio/_CITYPNG.COM_Upwork_Round_Logo_Icon_PNG_-_3000x3000_e458fde1.png';
+const GOOGLE_ADS_ICON = '/assets/icons/google-ads.png';
+const META_ADS_ICON = '/assets/icons/meta-ads.png';
+const GA4_ICON = '/assets/icons/ga4.png';
 
 const MOBILE_STAGE_WIDTH = 640;
 const MOBILE_STAGE_DEFAULT_HEIGHT = 224;
@@ -45,7 +40,7 @@ const MOBILE_STAGE_DEFAULT_HEIGHT = 224;
  * 5-card symmetrical arrangement (shared across desktop & proportionally scaled mobile):
  * Left (Performance & Tracking):  [300+ Tracking]  [$22M+ Ad Spend]
  * Center (Main Focus):            [Google Ads & Meta Ads — Paid Advertising]
- * Right (Reputation & Reviews):   [Top Rated — Fiverr & Upwork]   [700+ Reviews]
+ * Right (Experience & Reviews):   [5+ Years — Paid Media Experience]   [700+ Reviews]
  */
 const HERO_STAT_CARDS: readonly HeroStatCardItem[] = [
   {
@@ -313,9 +308,9 @@ const HERO_STAT_CARDS: readonly HeroStatCardItem[] = [
     },
   },
   {
-    id: 'top-rated',
-    primaryText: 'Top Rated',
-    secondaryText: OFFICIAL_CREDENTIALS.topRatedPlatforms,
+    id: 'campaign-experience',
+    primaryText: '5+ Years',
+    secondaryText: 'Paid Media Experience',
     titleStyle: 'headline',
     surfaceClass:
       'bg-gradient-to-br from-[#20B860] via-[#138B47] to-[#0B512B]',
@@ -342,31 +337,23 @@ const HERO_STAT_CARDS: readonly HeroStatCardItem[] = [
         >
           <div className="flex items-center -space-x-2">
             <span
-              className={`relative z-20 rounded-full bg-white border-2 border-white/80 shadow-[0_8px_20px_rgba(8,48,24,0.35)] flex items-center justify-center overflow-hidden ${
-                isMobile ? 'w-7 h-7' : 'w-10 h-10 xl:w-11 xl:h-11'
+              className={`relative z-20 rounded-xl bg-white/95 border border-white/75 shadow-[0_8px_20px_rgba(8,48,24,0.35)] flex items-center justify-center text-emerald-700 ${
+                isMobile ? 'w-7 h-7' : 'w-10 h-10 xl:w-11 xl:h-11 rounded-2xl'
               }`}
             >
-              <img
-                src={FIVERR_ICON}
-                alt=""
-                width={40}
-                height={40}
-                decoding="async"
-                className="w-full h-full object-contain rounded-full select-none"
+              <CheckCircle2
+                className={isMobile ? 'w-3.5 h-3.5' : 'w-4.5 h-4.5'}
+                strokeWidth={2.2}
               />
             </span>
             <span
-              className={`relative z-10 rounded-full bg-white border-2 border-white/80 shadow-[0_8px_20px_rgba(8,48,24,0.35)] flex items-center justify-center overflow-hidden ${
-                isMobile ? 'w-7 h-7' : 'w-10 h-10 xl:w-11 xl:h-11'
+              className={`relative z-10 rounded-xl bg-[#07361C]/75 border border-white/25 backdrop-blur-sm shadow-[0_8px_20px_rgba(8,48,24,0.35)] flex items-center justify-center text-lime-300 ${
+                isMobile ? 'w-7 h-7' : 'w-10 h-10 xl:w-11 xl:h-11 rounded-2xl'
               }`}
             >
-              <img
-                src={UPWORK_ICON}
-                alt=""
-                width={36}
-                height={36}
-                decoding="async"
-                className="w-[88%] h-[88%] object-contain rounded-full select-none"
+              <TrendingUp
+                className={isMobile ? 'w-3.5 h-3.5' : 'w-4.5 h-4.5'}
+                strokeWidth={2.2}
               />
             </span>
           </div>
@@ -687,7 +674,7 @@ export const CaseStudiesHeroStats: React.FC = () => {
                     <button
                       type="button"
                       aria-pressed={isActive}
-                      aria-label={`${card.primaryText} — ${card.secondaryText}`}
+                      aria-label={`${card.primaryText} - ${card.secondaryText}`}
                       onClick={() =>
                         setActiveMobileCard((prev) =>
                           prev === card.id ? null : card.id

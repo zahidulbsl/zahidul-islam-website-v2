@@ -77,33 +77,39 @@ export const FaqSection: React.FC = () => {
 
             return (
               <div key={item.question} className="py-5 sm:py-6">
-                <button
-                  type="button"
-                  onClick={() => toggleItem(idx)}
-                  aria-expanded={isOpen}
-                  className="group w-full flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none"
-                >
-                  <span className="font-display font-bold text-base sm:text-xl lg:text-[22px] text-[#09090B] tracking-tight leading-snug group-hover:text-zinc-700 transition-colors">
-                    {item.question}
-                  </span>
-
-                  <span
-                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 ${
-                      isOpen
-                        ? 'bg-[#09090B] border-[#09090B] text-white'
-                        : 'bg-transparent border-zinc-300 text-zinc-700 group-hover:border-[#09090B] group-hover:text-[#09090B]'
-                    }`}
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => toggleItem(idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${idx}`}
+                    className="group w-full flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09090B]/40 rounded-lg"
                   >
-                    <ChevronDown
-                      className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : 'rotate-0'
+                    <span className="font-display font-bold text-base sm:text-xl lg:text-[22px] text-[#09090B] tracking-tight leading-snug group-hover:text-zinc-700 transition-colors">
+                      {item.question}
+                    </span>
+
+                    <span
+                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 ${
+                        isOpen
+                          ? 'bg-[#09090B] border-[#09090B] text-white'
+                          : 'bg-transparent border-zinc-300 text-zinc-700 group-hover:border-[#09090B] group-hover:text-[#09090B]'
                       }`}
-                    />
-                  </span>
-                </button>
+                    >
+                      <ChevronDown
+                        className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : 'rotate-0'
+                        }`}
+                      />
+                    </span>
+                  </button>
+                </h3>
 
                 {isOpen && (
-                  <div className="pt-3.5 pr-4 sm:pr-12 animate-fadeIn">
+                  <div
+                    id={`faq-panel-${idx}`}
+                    className="pt-3.5 pr-4 sm:pr-12 animate-fadeIn"
+                  >
                     <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
                       {item.answer}
                     </p>

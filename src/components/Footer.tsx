@@ -42,12 +42,12 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   const quickNav = [
-    { label: 'About Zahidul', href: '#about' },
+    { label: 'About Zahidul', href: '/#about' },
     { label: 'Campaign Results', href: CASE_STUDIES_PATH },
-    { label: 'Services', href: '#services' },
-    { label: 'Work Process', href: '#process' },
+    { label: 'Services', href: '/#services' },
+    { label: 'Work Process', href: '/#process' },
     { label: 'Client Reviews', href: '#reviews' },
-    { label: 'FAQs', href: '#faq' },
+    { label: 'FAQs', href: '/#faq' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -61,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-[#05060A] border-t border-white/[0.08] pt-12 sm:pt-16 lg:pt-20 pb-24 sm:pb-20 text-zinc-400">
+    <footer className="relative overflow-hidden bg-[#05060A] border-t border-white/[0.08] pt-12 sm:pt-16 lg:pt-20 pb-24 sm:pb-28 text-zinc-400">
       {/* Subtle Top Specular Line */}
       <div
         aria-hidden="true"
@@ -76,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({
             <button
               type="button"
               onClick={() => (onNavigate ? onNavigate('/') : scrollToTop())}
-              aria-label={`${BRAND_LOGO_CONFIG.brandText} — Home`}
+              aria-label={`${BRAND_LOGO_CONFIG.brandText} - Home`}
               className="flex items-center text-left group cursor-pointer transition-opacity hover:opacity-90"
             >
               <BrandLogo className="h-9 sm:h-10 w-auto" />
@@ -130,8 +130,8 @@ export const Footer: React.FC<FooterProps> = ({
               {coreServices.map((service) => (
                 <li key={service} className="text-zinc-400">
                   <a
-                    href="#services"
-                    onClick={(e) => handleNavClick(e, '#services')}
+                    href="/#services"
+                    onClick={(e) => handleNavClick(e, '/#services')}
                     className="hover:text-white transition-colors inline-block break-words"
                   >
                     {service}

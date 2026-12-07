@@ -1,7 +1,7 @@
 export type PortfolioCategory =
-  | 'eCommerce — Google Ads'
-  | 'Lead Generation — Google Ads'
-  | 'Lead Generation — Meta Ads';
+  | 'eCommerce - Google Ads'
+  | 'Lead Generation - Google Ads'
+  | 'Lead Generation - Meta Ads';
 
 export interface CaseStudyImage {
   id: string;
@@ -52,7 +52,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metricLabel: 'Return on Ad Spend (ROAS)',
     secondaryMetric: '105 Purchases',
     secondaryMetricLabel: '€2.06K Ad Cost',
-    portfolioCategory: 'eCommerce — Google Ads',
+    portfolioCategory: 'eCommerce - Google Ads',
     category: 'eCommerce',
     platform: 'Google Ads',
     campaignType: 'Google Shopping Ads',
@@ -61,7 +61,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Drive profitable online store orders from high-intent product searches while achieving strong return on ad spend through structured Google Shopping campaigns.',
     summary:
-      'Google Ads eCommerce Shopping campaign built around Merchant Center feed optimization, commercial query filtering, and verified checkout tracking—achieving a 22.8X ROAS (2,277.48%) and 105 purchases on €2.06K ad spend.',
+      'Google Ads eCommerce Shopping campaign built around Merchant Center feed optimization, commercial query filtering, and verified checkout tracking - achieving a 22.8X ROAS (2,277.48%) and 105 purchases on €2.06K ad spend.',
     coverImage: {
       id: 'img-cs1-01',
       src: '/assets/portfolio/ecommerce-22-8x-roas-01.webp',
@@ -112,7 +112,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metricLabel: 'Attributed Sales (1600% ROAS)',
     secondaryMetric: '1600% ROAS',
     secondaryMetricLabel: '$19.31 Cost / Conv.',
-    portfolioCategory: 'eCommerce — Google Ads',
+    portfolioCategory: 'eCommerce - Google Ads',
     category: 'eCommerce',
     platform: 'Google Ads',
     campaignType: 'Google Ads eCommerce Campaign',
@@ -121,7 +121,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Scale attributed online store sales with Google Ads eCommerce campaigns while maintaining high return on ad spend efficiency.',
     summary:
-      'Google Ads eCommerce campaign built around core bestselling products, commercial targeting, and verified transaction tracking—generating $66.3K in attributed sales at a 1,600% ROAS across 262 conversions.',
+      'Google Ads eCommerce campaign built around core bestselling products, commercial targeting, and verified transaction tracking - generating $66.3K in attributed sales at a 1,600% ROAS across 262 conversions.',
     coverImage: {
       id: 'img-cs2-01',
       src: '/assets/portfolio/ecommerce-1600-roas-66-3k-sales-01.webp',
@@ -172,7 +172,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metricLabel: 'Store Purchases',
     secondaryMetric: '$13.53 CPA',
     secondaryMetricLabel: '9.31K Qualified Clicks',
-    portfolioCategory: 'eCommerce — Google Ads',
+    portfolioCategory: 'eCommerce - Google Ads',
     category: 'eCommerce',
     platform: 'Google Ads',
     campaignType: 'Google Shopping eCommerce Campaign',
@@ -181,7 +181,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Drive sustained eCommerce order volume by connecting commercial product searches with optimized Google Shopping listings and verified purchase tracking.',
     summary:
-      'Google Ads eCommerce Shopping campaign combining structured product visibility, search query exclusions, and verified checkout tracking—delivering 920 purchases at $13.53 cost per sale across $12.5K ad spend.',
+      'Google Ads eCommerce Shopping campaign combining structured product visibility, search query exclusions, and verified checkout tracking - delivering 920 purchases at $13.53 cost per sale across $12.5K ad spend.',
     coverImage: {
       id: 'img-cs7-01',
       src: '/assets/portfolio/ecommerce-920-purchases-01.webp',
@@ -232,7 +232,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metricLabel: 'Completed Purchases',
     secondaryMetric: '€9.62 CPA',
     secondaryMetricLabel: '€211 Ad Cost',
-    portfolioCategory: 'eCommerce — Google Ads',
+    portfolioCategory: 'eCommerce - Google Ads',
     category: 'eCommerce',
     platform: 'Google Ads',
     campaignType: 'Google Ads eCommerce Campaign',
@@ -241,7 +241,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Generate verified online store orders efficiently through structured Google Ads eCommerce targeting and reliable purchase tracking.',
     summary:
-      'Focused Google Ads eCommerce campaign driving high-intent product visibility, clean query filtering, and accurate checkout tracking—delivering 22 purchases at €9.62 cost per sale on €211 total ad spend.',
+      'Focused Google Ads eCommerce campaign driving high-intent product visibility, clean query filtering, and accurate checkout tracking - delivering 22 purchases at €9.62 cost per sale on €211 total ad spend.',
     coverImage: {
       id: 'img-cs12-01',
       src: '/assets/portfolio/ecommerce-22-purchases-01.webp',
@@ -292,7 +292,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metricLabel: 'Attributed Store Sales',
     secondaryMetric: '303 Orders',
     secondaryMetricLabel: '4.4% Conversion Rate',
-    portfolioCategory: 'eCommerce — Google Ads',
+    portfolioCategory: 'eCommerce - Google Ads',
     category: 'eCommerce',
     platform: 'Google Ads',
     campaignType: 'Google Ads Food Brand eCommerce',
@@ -301,7 +301,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Grow direct-to-consumer online sales for a food brand through targeted Google Ads campaigns focused on commercial product intent.',
     summary:
-      'Google Ads eCommerce campaign for a food brand pairing commercial query targeting with negative keyword exclusions and clean order tracking—generating $38,307.12 ($38.3K) in sales across 303 orders and a 4.4% store conversion rate.',
+      'Google Ads eCommerce campaign for a food brand pairing commercial query targeting with negative keyword exclusions and clean order tracking - generating $38,307.12 ($38.3K) in sales across 303 orders and a 4.4% store conversion rate.',
     coverImage: {
       id: 'img-cs8-01',
       src: '/assets/portfolio/ecommerce-food-brand-38-3k-sales-01.webp',
@@ -350,12 +350,12 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'cs-4',
     slug: '179k-qualified-leads-google-ads-local-business',
-    title: '1.79K Qualified Leads with Google Ads for Local',
+    title: '1.79K Qualified Leads with Google Ads for Local Service Business',
     primaryMetric: '1.79K',
     metricLabel: 'Qualified Leads',
     secondaryMetric: '$14.17 CPL',
     secondaryMetricLabel: '17.8K Clicks · $25.4K Cost',
-    portfolioCategory: 'Lead Generation — Google Ads',
+    portfolioCategory: 'Lead Generation - Google Ads',
     category: 'Lead Generation',
     platform: 'Google Ads',
     campaignType: 'Local Google Ads Lead Generation',
@@ -364,7 +364,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Generate qualified local customer inquiries and phone calls through geographically targeted Google Ads Search campaigns.',
     summary:
-      'Local Google Ads lead generation campaign combining high-intent service keywords, territory-specific targeting, and conversion tracking—generating 1.79K qualified leads at $14.17 cost per lead across 17.8K clicks ($25.4K spend).',
+      'Local Google Ads lead generation campaign combining high-intent service keywords, territory-specific targeting, and conversion tracking - generating 1.79K qualified leads at $14.17 cost per lead across 17.8K clicks ($25.4K spend).',
     coverImage: {
       id: 'img-cs4-01',
       src: '/assets/portfolio/google-ads-1790-qualified-leads-01.webp',
@@ -415,7 +415,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metricLabel: 'Verified Conversions',
     secondaryMetric: '19.5K Clicks',
     secondaryMetricLabel: '688K Impressions',
-    portfolioCategory: 'Lead Generation — Google Ads',
+    portfolioCategory: 'Lead Generation - Google Ads',
     category: 'Lead Generation',
     platform: 'Google Ads',
     campaignType: 'Google Search Conversion Campaign',
@@ -424,7 +424,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Drive high-volume customer conversions from active Google Search queries through structured ad groups, tailored messaging, and verified tracking.',
     summary:
-      'Google Ads Search campaign engineered around intent-aligned keywords, continuous search-term optimization, and accurate conversion tracking—delivering 1,805 conversions across 19.5K clicks and 688K impressions (£47.9K cost).',
+      'Google Ads Search campaign engineered around intent-aligned keywords, continuous search-term optimization, and accurate conversion tracking - delivering 1,805 conversions across 19.5K clicks and 688K impressions (£47.9K cost).',
     coverImage: {
       id: 'img-cs5-01',
       src: '/assets/portfolio/google-ads-1805-conversions-01.webp',
@@ -470,12 +470,12 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'cs-6',
     slug: '391-qualified-leads-google-ads-roofing',
-    title: '391 Qualified Leads with Google Ads For Roofing',
+    title: '391 Qualified Leads with Google Ads for Roofing',
     primaryMetric: '391',
     metricLabel: 'Qualified Roofing Leads',
     secondaryMetric: '$6.71 CPL',
     secondaryMetricLabel: '8.31K Clicks · $2.62K Cost',
-    portfolioCategory: 'Lead Generation — Google Ads',
+    portfolioCategory: 'Lead Generation - Google Ads',
     category: 'Lead Generation',
     platform: 'Google Ads',
     campaignType: 'Roofing Google Ads Lead Generation',
@@ -484,7 +484,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Capture qualified homeowner roofing inquiries within the contractor’s active local service territory at an efficient cost per lead.',
     summary:
-      'Google Ads Search campaign for a roofing business structured around homeowner service intent, strict local targeting, negative keyword filtering, and lead tracking—generating 391 leads (391.33 conversions) at $6.71 per lead ($2.62K cost).',
+      'Google Ads Search campaign for a roofing business structured around homeowner service intent, strict local targeting, negative keyword filtering, and lead tracking - generating 391 leads (391.33 conversions) at $6.71 per lead ($2.62K cost).',
     coverImage: {
       id: 'img-cs6-01',
       src: '/assets/portfolio/google-ads-roofing-391-leads-01.webp',
@@ -535,7 +535,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metricLabel: 'Qualified HVAC Leads',
     secondaryMetric: '$12.36 CPL',
     secondaryMetricLabel: '470 Clicks · $902 Cost',
-    portfolioCategory: 'Lead Generation — Google Ads',
+    portfolioCategory: 'Lead Generation - Google Ads',
     category: 'Lead Generation',
     platform: 'Google Ads',
     campaignType: 'HVAC Google Ads Search Campaign',
@@ -544,7 +544,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Generate qualified local heating and cooling service inquiries from homeowners actively searching for HVAC assistance.',
     summary:
-      'Google Ads HVAC lead generation campaign focused on repair and installation search intent, negative keyword filtering, local targeting, and inquiry tracking—delivering 39 form leads at $12.36 cost per lead across 470 clicks ($902 cost).',
+      'Google Ads HVAC lead generation campaign focused on repair and installation search intent, negative keyword filtering, local targeting, and inquiry tracking - delivering 39 form leads at $12.36 cost per lead across 470 clicks ($902 cost).',
     coverImage: {
       id: 'img-cs11-01',
       src: '/assets/portfolio/google-ads-hvac-39-leads-01.webp',
@@ -598,7 +598,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metricLabel: 'Qualified Finance Leads',
     secondaryMetric: '$4.97 CPL',
     secondaryMetricLabel: '$35,508.67 Ad Spend',
-    portfolioCategory: 'Lead Generation — Meta Ads',
+    portfolioCategory: 'Lead Generation - Meta Ads',
     category: 'Lead Generation',
     platform: 'Meta Ads',
     campaignType: 'Finance Meta Ads Lead Generation',
@@ -607,7 +607,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Generate qualified financial services inquiries at scale across Facebook and Instagram using structured audience targeting and conversion tracking.',
     summary:
-      'Meta Ads lead generation campaign for financial services utilizing targeted audiences, clear ad messaging, qualifying lead capture, and Pixel tracking—delivering 7,150 leads at $4.97 cost per lead ($35,508.67 spend, 264.4K reach, 617.9K impressions).',
+      'Meta Ads lead generation campaign for financial services utilizing targeted audiences, clear ad messaging, qualifying lead capture, and Pixel tracking - delivering 7,150 leads at $4.97 cost per lead ($35,508.67 spend, 264.4K reach, 617.9K impressions).',
     coverImage: {
       id: 'img-cs3-01',
       src: '/assets/portfolio/meta-ads-finance-7150-leads-01.webp',
@@ -658,7 +658,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metricLabel: 'Qualified Construction Leads',
     secondaryMetric: '$44.28 CPL',
     secondaryMetricLabel: '$12.4K Total Ad Spend',
-    portfolioCategory: 'Lead Generation — Meta Ads',
+    portfolioCategory: 'Lead Generation - Meta Ads',
     category: 'Lead Generation',
     platform: 'Meta Ads',
     campaignType: 'Construction Meta Ads Lead Generation',
@@ -667,7 +667,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Generate qualified construction and ADU project inquiries from property owners inside the company’s local service area via Meta Ads.',
     summary:
-      'Meta Ads lead generation campaign for a construction company combining local audience targeting, ADU/construction project messaging, and lead capture—producing 280 leads at $44.28 cost per lead ($12,398.91 spend, 150.7K reach, 444.9K impressions).',
+      'Meta Ads lead generation campaign for a construction company combining local audience targeting, ADU/construction project messaging, and lead capture - producing 280 leads at $44.28 cost per lead ($12,398.91 spend, 150.7K reach, 444.9K impressions).',
     coverImage: {
       id: 'img-cs9-01',
       src: '/assets/portfolio/meta-ads-construction-280-leads-01.webp',
@@ -713,12 +713,12 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'cs-10',
     slug: '145-qualified-leads-meta-ads-healthcare',
-    title: '145 Qualified Leads with Meta Ads For Healthcare',
+    title: '145 Qualified Leads with Meta Ads for Healthcare',
     primaryMetric: '145',
     metricLabel: 'Qualified Healthcare Leads',
     secondaryMetric: '$106.97 CPL',
     secondaryMetricLabel: '$15,511 Ad Budget',
-    portfolioCategory: 'Lead Generation — Meta Ads',
+    portfolioCategory: 'Lead Generation - Meta Ads',
     category: 'Lead Generation',
     platform: 'Meta Ads',
     campaignType: 'Healthcare Meta Ads Lead Generation',
@@ -727,7 +727,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     campaignObjective:
       'Attract qualified local patient consultation inquiries (including dental implants) using compliant Facebook and Instagram advertising.',
     summary:
-      'Healthcare Meta Ads lead generation campaign utilizing local radius targeting, compliant messaging, streamlined inquiry capture, and Pixel tracking—delivering 145 patient leads at $106.97 cost per lead ($15,511.11 ad spend).',
+      'Healthcare Meta Ads lead generation campaign utilizing local radius targeting, compliant messaging, streamlined inquiry capture, and Pixel tracking - delivering 145 patient leads at $106.97 cost per lead ($15,511.11 ad spend).',
     coverImage: {
       id: 'img-cs10-01',
       src: '/assets/portfolio/meta-ads-healthcare-145-leads-01.webp',

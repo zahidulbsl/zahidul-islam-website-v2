@@ -208,19 +208,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           </span>
 
           <h2 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.5rem] text-white tracking-[-0.03em] leading-[1.08]">
-            Advertising &amp; Conversion Tracking{' '}
-            <span className="block mt-1">
-              Built for{' '}
-              <span className="font-serif italic font-normal text-white">
-                Real Business Growth.
-              </span>
+            <span className="block">Ads That Drive Growth.</span>
+            <span className="block mt-1 font-serif italic font-normal text-white">
+              Tracking That Proves It.
             </span>
           </h2>
 
           <p className="mt-4 text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed">
             Whether you are launching campaigns from scratch, auditing an
             account that is wasting budget, fixing broken GA4 and Meta CAPI
-            tracking, or looking for hands-on monthly management—every
+            tracking, or looking for hands-on monthly management - every
             engagement is built around your goals.
           </p>
         </motion.div>
@@ -778,8 +775,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                       </strong>{' '}
                       Available as a one-time setup or ongoing monthly management.
                       While no ethical specialist can guarantee a fixed number of
-                      leads, sales, or ROAS—because outcomes depend on market
-                      demand, offer, pricing, and budget—you receive direct senior
+                      leads, sales, or ROAS - because outcomes depend on market
+                      demand, offer, pricing, and budget - you receive direct senior
                       execution, clean conversion tracking, and disciplined
                       optimization.
                     </p>

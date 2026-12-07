@@ -160,7 +160,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
           <p className="mt-4 text-sm sm:text-base text-zinc-600 leading-relaxed max-w-2xl mx-auto">
             Too many businesses spend money on ads without knowing what is
-            actually working—usually because campaigns attract broad,
+            actually working - usually because campaigns attract broad,
             low-intent clicks or broken tracking hides which ads drive real
             phone calls, leads, and orders.
           </p>
@@ -186,7 +186,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <div className="flex items-center gap-3.5 sm:gap-4 pb-5 sm:pb-6 border-b border-zinc-200/80">
               <img
                 src="/assets/zahidul-Illustration.webp"
-                alt="Zahidul Islam — Google Ads, Meta Ads & Conversion Tracking Specialist"
+                alt="Zahidul Islam - Google Ads, Meta Ads & Conversion Tracking Specialist"
                 width={56}
                 height={56}
                 loading="lazy"
@@ -231,7 +231,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   Google Analytics 4 (GA4), Google Tag Manager (GTM), Meta
                   Pixel, and Conversions API
                 </strong>{' '}
-                tracking—so you retain full account ownership and every decision
+                tracking - so you retain full account ownership and every decision
                 is grounded in real customer actions, not guesswork.
               </p>
             </div>
@@ -257,7 +257,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 href="/case-studies/"
                 onClick={(e) => {
                   trackCtaClick({
-                    ctaText: 'Case Study',
+                    ctaText: 'Case Studies',
                     ctaLocation: 'about_section',
                   });
                   if (
@@ -274,7 +274,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 }}
                 className="group inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-[#FAFAFA] hover:bg-zinc-100 border border-zinc-300 text-[#09090B] font-display font-semibold text-xs sm:text-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
               >
-                <span>Case Study</span>
+                <span>Case Studies</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
               </a>
             </div>

@@ -259,9 +259,9 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
 
           <p className="mt-4 text-sm sm:text-base text-zinc-600 leading-relaxed max-w-2xl mx-auto">
             Explore 12 documented Google Ads and Meta Ads campaigns across local
-            home services, healthcare and financial firms, and online stores.
-            Revenue figures reflect gross attributed sales, not net profit, and
-            past results do not guarantee future outcomes.
+            service businesses, healthcare and financial firms, and eCommerce
+            stores - showing the strategy, tracking, and verified outcomes behind
+            each account.
           </p>
         </motion.div>
 

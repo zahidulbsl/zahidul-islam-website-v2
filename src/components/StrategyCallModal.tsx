@@ -19,7 +19,6 @@ import {
   CheckCircle2,
   Loader2,
   ArrowRight,
-  Award,
   Sparkles,
 } from "lucide-react";
 import {
@@ -29,7 +28,6 @@ import {
   type PhoneInputRefType,
 } from "react-international-phone";
 import "react-international-phone/style.css";
-import { OFFICIAL_CREDENTIALS } from "../data/credentials";
 import { submitLead } from "../services/leadSubmission";
 
 export interface ConsultationRequest {
@@ -63,29 +61,29 @@ const getCountryFlag = (iso2: string) =>
 const SESSION_PILLARS = [
   {
     number: "01",
-    title: "Wasted Spend & Campaign Review",
+    title: "Ad Spend & Campaign Review",
     description:
-      "Spot search term leaks, broad location waste, and targeting gaps across your Google & Meta Ads.",
+      "Pinpoint wasted clicks, targeting gaps, and quick wins across Google and Meta Ads.",
     icon: Target,
-    tint: "bg-[#E0F2FE]/65 border-sky-200/80",
+    tint: "bg-[#E0F2FE]/55 border-sky-200/80",
     iconColor: "text-sky-700",
   },
   {
     number: "02",
     title: "Conversion Tracking Check",
     description:
-      "Verify whether GA4, Google Tag Manager, Meta Pixel, and CAPI are accurately tracking real calls, leads, and sales.",
+      "Verify GA4, Tag Manager, Meta Pixel, and CAPI accuracy across leads, calls, and sales.",
     icon: Activity,
-    tint: "bg-[#ECFCCB]/70 border-lime-300/80",
+    tint: "bg-[#ECFCCB]/60 border-lime-300/80",
     iconColor: "text-emerald-700",
   },
   {
     number: "03",
-    title: "Practical Next-Step Plan",
+    title: "Actionable Next-Step Plan",
     description:
-      "Leave with honest, prioritized recommendations tailored to your budget, industry, and growth goals.",
+      "Walk away with clear, prioritized fixes tailored to your market, offer, and budget.",
     icon: TrendingUp,
-    tint: "bg-[#FEF3C7]/70 border-amber-200/85",
+    tint: "bg-[#FEF3C7]/60 border-amber-200/85",
     iconColor: "text-amber-700",
   },
 ];
@@ -225,17 +223,37 @@ export function StrategyCallModal({
     countries.find((country) => country.iso2 === selectedCountry) ||
     countries.find((country) => country.iso2 === "us")!;
 
-  // 1. BODY & BACKGROUND SCROLL LOCK + ESCAPE / FOCUS TRAP
-  // Do not auto-focus any form field on open; let the user choose where to start.
+  // 1. BODY & BACKGROUND SCROLL LOCK + ESCAPE / FOCUS TRAP + CLEAN RE-OPEN STATE
+  // Focus dialog container (never an input field) so screen readers announce the
+  // dialog while letting visitors choose where to start.
   useEffect(() => {
     if (!isOpen) return;
 
     formLoadedAtRef.current = Date.now();
     previousActiveElementRef.current = document.activeElement as HTMLElement;
     setActivePillarSlide(0);
+    setError("");
+    setFieldErrors({});
+    setIsCountryOpen(false);
+    setSuccess((prevSuccess) => {
+      if (prevSuccess) {
+        setForm({
+          name: "",
+          email: "",
+          whatsappNumber: "",
+          websiteUrl: "",
+          service: SERVICE_OPTIONS[0],
+          projectDetails: "",
+        });
+      }
+      return false;
+    });
     if (pillarSliderRef.current) {
       pillarSliderRef.current.scrollLeft = 0;
     }
+    requestAnimationFrame(() => {
+      modalRef.current?.focus({ preventScroll: true });
+    });
 
     const scrollY =
       window.scrollY ||
@@ -418,6 +436,20 @@ export function StrategyCallModal({
 
     if (Object.keys(nextErrors).length > 0) {
       setError("");
+      const firstErrorFieldId: Record<FormFieldErrorKey, string> = {
+        name: "strategy-full-name",
+        email: "strategy-email",
+        service: "strategy-service",
+        projectDetails: "strategy-project-details",
+      };
+      const firstKey = (
+        ["name", "email", "service", "projectDetails"] as FormFieldErrorKey[]
+      ).find((key) => Boolean(nextErrors[key]));
+      if (firstKey) {
+        requestAnimationFrame(() => {
+          document.getElementById(firstErrorFieldId[firstKey])?.focus();
+        });
+      }
       return false;
     }
 
@@ -484,10 +516,10 @@ export function StrategyCallModal({
   if (typeof document === "undefined") return null;
 
   const inputClass =
-    "zp-modal-field w-full h-[46px] px-3.5 text-sm text-[#09090B] placeholder:text-zinc-400";
+    "zp-modal-field w-full h-[46px] px-3.5 text-base sm:text-sm text-[#09090B] placeholder:text-zinc-400";
 
   const labelClass =
-    "block text-xs font-display font-bold text-[#09090B] mb-1.5";
+    "block text-xs font-sans font-semibold text-[#09090B] mb-1.5";
 
   return createPortal(
     <div
@@ -495,7 +527,7 @@ export function StrategyCallModal({
       aria-modal="true"
       aria-labelledby="consultation-modal-title"
       aria-describedby="consultation-modal-description"
-      className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-5 md:p-6 overflow-hidden"
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-2.5 sm:p-5 md:p-6 overflow-hidden"
       onWheel={(e) => e.stopPropagation()}
       onTouchMove={(e) => e.stopPropagation()}
     >
@@ -573,8 +605,13 @@ export function StrategyCallModal({
           outline: none !important;
           background: transparent !important;
           color: #09090B !important;
-          font-size: 14px !important;
+          font-size: 16px !important;
           box-shadow: none !important;
+        }
+        @media (min-width: 640px) {
+          .zp-modal-phone .react-international-phone-input {
+            font-size: 14px !important;
+          }
         }
         .zp-modal-phone .react-international-phone-input:focus,
         .zp-modal-phone .react-international-phone-input:focus-visible {
@@ -671,25 +708,33 @@ export function StrategyCallModal({
       {/* Editorial Strategy Session Modal Container */}
       <motion.div
         ref={modalRef}
-        initial={{ opacity: 0, y: 18, scale: 0.98 }}
+        tabIndex={-1}
+        initial={
+          prefersReducedMotion
+            ? { opacity: 1, y: 0, scale: 1 }
+            : { opacity: 0, y: 16, scale: 0.98 }
+        }
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        transition={{
+          duration: prefersReducedMotion ? 0 : 0.26,
+          ease: [0.22, 1, 0.36, 1],
+        }}
         data-lenis-prevent="true"
         onWheel={(e) => e.stopPropagation()}
         onTouchMove={(e) => e.stopPropagation()}
-        className="relative z-10 w-full max-w-5xl max-h-[92vh] sm:max-h-[90vh] flex flex-col rounded-[26px] sm:rounded-[32px] bg-white text-[#09090B] border border-zinc-200 shadow-[0_32px_90px_rgba(0,0,0,0.65)] overflow-hidden overscroll-contain"
+        className="relative z-10 w-full max-w-5xl max-h-[94dvh] sm:max-h-[90vh] flex flex-col rounded-[24px] sm:rounded-[30px] bg-white text-[#09090B] border border-zinc-200 shadow-[0_32px_90px_rgba(0,0,0,0.65)] overflow-hidden overscroll-contain focus:outline-none"
       >
         {/* ===================================================================
             1. STICKY ARCHITECTURAL TOP BAR (Matches Case Study & Service Modals)
         =================================================================== */}
-        <div className="shrink-0 flex items-center justify-between gap-3 px-5 sm:px-8 py-4 bg-[#090B10] text-white border-b border-white/10 z-20">
+        <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-8 py-3 sm:py-3.5 bg-[#090B10] text-white border-b border-white/10 z-20">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-mono text-[11px] font-bold text-emerald-300 shrink-0">
               <Sparkles className="w-3 h-3" />
-              <span>1:1 Strategy Session</span>
+              <span>1:1 Strategy Call</span>
             </span>
             <span className="font-serif italic text-xs sm:text-sm text-zinc-300 truncate hidden sm:inline">
-              Zahidul Islam · Google Ads, Meta Ads &amp; Conversion Tracking
+              Zahidul Islam · Google Ads, Meta Ads &amp; Tracking
             </span>
           </div>
 
@@ -697,9 +742,9 @@ export function StrategyCallModal({
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            aria-label="Close strategy session modal"
+            aria-label="Close strategy call modal"
             title="Close (Esc)"
-            className="p-2 rounded-full bg-white/[0.08] hover:bg-white text-zinc-200 hover:text-[#09090B] border border-white/15 transition-colors cursor-pointer disabled:opacity-50"
+            className="w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white text-zinc-200 hover:text-[#09090B] border border-white/15 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -716,17 +761,17 @@ export function StrategyCallModal({
             {/* ---------------------------------------------------------------
                 LEFT COLUMN (5 COLS): EDITORIAL CONSULTATION BRIEFING
             --------------------------------------------------------------- */}
-            <div className="lg:col-span-5 min-w-0 bg-[#FAFAFA] border-b lg:border-b-0 lg:border-r border-zinc-200/90 p-6 sm:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-5 min-w-0 bg-[#FAFAFA] border-b lg:border-b-0 lg:border-r border-zinc-200/90 p-5 sm:p-7 lg:p-8 flex flex-col justify-between">
               <div className="space-y-5 min-w-0">
                 {/* Consultant Identity Card */}
                 <div className="flex items-center gap-3.5 pb-4 border-b border-zinc-200/80">
                   <div className="relative shrink-0">
                     <img
                       src="/assets/zahidul-Illustration.webp"
-                      alt="Zahidul Islam — Performance Marketing & Conversion Tracking Specialist"
+                      alt="Zahidul Islam - Performance Marketing & Conversion Tracking Specialist"
                       width={52}
                       height={52}
-                      className="w-13 h-13 rounded-2xl object-cover object-top border border-zinc-200 shadow-2xs bg-zinc-900"
+                      className="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl object-cover object-top border border-zinc-200 shadow-2xs bg-zinc-900"
                     />
                     <span
                       title="Available for consultation"
@@ -738,13 +783,13 @@ export function StrategyCallModal({
                       <span className="font-display font-bold text-base text-[#09090B]">
                         Zahidul Islam
                       </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-lime-100 border border-lime-300 font-mono text-[10px] font-semibold text-lime-900">
-                        <Award className="w-2.5 h-2.5 text-emerald-600" />
-                        Top Rated
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/90 font-mono text-[10px] font-semibold text-emerald-800">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        Available
                       </span>
                     </div>
                     <p className="text-xs font-mono text-zinc-500 mt-0.5 truncate">
-                      5+ Yrs Experience · {OFFICIAL_CREDENTIALS.topRatedPlatforms}
+                      Google Ads, Meta Ads &amp; Tracking · 5+ Yrs Exp
                     </p>
                   </div>
                 </div>
@@ -753,21 +798,21 @@ export function StrategyCallModal({
                 <div>
                   <h2
                     id="consultation-modal-title"
-                    className="font-display font-bold text-2xl sm:text-[28px] text-[#09090B] tracking-[-0.025em] leading-[1.14]"
+                    className="font-display font-bold text-[1.45rem] sm:text-[28px] text-[#09090B] tracking-[-0.025em] leading-[1.12]"
                   >
-                    Let&apos;s Map Out Your Next{" "}
-                    <span className="font-serif italic font-normal text-[#09090B]">
-                      Growth Opportunity.
+                    <span className="block">Review Your Ads.</span>
+                    <span className="block mt-0.5 font-serif italic font-normal text-[#09090B]">
+                      Leave With a Clear Plan.
                     </span>
                   </h2>
 
                   <p
                     id="consultation-modal-description"
-                    className="mt-2.5 text-xs sm:text-sm text-zinc-600 leading-relaxed"
+                    className="mt-2.5 text-[13px] sm:text-sm text-zinc-600 leading-[1.6]"
                   >
-                    A focused one-on-one consultation to evaluate your paid
-                    advertising, review your GA4/GTM conversion tracking, and
-                    identify practical ways to improve lead quality and ROAS.
+                    A direct 1-on-1 call to review your Google or Meta Ads,
+                    check your GA4/GTM tracking, and outline practical next
+                    steps for your budget.
                   </p>
                 </div>
 
@@ -786,9 +831,9 @@ export function StrategyCallModal({
                       flex md:block md:space-y-2.5
                       overflow-x-auto md:overflow-x-visible
                       snap-x snap-mandatory md:snap-none
-                      scroll-pl-6 sm:scroll-pl-8 md:scroll-pl-0
+                      scroll-pl-5 sm:scroll-pl-7 md:scroll-pl-0
                       gap-3 md:gap-0
-                      -mx-6 px-6 sm:-mx-8 sm:px-8 md:mx-0 md:px-0
+                      -mx-5 px-5 sm:-mx-7 sm:px-7 md:mx-0 md:px-0
                       scrollbar-none
                       slider-touch-track
                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#09090B]/30 rounded-2xl
@@ -803,7 +848,7 @@ export function StrategyCallModal({
                           className={`w-[84%] max-w-[304px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink rounded-2xl ${pillar.tint} border p-3.5 sm:p-4 transition-all`}
                         >
                           <div className="flex items-start gap-3">
-                            <div className="w-8 h-8 rounded-xl bg-white/90 border border-black/10 flex items-center justify-center shrink-0 shadow-2xs">
+                            <div className="w-8 h-8 rounded-xl bg-white/95 border border-black/8 flex items-center justify-center shrink-0 shadow-2xs">
                               <Icon className={`w-4 h-4 ${pillar.iconColor}`} />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -811,11 +856,11 @@ export function StrategyCallModal({
                                 <h3 className="font-display font-bold text-xs sm:text-sm text-[#09090B]">
                                   {pillar.title}
                                 </h3>
-                                <span className="font-mono text-[10px] font-semibold text-zinc-500 shrink-0">
+                                <span className="font-mono text-[10px] font-semibold text-zinc-500 shrink-0 tabular-nums">
                                   {pillar.number}
                                 </span>
                               </div>
-                              <p className="mt-1 text-xs text-zinc-700 leading-relaxed">
+                              <p className="mt-1 text-xs text-zinc-600 leading-relaxed">
                                 {pillar.description}
                               </p>
                             </div>
@@ -879,34 +924,34 @@ export function StrategyCallModal({
             </div>
 
             {/* ---------------------------------------------------------------
-                RIGHT COLUMN (7 COLS): CLEAN 4-FIELD CONSULTATION FORM
+                RIGHT COLUMN (7 COLS): CLEAN CONSULTATION REQUEST FORM
             --------------------------------------------------------------- */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-8 lg:p-9 flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-white p-5 sm:p-7 lg:p-9 flex flex-col justify-between">
               {success ? (
-                <div className="my-auto py-12 text-center space-y-4">
+                <div className="my-auto py-10 sm:py-12 text-center space-y-4">
                   <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
 
                   <h3 className="font-display font-bold text-2xl text-[#09090B] tracking-tight">
-                    Strategy Session Requested
+                    Strategy Call Requested
                   </h3>
 
                   <p className="text-sm text-zinc-600 max-w-md mx-auto leading-relaxed">
-                    Thank you,{" "}
-                    <strong className="text-[#09090B]">{form.name}</strong>. I
-                    will review your business details and reply to{" "}
+                    Thanks,{" "}
+                    <strong className="text-[#09090B]">{form.name}</strong>.
+                    I&apos;ll review your details and reply to{" "}
                     <strong className="text-emerald-700">{form.email}</strong>{" "}
-                    within 24 hours to schedule our call.
+                    within 24 hours to confirm a time for our call.
                   </p>
 
                   <div className="pt-3">
                     <button
                       type="button"
                       onClick={onClose}
-                      className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-display font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-[#09090B] hover:bg-zinc-800 text-white text-xs sm:text-sm font-sans font-semibold transition-colors cursor-pointer"
                     >
-                      <span>Done</span>
+                      <span>Close</span>
                     </button>
                   </div>
                 </div>
@@ -936,17 +981,18 @@ export function StrategyCallModal({
                   </div>
                   <div className="space-y-4">
                     {/* Form Header */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-zinc-200/80">
+                    <div className="flex flex-wrap items-start justify-between gap-2.5 pb-4 border-b border-zinc-200/80">
                       <div>
-                        <h3 className="font-display font-bold text-lg sm:text-xl text-[#09090B]">
-                          Book Your Free Strategy Session
+                        <h3 className="font-display font-bold text-lg sm:text-xl text-[#09090B] tracking-tight">
+                          Request Your Free Strategy Call
                         </h3>
-                        <p className="text-xs text-zinc-500 mt-0.5">
-                          Share your details below and I&apos;ll prepare tailored
-                          insights before we speak.
+                        <p className="text-xs sm:text-[13px] text-zinc-500 mt-1">
+                          Share a few details below so I can review your setup
+                          beforehand.
                         </p>
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200/80 font-mono text-[11px] font-medium text-zinc-700">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 border border-zinc-200/80 font-mono text-[11px] font-medium text-zinc-700 shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                         Replies within 24h
                       </span>
                     </div>
@@ -954,14 +1000,14 @@ export function StrategyCallModal({
                     {error && (
                       <div
                         role="alert"
-                        className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium"
+                        className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium leading-relaxed"
                       >
                         {error}
                       </div>
                     )}
 
                     {/* Row 1: Field 1 (Full Name *) & Field 2 (Email Address *) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                       <div>
                         <label
                           htmlFor="strategy-full-name"
@@ -973,7 +1019,7 @@ export function StrategyCallModal({
                           id="strategy-full-name"
                           type="text"
                           autoComplete="name"
-                          placeholder="Your full name"
+                          placeholder="e.g., Alex Morgan"
                           value={form.name}
                           onChange={(e) => updateField("name", e.target.value)}
                           aria-invalid={Boolean(fieldErrors.name)}
@@ -983,7 +1029,9 @@ export function StrategyCallModal({
                               : undefined
                           }
                           className={`${inputClass} ${
-                            fieldErrors.name ? "!border-rose-500" : ""
+                            fieldErrors.name
+                              ? "!border-rose-500 !bg-rose-50/40"
+                              : ""
                           }`}
                           required
                         />
@@ -1017,7 +1065,9 @@ export function StrategyCallModal({
                               : undefined
                           }
                           className={`${inputClass} ${
-                            fieldErrors.email ? "!border-rose-500" : ""
+                            fieldErrors.email
+                              ? "!border-rose-500 !bg-rose-50/40"
+                              : ""
                           }`}
                           required
                         />
@@ -1034,9 +1084,12 @@ export function StrategyCallModal({
                     </div>
 
                     {/* Row 2: Field 3 (WhatsApp Number (Optional)) & Field 4 (Website / Store URL (Optional)) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                       <div>
-                        <label className={labelClass}>
+                        <label
+                          htmlFor="strategy-whatsapp"
+                          className={labelClass}
+                        >
                           WhatsApp Number{" "}
                           <span className="text-zinc-400 font-normal">
                             (Optional)
@@ -1126,7 +1179,8 @@ export function StrategyCallModal({
                                 setSelectedCountry(meta.country.iso2);
                               }
                             }}
-                            placeholder="WhatsApp number"
+                            inputProps={{ id: "strategy-whatsapp" }}
+                            placeholder="Phone or WhatsApp number"
                             forceDialCode
                             hideDropdown
                           />
@@ -1213,7 +1267,7 @@ export function StrategyCallModal({
                       <textarea
                         id="strategy-project-details"
                         rows={4}
-                        placeholder="Tell me about your business, current advertising setup, tracking needs, or campaign goals..."
+                        placeholder="Share your goals, current ad spend, or what you'd like to fix..."
                         value={form.projectDetails}
                         onChange={(e) =>
                           updateField("projectDetails", e.target.value)
@@ -1224,8 +1278,10 @@ export function StrategyCallModal({
                             ? "strategy-project-details-error"
                             : undefined
                         }
-                        className={`zp-modal-field w-full p-3.5 text-sm text-[#09090B] placeholder:text-zinc-400 resize-y min-h-[120px] leading-relaxed ${
-                          fieldErrors.projectDetails ? "!border-rose-500" : ""
+                        className={`zp-modal-field w-full p-3.5 text-base sm:text-sm text-[#09090B] placeholder:text-zinc-400 resize-y min-h-[108px] sm:min-h-[118px] leading-relaxed ${
+                          fieldErrors.projectDetails
+                            ? "!border-rose-500 !bg-rose-50/40"
+                            : ""
                         }`}
                         required
                       />
@@ -1246,26 +1302,25 @@ export function StrategyCallModal({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="group w-full inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#09090B] hover:bg-zinc-800 disabled:opacity-60 text-white font-display font-bold text-sm shadow-[0_14px_30px_-10px_rgba(9,9,11,0.35)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                      className="group w-full inline-flex items-center justify-center gap-2.5 px-7 py-3.5 sm:py-4 rounded-xl bg-[#09090B] hover:bg-zinc-800 disabled:opacity-60 text-white font-sans font-semibold text-sm tracking-[-0.005em] shadow-[0_14px_30px_-10px_rgba(9,9,11,0.38)] transition-all duration-200 motion-safe:hover:-translate-y-0.5 cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>
                           <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>Submitting Request...</span>
+                          <span>Sending Request...</span>
                         </>
                       ) : (
                         <>
-                          <span>Request My Free Strategy Session</span>
-                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                          <span>Book My Free Strategy Call</span>
+                          <ArrowRight className="w-4 h-4 text-lime-400 transition-transform group-hover:translate-x-1" />
                         </>
                       )}
                     </button>
 
-                    <div className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-500">
+                    <div className="flex items-center justify-center gap-1.5 text-[11.5px] text-zinc-500 text-center">
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                       <span>
-                        Your information stays strictly confidential and is
-                        never shared.
+                        100% confidential. No sales pitch - just honest feedback.
                       </span>
                     </div>
                   </div>

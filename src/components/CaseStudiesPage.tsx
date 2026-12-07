@@ -84,6 +84,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
     return (
       <article
         key={project.id}
+        id={project.slug}
         data-portfolio-card="true"
         data-project-id={project.id}
         role="button"
@@ -204,10 +205,10 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={revealInitial}
+            initial={false}
             animate={revealAnimate}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.55,
+              duration: prefersReducedMotion ? 0 : 0.45,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="max-w-3xl mx-auto text-center flex flex-col items-center"
@@ -228,7 +229,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
                   ·
                 </span>
                 <span className="text-zinc-300">
-                  Top Rated on Fiverr &amp; Upwork
+                  Verified Campaign Portfolio
                 </span>
               </span>
             </span>
@@ -237,9 +238,9 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({
               id="portfolio-page-heading"
               className="font-display font-bold text-[2.25rem] sm:text-5xl lg:text-[3.85rem] text-white tracking-[-0.03em] leading-[1.06] text-balance"
             >
-              <span className="block">Campaigns Built for</span>
+              <span className="block">Real Campaigns.</span>
               <span className="block mt-1 font-serif italic font-normal text-white">
-                Measurable Growth.
+                Measurable Results.
               </span>
             </h1>
 

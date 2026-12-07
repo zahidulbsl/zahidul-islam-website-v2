@@ -28,12 +28,12 @@ const CLIENT_AVATARS = [
 ] as const;
 
 const ANNOUNCEMENT_MESSAGES = [
-  'Stop guessing which ads work. Make budget decisions backed by accurate conversion tracking.',
-  'Google Ads & Meta Ads — Disciplined management focused on qualified calls, leads, and sales.',
-  'Fix missing conversion signals with Google Tag Manager, GA4, and Meta Conversions API.',
-  "Running Google Shopping or Performance Max? Let's tighten your product feed and cut query waste.",
-  'Need consistent local inquiries? Territory-locked Search and qualifying lead funnels.',
-  'Direct 1-on-1 collaboration with Zahidul Islam — full account ownership and zero agency handoffs.',
+  'Ads Backed by Accurate Tracking',
+  'Google & Meta Ads for Leads and Sales',
+  'GA4, GTM & Meta CAPI Tracking',
+  'Google Shopping & PMax Optimization',
+  'Local Lead Generation Campaigns',
+  'Direct 1-on-1 Specialist Support',
 ];
 
 export const ContactAnnouncementBanner: React.FC = () => {
@@ -100,7 +100,7 @@ export const ContactAnnouncementBanner: React.FC = () => {
             <div className="flex w-max group-hover:[animation-play-state:paused]">
               <div
                 className="flex shrink-0 items-center animate-marquee group-hover:[animation-play-state:paused]"
-                style={{ animationDuration: '58s' }}
+                style={{ animationDuration: '48s' }}
               >
                 {renderMessageSequence()}
               </div>
@@ -108,7 +108,7 @@ export const ContactAnnouncementBanner: React.FC = () => {
               <div
                 aria-hidden="true"
                 className="flex shrink-0 items-center animate-marquee group-hover:[animation-play-state:paused]"
-                style={{ animationDuration: '58s' }}
+                style={{ animationDuration: '48s' }}
               >
                 {renderMessageSequence()}
               </div>

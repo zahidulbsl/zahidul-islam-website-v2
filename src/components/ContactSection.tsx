@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ChevronDown,
   Search,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import {
@@ -16,7 +15,6 @@ import {
   type PhoneInputRefType,
 } from 'react-international-phone';
 import 'react-international-phone/style.css';
-import { OFFICIAL_CREDENTIALS } from '../data/credentials';
 import { submitLead } from '../services/leadSubmission';
 import { trackLeadSubmission, trackWhatsAppClick } from '../utils/tracking';
 
@@ -199,7 +197,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   );
 
   const trustPoints = [
-    'Direct 1-on-1 collaboration with Zahidul Islam—never passed to junior staff.',
+    'Direct 1-on-1 collaboration with Zahidul Islam - never passed to junior staff.',
     'Strategic Google Ads & Meta Ads paired with reliable GA4, GTM, and Conversions API tracking.',
     '100% account ownership, plain-English reporting, and zero agency lock-in.',
   ];
@@ -404,8 +402,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </span>
 
             <h2 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.5rem] text-[#09090B] tracking-[-0.03em] leading-[1.08]">
-              Share Your Project.{' '}
-              <span className="font-serif italic font-normal text-[#09090B] block sm:inline">
+              <span className="block">Share Your Project.</span>
+              <span className="block mt-1 font-serif italic font-normal text-[#09090B]">
                 Get a Clear Plan.
               </span>
             </h2>
@@ -413,7 +411,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <p className="mt-4 text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto leading-relaxed">
               Share your website and goals below or message me directly on
               WhatsApp. I personally review every inquiry and reply within 24
-              hours—with zero sales pressure.
+              hours - with zero sales pressure.
             </p>
           </motion.div>
 
@@ -473,29 +471,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </div>
                   ))}
                 </div>
-
-                {/* Upwork & Fiverr Trust Information */}
-                <div className="grid grid-cols-2 gap-2.5 pt-1">
-                  <div className="p-3 rounded-2xl bg-white/[0.04] border border-white/10">
-                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-300">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>Upwork Top Rated</span>
-                    </div>
-                    <div className="text-[11px] text-zinc-400 mt-1">
-                      {OFFICIAL_CREDENTIALS.upworkJssCompact}
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-2xl bg-white/[0.04] border border-white/10">
-                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-300">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>Fiverr Top Rated</span>
-                    </div>
-                    <div className="text-[11px] text-zinc-400 mt-1">
-                      {OFFICIAL_CREDENTIALS.fiverrReviewsLabel}
-                    </div>
-                  </div>
-                </div>
               </div>
 
               {/* Personal Profile Card + Direct WhatsApp Action */}
@@ -503,7 +478,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <div className="flex items-center gap-4">
                   <img
                     src="/assets/zahidul-Illustration.webp"
-                    alt="Zahidul Islam — Performance & Analytics Specialist"
+                    alt="Zahidul Islam - Performance & Analytics Specialist"
                     width={64}
                     height={64}
                     loading="lazy"

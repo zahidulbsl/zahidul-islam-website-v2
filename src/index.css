@@ -361,24 +361,24 @@
 }
 
 .reviews-row-ltr {
-  animation: reviews-marquee-ltr 108s linear infinite;
+  animation: reviews-marquee-ltr 168s linear infinite;
 }
 
 .reviews-row-rtl {
-  animation: reviews-marquee-rtl 108s linear infinite;
+  animation: reviews-marquee-rtl 168s linear infinite;
 }
 
 @media (max-width: 1024px) {
   .reviews-row-ltr,
   .reviews-row-rtl {
-    animation-duration: 92s;
+    animation-duration: 144s;
   }
 }
 
 @media (max-width: 640px) {
   .reviews-row-ltr,
   .reviews-row-rtl {
-    animation-duration: 76s;
+    animation-duration: 118s;
   }
 }
 
@@ -431,43 +431,43 @@
   }
 }
 
-/* Desktop — Preserves original 80s calm speed */
+/* Desktop - Calm, smooth 130s cycle */
 
 .animate-logos-ltr {
-  animation: logos-marquee-ltr 80s linear infinite;
+  animation: logos-marquee-ltr 130s linear infinite;
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .animate-logos-rtl {
-  animation: logos-marquee-rtl 80s linear infinite;
+  animation: logos-marquee-rtl 130s linear infinite;
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-/* Tablet — Preserves original 76s speed */
+/* Tablet - Calm, smooth 120s cycle */
 
 @media (min-width: 641px) and (max-width: 1024px) {
   .animate-logos-ltr {
-    animation-duration: 76s;
+    animation-duration: 120s;
   }
 
   .animate-logos-rtl {
-    animation-duration: 76s;
+    animation-duration: 120s;
   }
 }
 
-/* Mobile — Comfortable, smooth 32s cycle (~1.8x slower than 18s) */
+/* Mobile - Calm, smooth 56s cycle */
 
 @media (max-width: 640px) {
   .animate-logos-ltr {
-    animation-duration: 32s;
+    animation-duration: 56s;
   }
 
   .animate-logos-rtl {
-    animation-duration: 32s;
+    animation-duration: 56s;
   }
 }
 
@@ -497,7 +497,7 @@
 }
 
 .animate-marquee {
-  animation: ticker-marquee 70s linear infinite;
+  animation: ticker-marquee 90s linear infinite;
   will-change: transform;
 }
 
@@ -613,8 +613,8 @@ html.lenis body {
 /* Text Selection */
 
 ::selection {
-  background: rgba(163, 230, 53, 0.22);
-  color: #ffffff;
+  background: #bef264;
+  color: #09090b;
 }
 
 /* Keyboard Accessibility */

@@ -26,20 +26,20 @@ export const PAGE_SEO: Record<AppRoute, PageSeoConfig> = {
     ogUrl: `${SITE_ORIGIN}/`,
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt:
-      'Zahidul Islam — Google Ads, Meta Ads & Conversion Tracking Specialist',
+      'Zahidul Islam - Google Ads, Meta Ads & Conversion Tracking Specialist',
   },
   'case-studies': {
     title: 'Google Ads, Meta Ads & Tracking Case Studies | Zahidul Islam',
     description:
-      'Explore real Google Ads, Meta Ads, eCommerce, lead generation, and conversion tracking case studies by Zahidul Islam, including campaign results and performance insights.',
+      'Explore 12 verified Google Ads, Meta Ads, eCommerce, lead generation, and GA4/GTM conversion tracking case studies with real results by Zahidul Islam.',
     canonicalUrl: `${SITE_ORIGIN}/case-studies/`,
     ogTitle: 'Google Ads, Meta Ads & Tracking Case Studies | Zahidul Islam',
     ogDescription:
-      'Explore real Google Ads, Meta Ads, eCommerce, lead generation, and conversion tracking case studies by Zahidul Islam, including campaign results and performance insights.',
+      'Explore 12 verified Google Ads, Meta Ads, eCommerce, lead generation, and GA4/GTM conversion tracking case studies with real results by Zahidul Islam.',
     ogUrl: `${SITE_ORIGIN}/case-studies/`,
     ogImage: DEFAULT_OG_IMAGE,
     ogImageAlt:
-      'Google Ads, Meta Ads & Conversion Tracking Case Studies — Zahidul Islam',
+      'Google Ads, Meta Ads & Conversion Tracking Case Studies - Zahidul Islam',
   },
 };
 
