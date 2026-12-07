@@ -100,7 +100,7 @@ export const ContactAnnouncementBanner: React.FC = () => {
             <div className="flex w-max group-hover:[animation-play-state:paused]">
               <div
                 className="flex shrink-0 items-center animate-marquee group-hover:[animation-play-state:paused]"
-                style={{ animationDuration: '48s' }}
+                style={{ animationDuration: '26s' }}
               >
                 {renderMessageSequence()}
               </div>
@@ -108,7 +108,7 @@ export const ContactAnnouncementBanner: React.FC = () => {
               <div
                 aria-hidden="true"
                 className="flex shrink-0 items-center animate-marquee group-hover:[animation-play-state:paused]"
-                style={{ animationDuration: '48s' }}
+                style={{ animationDuration: '26s' }}
               >
                 {renderMessageSequence()}
               </div>
